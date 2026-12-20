@@ -48,6 +48,7 @@ const licenseUrl = safeUrl(image.licenseUrl)
             width={image.width}
             height={image.height}
             loading={eager ? 'eager' : 'lazy'}
+            fetchpriority={eager ? 'high' : undefined}
             decoding="async"
             style={image.objectPosition ? `object-position:${image.objectPosition}` : undefined}
           />
