@@ -236,6 +236,13 @@ export interface ContextLink {
 }
 export const contextLinks = contextLinksJson as unknown as Record<string, ContextLink>
 
+/** Popover thumbnails render ~120px wide; request the 330px Wikimedia thumb
+ *  instead of a 1280px original (373KB -> tens of KB, no blank beige box). */
+export function popoverThumb(src?: string): string | undefined {
+  if (!src) return undefined
+  return src.replace(/(thumb\.wikimedia\.org\/.*\/)\d+px-/, '$1330px-')
+}
+
 /** Curated popover preview for a link, mirroring the old resolveCatalogContextLink. */
 export function contextPreview(href: string): ContextLink | undefined {
   const internal = articles.find((a) => `/learning/${a.slug}/` === href)
@@ -250,6 +257,37 @@ export function contextPreview(href: string): ContextLink | undefined {
     }
   }
   return contextLinks[href]
+}
+
+// --- First-occurrence term tracking (one popover underline per entity/article) ---
+/** Normalize an entity label: lowercase, trim, collapse spaces, strip trailing possessive. */
+export function normalizeTermLabel(value: string): string {
+  return value.trim().toLowerCase().replace(/\s+/g, ' ').replace(/['’]s$/, '').trim()
+}
+/**
+ * Entity identity for dedupe: the preview title when one exists (so "Maldon" /
+ * "Maldon's" and case variants collide, and the same entity reached via
+ * different hrefs — internal vs wikipedia — collapses), else the normalized
+ * href (lowercase, no trailing slash, no #fragment).
+ */
+export function termKey(href: string, previewTitle?: string): string {
+  if (previewTitle) return `title:${normalizeTermLabel(previewTitle)}`
+  return `href:${href.trim().toLowerCase().split('#')[0].replace(/\/+$/, '')}`
+}
+export interface TermTracker {
+  /** True the first time a key is claimed in this article; false for repeats. */
+  claim(key: string): boolean
+}
+/** One tracker per article: later occurrences of a claimed entity render as plain text. */
+export function createTermTracker(): TermTracker {
+  const seen = new Set<string>()
+  return {
+    claim(key: string): boolean {
+      if (seen.has(key)) return false
+      seen.add(key)
+      return true
+    },
+  }
 }
 
 /**

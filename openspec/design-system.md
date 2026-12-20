@@ -41,8 +41,23 @@ off-system styles.
 - Blog article images MUST reuse this exact shared ArticleFigure component
   and behaviour (same overlay, popover, lightbox) — no separate blog image
   component.
-- Underlined (dotted burgundy) terms and citation markers show a popover
-  on hover/focus/tap.
+- Context terms: body-colour text (never burgundy) with a fine burgundy
+  dotted underline (~1.5px, offset 4px); hover/focus/tap shows the term
+  popover card. FIRST-OCCURRENCE-ONLY: within one article each distinct
+  term/entity is underlined and popover-enabled ONLY at its first
+  occurrence — later repeats render as plain text (no link, no underline,
+  no popover). Citation markers `[n]` are not terms and are never deduped.
+- Term popover card (Michael's reference, 2026-12-19): white rounded card
+  (~12–14px radius, soft shadow, min(30rem, viewport − 24px)); burgundy
+  letterspaced uppercase kicker (taxonomy label, e.g. PLACE), serif bold
+  title, short muted description, burgundy italic underlined "Read more →"
+  as a REAL link to the term's href (external new-tab policy as the term
+  link; citation popovers show no Read more); a small landscape thumbnail
+  at the RIGHT of the text block when the data has an image; thin divider
+  plus muted "Photo credit: <credit>" footer ONLY when the data has a
+  credit — no thumbnail/credit means no thumbnail/footer shell.
+- Blog must reuse this exact term component and FIRST-OCCURRENCE-ONLY rule
+  (no separate blog term/popover implementation).
 - Citations & references: one left-aligned, numbered "Sources &
   references" section; numbers match the [n] markers; clicking a marker
   jumps to and highlights the entry.

@@ -295,3 +295,146 @@ test('term popover on dotted underlined terms', async ({ page }) => {
   await page.keyboard.press('Escape')
   await expect(pop).toBeHidden()
 })
+
+test('terms underline only the first occurrence of each entity (dissenting-voices)', async ({ page }) => {
+  await page.goto('/learning/dissenting-voices/')
+  const titles = await page.locator('.article-body .term-link')
+    .evaluateAll((els) => els.map((e) => e.getAttribute('data-pop-title')))
+  expect(titles.length).toBeGreaterThan(5)
+  // FIRST-OCCURRENCE-ONLY: every entity is a popover term exactly once;
+  // later repeats in the same article render as plain text (no data attrs).
+  expect(new Set(titles).size).toBe(titles.length)
+  // the "Papists" entity is linked 3x with different texts (Papists / Popish /
+  // Romish) — only the first occurrence is underlined/popover-enabled
+  expect(titles.filter((t) => t === 'Papists')).toHaveLength(1)
+  const bodyText = (await page.locator('.article-body').allInnerTexts()).join(' ')
+  for (const variant of ['Papists', 'Popish', 'Romish']) expect(bodyText).toContain(variant)
+  const termTexts = await page.locator('.article-body .term-link')
+    .evaluateAll((els) => els.map((e) => e.textContent))
+  expect(termTexts.filter((t) => ['Papists', 'Popish', 'Romish'].includes(t ?? ''))).toHaveLength(1)
+})
+
+test('term link matches the reference: body-colour text, dotted underline, popover anatomy', async ({ page }) => {
+  await page.goto('/learning/explore-nonconformity-in-essex/')
+  const term = page.locator('.article-body .term-link[data-pop-title="Maldon"]').first()
+  await expect(term).toHaveText('Maldon')
+  // body-colour text (NOT burgundy), fine burgundy dotted underline
+  const style = await term.evaluate((el) => {
+    const cs = getComputedStyle(el)
+    return {
+      color: cs.color,
+      parentColor: getComputedStyle(el.parentElement!).color,
+      line: cs.textDecorationLine,
+      decoStyle: cs.textDecorationStyle,
+      decoColor: cs.textDecorationColor,
+      weight: Number(cs.fontWeight),
+    }
+  })
+  // `color: inherit` — the link reads as the surrounding body text
+  expect(style.color).toBe(style.parentColor)
+  expect(style.color).not.toBe('rgb(168, 23, 53)')
+  expect(style.color).not.toBe('rgb(153, 26, 47)')
+  expect(style.line).toContain('underline')
+  expect(style.decoStyle).toBe('dotted')
+  expect(style.decoColor).toBe('rgb(153, 26, 47)')
+  expect(style.weight).toBeLessThanOrEqual(500)
+  // hover opens the reference card
+  const pop = page.locator('.term-popover')
+  await expect(pop).toBeHidden()
+  await term.hover()
+  await expect(pop).toBeVisible()
+  await expect(pop).toHaveAttribute('role', 'dialog')
+  await expect(pop).toHaveAttribute('aria-label', 'Maldon')
+  await expect(term).toHaveAttribute('aria-describedby', 'term-popover')
+  // burgundy letterspaced uppercase kicker from the taxonomy label
+  const kicker = pop.locator('.pop-eyebrow')
+  await expect(kicker).toHaveText(/place/i)
+  expect(await kicker.evaluate((el) => getComputedStyle(el).textTransform)).toBe('uppercase')
+  expect(await kicker.evaluate((el) => getComputedStyle(el).color)).toBe('rgb(153, 26, 47)')
+  // serif bold title
+  await expect(pop.locator('.pop-title')).toHaveText('Maldon')
+  const titleStyle = await pop.locator('.pop-title').evaluate((el) => {
+    const cs = getComputedStyle(el)
+    return { weight: Number(cs.fontWeight), font: cs.fontFamily.toLowerCase() }
+  })
+  expect(titleStyle.weight).toBeGreaterThanOrEqual(700)
+  expect(titleStyle.font).toMatch(/georgia|serif/)
+  await expect(pop.locator('.pop-desc')).not.toBeEmpty()
+  // "Read more →" is a REAL link to the term's href (external = new tab)
+  const more = pop.locator('a.pop-more')
+  await expect(more).toBeVisible()
+  await expect(more).toHaveAttribute('href', 'https://en.wikipedia.org/wiki/Maldon')
+  await expect(more).toHaveAttribute('target', '_blank')
+  await expect(more).toHaveAttribute('rel', /noopener/)
+  const moreStyle = await more.evaluate((el) => {
+    const cs = getComputedStyle(el)
+    return { color: cs.color, style: cs.fontStyle, deco: cs.textDecorationLine }
+  })
+  expect(moreStyle.color).toBe('rgb(153, 26, 47)')
+  expect(moreStyle.style).toBe('italic')
+  expect(moreStyle.deco).toContain('underline')
+  // small landscape thumbnail at the RIGHT of the text block
+  expect(await pop.locator('.pop-row').evaluate((el) => getComputedStyle(el).display)).toBe('flex')
+  const thumb = pop.locator('img.pop-thumb')
+  await expect(thumb).toBeVisible()
+  await expect(thumb).toHaveAttribute('src', /Maldon/)
+  const mainBox = await pop.locator('.pop-main').boundingBox()
+  const thumbBox = await thumb.boundingBox()
+  expect(thumbBox!.x).toBeGreaterThanOrEqual(mainBox!.x + mainBox!.width - 1)
+  expect(thumbBox!.width).toBeLessThanOrEqual(128)
+  // thin divider + muted footer with the credit from the data
+  await expect(pop.locator('.pop-foot')).toHaveCount(1)
+  await expect(pop.locator('.pop-credit')).toHaveText('Photo credit: Wikimedia Commons')
+  // Escape closes AND returns focus to the term link (without reopening)
+  await page.keyboard.press('Escape')
+  await expect(pop).toBeHidden()
+  await expect(term).toBeFocused()
+  await expect(pop).toBeHidden()
+  expect(await term.getAttribute('aria-describedby')).toBeNull()
+})
+
+test('term popover has no thumbnail/credit shell when the data has none', async ({ page }) => {
+  await page.goto('/learning/explore-nonconformity-in-essex/')
+  const bare = page.locator('.article-body .term-link:not([data-pop-img])').first()
+  await expect(bare).toBeAttached()
+  await bare.hover()
+  const pop = page.locator('.term-popover')
+  await expect(pop).toBeVisible()
+  await expect(pop.locator('.pop-title')).not.toBeEmpty()
+  await expect(pop.locator('img.pop-thumb')).toHaveCount(0)
+  await expect(pop.locator('.pop-foot')).toHaveCount(0)
+  await expect(pop.locator('.pop-credit')).toHaveCount(0)
+  await page.keyboard.press('Escape')
+  await expect(pop).toBeHidden()
+  // image but no credit (internal article preview): thumbnail, no footer
+  await page.goto('/learning/catholic-history/')
+  const withImg = page.locator('.article-body .term-link[data-pop-title="Acts of Parliament"]').first()
+  await withImg.hover()
+  await expect(pop).toBeVisible()
+  await expect(pop.locator('img.pop-thumb')).toBeVisible()
+  await expect(pop.locator('.pop-foot')).toHaveCount(0)
+})
+
+test.describe('coarse pointer (touch) term behaviour', () => {
+  test.use({ hasTouch: true })
+  test('first tap opens the term popover without navigating; tap outside closes', async ({ page, hasTouch }) => {
+    test.skip(!hasTouch || (page.viewportSize()?.width ?? 1280) > 760, 'phone touch viewport only')
+    await page.goto('/learning/explore-nonconformity-in-essex/')
+    const term = page.locator('.article-body .term-link[data-pop-title="Maldon"]').first()
+    const pop = page.locator('.term-popover')
+    await expect(pop).toBeHidden()
+    await term.scrollIntoViewIfNeeded()
+    const box = (await term.boundingBox())!
+    const cx = box.x + box.width / 2
+    const cy = box.y + box.height / 2
+    // first tap: popover opens, the link does NOT navigate
+    await page.touchscreen.tap(cx, cy)
+    await expect(pop).toBeVisible()
+    expect(page.url()).toContain('/learning/explore-nonconformity-in-essex/')
+    await expect(pop.locator('a.pop-more')).toHaveAttribute('href', 'https://en.wikipedia.org/wiki/Maldon')
+    // tapping outside closes the popover (left gutter, clear of the card)
+    await page.touchscreen.tap(5, Math.floor(page.viewportSize()!.height * 0.6))
+    await expect(pop).toBeHidden()
+    expect(page.url()).toContain('/learning/explore-nonconformity-in-essex/')
+  })
+})

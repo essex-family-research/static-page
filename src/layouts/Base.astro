@@ -228,49 +228,115 @@ const nav = [
       // Term/citation popovers + Related articles slideshow.
       ;(() => {
         // --- Term popover: hover/focus/tap on dotted terms & citations ---
+        // Card anatomy (Michael's reference): burgundy letterspaced kicker,
+        // serif bold title, muted description, "Read more →" as a REAL link to
+        // the term's href, landscape thumbnail at the right of the text block
+        // when one exists, and a thin divider + "Photo credit: …" footer only
+        // when a credit exists (no empty shells). Citation popovers show no
+        // Read more — the marker itself jumps to the sources list.
         const terms = document.querySelectorAll('[data-term-popover]')
         if (terms.length) {
           const pop = document.createElement('div')
           pop.className = 'term-popover'
+          pop.id = 'term-popover'
           pop.setAttribute('role', 'dialog')
           pop.hidden = true
           document.body.appendChild(pop)
+          const coarsePointer = () => matchMedia('(hover: none)').matches
           let hideTimer = null
           let current = null
-          const hide = () => { pop.hidden = true; current = null }
-          const scheduleHide = () => { clearTimeout(hideTimer); hideTimer = setTimeout(hide, 350) }
+          let suppressFocusOpen = false
+          const hide = () => {
+            if (current) current.removeAttribute('aria-describedby')
+            pop.hidden = true
+            current = null
+          }
+          // Grace long enough to move the pointer into the card (>= 400ms).
+          const scheduleHide = () => { clearTimeout(hideTimer); hideTimer = setTimeout(hide, 450) }
           const show = (el) => {
             clearTimeout(hideTimer)
+            if (current && current !== el) current.removeAttribute('aria-describedby')
             current = el
             const d = el.dataset
+            const href = d.popHref || ''
+            const ext = /^https?:\/\//i.test(href)
             pop.innerHTML =
-              (d.popImg ? '<img alt="" />' : '') +
+              '<div class="pop-row"><div class="pop-main">' +
               '<p class="pop-eyebrow"></p><p class="pop-title"></p><p class="pop-desc"></p>' +
-              (d.popCredit ? '<p class="pop-credit"></p>' : '') +
-              (d.popCta ? '<p class="pop-cta"></p>' : '')
-            if (d.popImg) { const img = pop.querySelector('img'); img.src = d.popImg; img.alt = d.popImgAlt || '' }
+              (d.popCta ? '<p class="pop-cta">' + (href ? '<a class="pop-more"></a>' : '<span class="pop-more"></span>') + '</p>' : '') +
+              '</div>' +
+              (d.popImg ? '<img class="pop-thumb" alt="" />' : '') +
+              '</div>' +
+              (d.popCredit ? '<div class="pop-foot"><p class="pop-credit"></p></div>' : '')
+            if (d.popImg) { const img = pop.querySelector('.pop-thumb'); img.src = d.popImg; img.alt = d.popImgAlt || '' }
             pop.querySelector('.pop-eyebrow').textContent = d.popEyebrow || ''
             pop.querySelector('.pop-title').textContent = d.popTitle || ''
             pop.querySelector('.pop-desc').textContent = d.popDesc || ''
-            if (d.popCredit) pop.querySelector('.pop-credit').textContent = d.popCredit
-            if (d.popCta) pop.querySelector('.pop-cta').textContent = d.popCta + ' ›'
+            pop.setAttribute('aria-label', d.popTitle || 'Context')
+            const more = pop.querySelector('.pop-more')
+            if (more) {
+              more.textContent = (d.popCta || 'Read more') + ' →'
+              if (more.tagName === 'A') {
+                more.href = href
+                if (ext) { more.target = '_blank'; more.rel = 'noopener noreferrer' }
+              }
+            }
+            if (d.popCredit) pop.querySelector('.pop-credit').textContent = 'Photo credit: ' + d.popCredit
             pop.hidden = false
+            el.setAttribute('aria-describedby', pop.id)
+            // Position: centred on the term, clamped horizontally inside the
+            // viewport (12px margins), flipped above the term when there is
+            // not enough room below. Absolute positioning: no layout shift.
             const r = el.getBoundingClientRect()
             const pw = pop.offsetWidth
+            const ph = pop.offsetHeight
+            const spaceBelow = innerHeight - r.bottom - 16
+            const flip = ph > spaceBelow && r.top - 16 > spaceBelow
             const left = Math.min(Math.max(12, r.left + scrollX + r.width / 2 - pw / 2), scrollX + innerWidth - pw - 12)
             pop.style.left = left + 'px'
-            pop.style.top = (r.bottom + scrollY + 8) + 'px'
+            pop.style.top = (flip ? r.top + scrollY - ph - 8 : r.bottom + scrollY + 8) + 'px'
           }
           terms.forEach((el) => {
+            let pressPointerType = null
+            let openAtPointerDown = false
             el.addEventListener('mouseenter', () => show(el))
             el.addEventListener('mouseleave', scheduleHide)
-            el.addEventListener('focus', () => show(el))
+            el.addEventListener('focus', () => {
+              if (suppressFocusOpen) { suppressFocusOpen = false; return }
+              show(el)
+            })
             el.addEventListener('blur', scheduleHide)
-            el.addEventListener('touchstart', () => show(el), { passive: true })
+            // Remember how this activation started (same pattern as the figure
+            // popover): pointer type of the press, and whether the card was
+            // already open when it began.
+            el.addEventListener('pointerdown', (e) => {
+              pressPointerType = e.pointerType || 'mouse'
+              openAtPointerDown = current === el && !pop.hidden
+            })
+            el.addEventListener('click', (e) => {
+              const pressType = pressPointerType
+              pressPointerType = null
+              // Coarse pointers (touch): the first tap opens the popover
+              // without navigating, a further tap follows the link. Mouse
+              // clicks and keyboard activation follow the link directly.
+              const tap = pressType != null && pressType !== 'mouse' && coarsePointer()
+              if (tap && !openAtPointerDown) { e.preventDefault(); show(el); return }
+              hide()
+            })
           })
           pop.addEventListener('mouseenter', () => clearTimeout(hideTimer))
           pop.addEventListener('mouseleave', scheduleHide)
-          document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide() })
+          document.addEventListener('keydown', (e) => {
+            if (e.key !== 'Escape' || !current) return
+            const trigger = current
+            hide()
+            // Escape closes AND returns focus to the term link (without
+            // reopening the card on the way back).
+            if (document.activeElement !== trigger) {
+              suppressFocusOpen = true
+              trigger.focus()
+            }
+          })
           document.addEventListener('pointerdown', (e) => {
             if (current && e.target !== current && !pop.contains(e.target)) hide()
           })

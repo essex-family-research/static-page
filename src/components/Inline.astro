@@ -1,25 +1,32 @@
 ---
 import {
-  parseInline, contextPreview,
-  type InlineSegment, type CatalogCitation,
+  parseInline, contextPreview, popoverThumb, termKey,
+  type InlineSegment, type CatalogCitation, type TermTracker,
 } from '../data/learning'
-// Inline rendering matched to the old CatalogArticleView: burgundy links,
-// dotted-underline context terms with a hover/focus popover preview, and
-// superscript citation markers with a citation popover that jump to the
-// numbered Sources & references list.
+// Inline rendering matched to the old CatalogArticleView: burgundy article
+// links, dotted-underline context terms with a hover/focus popover preview
+// (FIRST occurrence of each entity in an article only — later repeats render
+// as plain text), and superscript citation markers with a citation popover
+// that jump to the numbered Sources & references list.
+// terms="off" (editorial review / sources lists): preview links render as
+// plain article links — no underline, no popover — and never consume a term.
 const props = Astro.props as {
   text?: string
   segments?: InlineSegment[]
   citations?: CatalogCitation[]
+  tracker?: TermTracker
+  terms?: 'on' | 'off'
 }
 const segments = props.segments ?? parseInline(props.text ?? '')
 const citations = props.citations ?? []
+const tracker = props.tracker
+const terms = props.terms ?? 'on'
 const citationFor = (id: string) => citations.find((c) => c.id === id)
 ---
 {segments.map((s) => {
   if (s.type === 'text') return s.text
-  if (s.type === 'strong') return <strong><Astro.self segments={s.segments} citations={citations} /></strong>
-  if (s.type === 'italic') return <em><Astro.self segments={s.segments} citations={citations} /></em>
+  if (s.type === 'strong') return <strong><Astro.self segments={s.segments} citations={citations} tracker={tracker} terms={terms} /></strong>
+  if (s.type === 'italic') return <em><Astro.self segments={s.segments} citations={citations} tracker={tracker} terms={terms} /></em>
   if (s.type === 'citation') {
     const c = citationFor(s.id)
     return (
@@ -31,23 +38,30 @@ const citationFor = (id: string) => citations.find((c) => c.id === id)
           data-pop-eyebrow={c?.eyebrow ?? 'Citation'}
           data-pop-title={c?.title}
           data-pop-desc={c?.description}
-          data-pop-img={c?.image?.src}
+          data-pop-img={popoverThumb(c?.image?.src)}
           data-pop-img-alt={c?.image?.alt}
+          data-pop-credit={c?.image?.credit}
         >[{s.id}]</a>
       </sup>
     )
   }
   const preview = contextPreview(s.href)
+  const external = s.external ? { target: '_blank', rel: 'noopener noreferrer' as const } : {}
+  // terms="off": plain article link, no popover, no first-occurrence claim.
+  if (terms === 'off') return <a href={s.href} class="article-link" {...external}>{s.text}</a>
+  // First occurrence only: repeats of the same entity are plain text.
+  if (preview && tracker && !tracker.claim(termKey(s.href, preview.title))) return s.text
   return (
     <a
       href={s.href}
       class={preview ? 'term-link' : 'article-link'}
-      {...(s.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+      {...external}
       data-term-popover={preview ? '' : undefined}
+      data-pop-href={preview ? s.href : undefined}
       data-pop-eyebrow={preview?.eyebrow}
       data-pop-title={preview?.title}
       data-pop-desc={preview?.description}
-      data-pop-img={preview?.image?.src}
+      data-pop-img={popoverThumb(preview?.image?.src)}
       data-pop-img-alt={preview?.image?.alt}
       data-pop-credit={preview?.image?.credit}
       data-pop-cta={preview?.ctaLabel ?? 'Read more'}

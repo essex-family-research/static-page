@@ -7,7 +7,7 @@ import ArticleBlocks from '../../components/ArticleBlocks.astro'
 import Inline from '../../components/Inline.astro'
 import {
   articles, articlePath, canonicalUrl, heroImageFor, bodyBlocks,
-  relatedArticles, articleReadingMinutes,
+  relatedArticles, articleReadingMinutes, createTermTracker,
   type CatalogArticle, type CatalogBlock,
 } from '../../data/learning'
 
@@ -30,6 +30,9 @@ const headings = blocks.filter((b) => b.type === 'heading' && b.level === 2)
 const slugify = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 const citations = a.citations ?? []
 const references = a.references ?? []
+// One first-occurrence term tracker for the whole article (all section groups
+// share it, in document order): each entity is a popover term only once.
+const tracker = createTermTracker()
 const hasSources = citations.length + references.length > 0
 // Alternation continues after the body groups.
 const band = (i: number) => (i % 2 === 0 ? 'band-white' : 'band-alt')
@@ -71,7 +74,7 @@ const relatedBand = band(bandIndex++)
     {groups.map((group, i) => (
       <section class={`article-section ${band(i)}`}>
         <div class="article-column article-body">
-          <ArticleBlocks blocks={group} citations={citations} />
+          <ArticleBlocks blocks={group} citations={citations} tracker={tracker} />
         </div>
       </section>
     ))}
@@ -82,7 +85,7 @@ const relatedBand = band(bandIndex++)
           {a.editorialReview && (
             <div class="editorial-review" id="editorial-review">
               <h2 class="article-h2">{a.editorialReview.heading ?? 'Editorial review'}</h2>
-              <ul>{a.editorialReview.items.map((item) => <li><Inline text={item} citations={citations} /></li>)}</ul>
+              <ul>{a.editorialReview.items.map((item) => <li><Inline text={item} citations={citations} terms="off" /></li>)}</ul>
             </div>
           )}
           {hasSources && (

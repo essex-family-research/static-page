@@ -3,6 +3,8 @@ import { readFileSync } from 'node:fs'
 import {
   articles, sections, articlePath, canonicalUrl, cardImage, heroImageFor, bodyBlocks, relatedArticles, contextPreview,
   articleToPlainText, parseInline, inlineToText,
+  termKey, createTermTracker,
+  type CatalogArticle, type InlineSegment,
 } from '../../src/data/learning'
 import { buildManifest } from '../../src/lib/manifest'
 
@@ -104,6 +106,86 @@ describe('content manifest', () => {
     const docs = JSON.parse(readFileSync(new URL('../../docs/content-manifest.json', import.meta.url), 'utf8'))
     expect(docs.schemaVersion).toBe(1)
     expect(docs.items).toHaveLength(17)
+  })
+})
+
+/** Mirror of the Inline.astro render walk: which links become term-links. */
+function termLinkCounts(a: CatalogArticle) {
+  const tracker = createTermTracker()
+  const keys = new Set<string>()
+  let previewLinks = 0
+  let claimed = 0
+  let repeats = 0
+  const walk = (segs: InlineSegment[]) => {
+    for (const s of segs) {
+      if (s.type === 'strong' || s.type === 'italic') walk(s.segments)
+      else if (s.type === 'link') {
+        const preview = contextPreview(s.href)
+        if (!preview) continue
+        previewLinks += 1
+        const key = termKey(s.href, preview.title)
+        keys.add(key)
+        if (tracker.claim(key)) claimed += 1
+        else repeats += 1
+      }
+    }
+  }
+  for (const b of bodyBlocks(a)) {
+    if (b.type === 'paragraph') walk(parseInline(b.text))
+    else if (b.type === 'bioList') for (const e of b.entries) walk(parseInline(e.text))
+    else if (b.type === 'cardGrid') {
+      if (b.intro) walk(parseInline(b.intro))
+      for (const c of b.cards) walk(parseInline(c.text))
+    }
+  }
+  return { previewLinks, claimed, repeats, uniqueEntities: keys.size }
+}
+
+describe('first-occurrence term dedupe', () => {
+  it('termKey treats possessive and case variants as one entity', () => {
+    expect(termKey('https://en.wikipedia.org/wiki/Maldon', "Maldon's")).toBe(termKey('/x/', 'Maldon'))
+    expect(termKey('https://en.wikipedia.org/wiki/Maldon', '  MALDON ')).toBe(termKey('/x/', 'maldon'))
+    expect(termKey('/a/', 'Quaker  Meeting House')).toBe(termKey('/b/', 'quaker meeting house'))
+  })
+  it('termKey dedupes the same title reached via different hrefs', () => {
+    expect(termKey('https://en.wikipedia.org/wiki/Maldon', 'Maldon'))
+      .toBe(termKey('/learning/explore-nonconformity-in-essex/', 'Maldon'))
+  })
+  it('termKey falls back to normalized href when there is no preview', () => {
+    expect(termKey('https://example.org/Thing/')).toBe(termKey('https://example.org/thing'))
+    expect(termKey('https://example.org/thing#part')).toBe(termKey('https://example.org/thing'))
+    expect(termKey('https://example.org/thing')).not.toBe(termKey('https://example.org/other'))
+  })
+  it('tracker claims each key once; repeats return false', () => {
+    const tracker = createTermTracker()
+    expect(tracker.claim('title:maldon')).toBe(true)
+    expect(tracker.claim('title:maldon')).toBe(false)
+    expect(tracker.claim('title:maldon')).toBe(false)
+    expect(tracker.claim('title:essex')).toBe(true)
+  })
+  it('trackers are independent per article', () => {
+    const one = createTermTracker()
+    const two = createTermTracker()
+    expect(one.claim('title:maldon')).toBe(true)
+    expect(two.claim('title:maldon')).toBe(true)
+  })
+  it('total term-links after dedupe = unique entities per article', () => {
+    const totals = { previewLinks: 0, claimed: 0, repeats: 0 }
+    for (const a of articles) {
+      const counts = termLinkCounts(a)
+      // one popover term per distinct entity, later repeats are plain text
+      expect(counts.claimed, a.slug).toBe(counts.uniqueEntities)
+      expect(counts.claimed + counts.repeats, a.slug).toBe(counts.previewLinks)
+      totals.previewLinks += counts.previewLinks
+      totals.claimed += counts.claimed
+      totals.repeats += counts.repeats
+    }
+    // Audit (2026-12-19) counted 206 term-links / 18 duplicate extras (e.g.
+    // dissenting-voices 6). The 18 repeats match exactly; the rendered count
+    // is 205 because the audit's 206th is a raw markdown link inside a
+    // references[].label on explore-nonconformity ("[John Wesley](…)") — that
+    // text renders verbatim in the sources list and is never an Inline term.
+    expect(totals).toEqual({ previewLinks: 205, claimed: 187, repeats: 18 })
   })
 })
 
