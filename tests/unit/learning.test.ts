@@ -238,7 +238,17 @@ describe('first-occurrence term dedupe', () => {
     // Six Research Strategies articles added 2026-12-20 (Places /
     // About Ancestors labels) bring the totals to 380 preview links,
     // 326 first-occurrence underlines, 54 repeats plain.
-    expect(totals).toEqual({ previewLinks: 380, claimed: 326, repeats: 54 })
+    // Reader review 2026-12-20: repaired link destinations kept their
+    // context-link previews (URL-encoded John Owen, Pilgrims_Hatch, and
+    // Cedd/Tilty/Wool_church/Advowson/Baptistery key renames) and new
+    // first-occurrence term links (Quarter Sessions, Act of Supremacy,
+    // Papistry, Glorious Revolution, Jesuit, Hundred Rolls, fief, forest
+    // law, Dissolution of the Monasteries, One Name Study, lay
+    // impropriators, chancel, nave, chapel-of-ease, sureties, Prerogative
+    // Court of Canterbury, CAMPOP, muster rolls, and the five next-step
+    // closing paragraphs) give 398 preview links,
+    // 345 first-occurrence underlines, 53 repeats plain.
+    expect(totals).toEqual({ previewLinks: 398, claimed: 345, repeats: 53 })
   })
 })
 

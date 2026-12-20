@@ -1,6 +1,7 @@
 ---
 import Inline from './Inline.astro'
 import ArticleFigure from './ArticleFigure.astro'
+import SourceNote from './SourceNote.astro'
 import type { CatalogBlock, CatalogCitation, TermTracker } from '../data/learning'
 const { blocks, citations = [], tracker } = Astro.props as { blocks: CatalogBlock[]; citations?: CatalogCitation[]; tracker?: TermTracker }
 const pieColors = ['#8b071c', '#c24b5e', '#e08a97', '#5f5f64', '#9a9aa0', '#c9c9ce', '#e3e3e8', '#f0d9dc', '#7a4a52', '#b98a92']
@@ -40,11 +41,7 @@ const slugify = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').repla
           <div>
             <h3>{e.name}{e.dates && <span class="bio-dates"> · {e.dates}</span>}</h3>
             <p><Inline text={e.text} citations={citations} tracker={tracker} /></p>
-            {e.image?.sourceLabel && (
-              <p class="fig-source">{e.image.sourceUrl
-                ? <a href={e.image.sourceUrl} target="_blank" rel="noopener noreferrer">{e.image.sourceLabel}</a>
-                : e.image.sourceLabel}</p>
-            )}
+            <SourceNote label={e.image?.sourceLabel} url={e.image?.sourceUrl} />
           </div>
         </article>
       ))}
@@ -65,14 +62,7 @@ const slugify = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').repla
           ))}</tbody>
         </table>
       </div>
-      {(b.table.sourceLabel || b.table.sourceNote) && (
-        <p class="fig-source">
-          {b.table.sourceLabel && (b.table.sourceUrl
-            ? <a href={b.table.sourceUrl} target="_blank" rel="noopener noreferrer">{b.table.sourceLabel}</a>
-            : b.table.sourceLabel)}
-          {b.table.sourceNote && <> {b.table.sourceNote}</>}
-        </p>
-      )}
+      <SourceNote label={b.table.sourceLabel} url={b.table.sourceUrl} note={b.table.sourceNote} />
     </figure>
   )
   : b.type === 'pieChart' ? (
@@ -89,14 +79,7 @@ const slugify = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').repla
         </ul>
       </div>
       {b.chart.summary && <p class="pie-summary">{b.chart.summary}</p>}
-      {(b.chart.sourceLabel || b.chart.sourceNote) && (
-        <p class="fig-source">
-          {b.chart.sourceLabel && (b.chart.sourceUrl
-            ? <a href={b.chart.sourceUrl} target="_blank" rel="noopener noreferrer">{b.chart.sourceLabel}</a>
-            : b.chart.sourceLabel)}
-          {b.chart.sourceNote && <> {b.chart.sourceNote}</>}
-        </p>
-      )}
+      <SourceNote label={b.chart.sourceLabel} url={b.chart.sourceUrl} note={b.chart.sourceNote} />
     </figure>
   )
   : (

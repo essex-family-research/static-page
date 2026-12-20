@@ -379,9 +379,9 @@
    "credit": "Wikimedia Commons"
   }
  },
- "https://en.wikipedia.org/wiki/Pilgrim_Hatch": {
+ "https://en.wikipedia.org/wiki/Pilgrims_Hatch": {
   "eyebrow": "Place",
-  "title": "Pilgrim Hatch",
+  "title": "Pilgrims Hatch",
   "description": "A locality mentioned in this article’s account of Essex religious history. Open the linked geographical entry for further context."
  },
  "https://en.wikipedia.org/wiki/Predestination": {
@@ -579,10 +579,10 @@
    "credit": "Wikimedia Commons"
   }
  },
- "https://heritage.essex.gov.uk/Monument/MEX40599": {
-  "eyebrow": "Supporting source · original unresolved",
-  "title": "Reference [5] · Chelmer and Blackwater Navigation",
-  "description": "The Essex heritage record documents Lord Petre’s support for the navigation; the archive article provides context on Catholic relief. The original citation remains unknown."
+ "https://en.wikipedia.org/wiki/Chelmer_and_Blackwater_Navigation": {
+  "eyebrow": "PLACE",
+  "title": "Chelmer and Blackwater Navigation",
+  "description": "A canal company whose waterway connects Chelmsford to the sea at Heybridge Basin, near Maldon; Robert, 9th Baron Petre, was its first chairman."
  },
  "https://historicengland.org.uk/listing/the-list/list-entry/1021226": {
   "eyebrow": "Supporting source · original unresolved",
@@ -1219,7 +1219,7 @@
   "title": "Sir Thomas Fowell Buxton",
   "description": "British reformer associated with abolition and prison reform; his wife Hannah Gurney came from a prominent Quaker family."
  },
- "https://en.wikipedia.org/wiki/John_Owen_(theologian)": {
+ "https://en.wikipedia.org/wiki/John_Owen_%28theologian%29": {
   "eyebrow": "Historical person",
   "title": "John Owen",
   "description": "English Puritan theologian and preacher (1616–1683)."
@@ -1659,7 +1659,7 @@
   "title": "Benefice / living",
   "description": "A church post with an income, such as a rectory or vicarage; a clergyman was presented to a living by its patron."
  },
- "https://hansard.parliament.uk/Lords/1909-08-05/debates/fadfda2d-755d-40f9-a0fe-472b872f1dda/TheUp-KeepOfChurchChancels": {
+ "https://en.wikisource.org/wiki/Encyclop%C3%A6dia_Britannica,_Ninth_Edition/Advowson": {
   "eyebrow": "TERM",
   "title": "Advowson / patron",
   "description": "The patron’s right to present a clergyman to a benefice; often held by the lord of the manor or a religious house."
@@ -1719,7 +1719,7 @@
    "credit": "Acabashi, CC BY-SA 4.0"
   }
  },
- "https://heritage.essex.gov.uk/Monument/MEX5042": {
+ "https://en.wikipedia.org/wiki/Wool_church": {
   "eyebrow": "TERM",
   "title": "Wool church",
   "description": "A large, richly built medieval church paid for by a town’s wool-trade prosperity; Thaxted also grew rich on cutlery.",
@@ -1739,7 +1739,7 @@
    "credit": "Trevor Harris, CC BY-SA 2.0"
   }
  },
- "https://catuk.org/building/baptist-church-eld-lane-north-side/": {
+ "https://en.wikipedia.org/wiki/Baptistery": {
   "eyebrow": "TERM",
   "title": "Baptistery",
   "description": "A pool or font for baptising believers by immersion, in some Baptist chapels hidden beneath removable pews or flooring."
@@ -1764,7 +1764,7 @@
    "credit": "Michael Garlick, CC BY-SA 2.0"
   }
  },
- "https://heritage.essex.gov.uk/Monument/MEX4217": {
+ "https://en.wikipedia.org/wiki/Tilty": {
   "eyebrow": "PLACE",
   "title": "Tilty",
   "description": "Rural Essex parish where a Cistercian abbey was founded in 1153; only fragments of the abbey survive.",
@@ -1824,7 +1824,7 @@
    "credit": "Mike Faherty, CC BY-SA 2.0"
   }
  },
- "https://heritage.essex.gov.uk/Monument/MEX384": {
+ "https://en.wikipedia.org/wiki/Cedd": {
   "eyebrow": "PERSON",
   "title": "Bishop Cedd",
   "description": "Northumbrian monk sent to evangelise the East Saxons in 653 and made their bishop in 654; founder of Bradwell chapel by tradition.",

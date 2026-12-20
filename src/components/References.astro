@@ -46,7 +46,7 @@ const orphanCitations = citations.slice(references.length)
     <h2 class="references-title">References</h2>
     {note && <p class="reference-note">{note}</p>}
     {editorialItems.length > 0 && (
-      <div class="editorial-notes">
+      <div class="editorial-notes" id="editorial-review">
         <p class="references-kicker">Editorial verification notes</p>
         <ol class="editorial-notes-list">
           {editorialItems.map((item) => (

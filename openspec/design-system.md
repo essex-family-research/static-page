@@ -120,6 +120,30 @@ off-system styles.
   subtitle→paragraph ~14px, responsive at all widths, no double-margin
   stacking. Line-height inside paragraphs is unchanged. Blog reuses this.
 
+## Shared components (Michael: never two components that do the same function)
+- One component per function; pages compose them and must not hand-roll the
+  same markup. Current inventory and reuse:
+  - `src/components/ArticleFigure.astro` — the image figure with title-only
+    overlay, "Image details" popover and lightbox (rules above). Reused by
+    Learning article heroes/bodies AND the Mysteries figure pairs; Blog
+    article images reuse it unchanged. No per-section figure implementations.
+  - `src/components/ArticleCard.astro` — the learning card. Reused by the
+    Learning index grid (`variant="index"`, shows "N min read") and the
+    Learning article related-cards slideshow (`variant="related"`, circular
+    mobile thumbnail, no minutes); future Blog listings reuse it. The variant
+    keeps its real behaviour difference: index picks `cardImage`, related
+    picks `heroImageFor`, with matching `sizes`.
+  - `src/components/SourceNote.astro` — the `fig-source` credit line (label
+    is an external link when a URL is present, optional trailing note).
+    Reused by the ArticleBlocks bio image, table and pie chart sources;
+    future figure credits reuse it.
+- Shared component styles live in `src/styles/global.css` (figure frame,
+  overlay, popover, magazine float layouts, lightbox, source link) so every
+  page composing them renders identically; page-level figure layouts
+  (`.fig-pair`, `.table-fig`, `.pie-fig`, Mysteries `.wide-fig` / `.split-fig`)
+  keep their page rules in `src/styles/learning.css`. Unit tests in
+  `tests/unit/components.test.ts` enforce the consolidation.
+
 ## QA gate
 - Self-review rendered pages (desktop, tablet, mobile) for balance,
   proportion and readability like a professional designer before
