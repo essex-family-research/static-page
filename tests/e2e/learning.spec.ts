@@ -24,7 +24,7 @@ test('article renders body, figures, references and OG tags', async ({ page }) =
   await expect(page.locator('h1')).toContainText('Catholic History in Essex')
   await expect(page.locator('.article-body p').first()).toBeAttached()
   await expect(page.locator('.article .fig img').first()).toBeAttached()
-  await expect(page.locator('.references li').first()).toBeAttached()
+  await expect(page.locator('.source-list li').first()).toBeAttached()
   await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'article')
   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
     'content', 'https://essexfr.org/learning/catholic-history/')
@@ -107,4 +107,93 @@ test('accessibility: no serious/critical axe violations on learning + mysteries'
     const bad = results.violations.filter((v) => ['serious', 'critical'].includes(v.impact ?? ''))
     expect(bad.map((v) => `${path} ${v.id}: ${v.help}`)).toEqual([])
   }
+})
+
+test('historical image: bottom overlay, details popover, lightbox (old component)', async ({ page }) => {
+  await page.goto('/learning/catholic-history/')
+  const fig = page.locator('[data-hist-fig]').first()
+  const overlay = fig.locator('.fig-overlay')
+  await expect(overlay).toBeAttached()
+  await expect(fig.locator('.fig-overlay-title')).toContainText('Ingatestone Hall')
+  // overlay sits at the bottom of the image, centred white serif on gradient
+  const figBox = await fig.locator('.fig-frame').boundingBox()
+  const ovBox = await overlay.boundingBox()
+  expect(Math.abs(ovBox!.y + ovBox!.height - (figBox!.y + figBox!.height))).toBeLessThanOrEqual(2)
+  const ovStyle = await overlay.evaluate((el) => {
+    const cs = getComputedStyle(el)
+    return { bg: cs.backgroundImage, color: cs.color, align: cs.textAlign, font: cs.fontFamily }
+  })
+  expect(ovStyle.bg).toContain('linear-gradient')
+  expect(ovStyle.color).toBe('rgb(255, 255, 255)')
+  expect(ovStyle.align).toBe('center')
+  expect(ovStyle.font.toLowerCase()).toMatch(/georgia|serif/)
+  // hover shows the Image details popover
+  await fig.hover()
+  const details = fig.locator('.fig-details')
+  await expect(details).toBeVisible()
+  await expect(details.locator('.fig-details-eyebrow')).toHaveText('Image details')
+  await expect(fig.locator('.fig-trigger')).toHaveAttribute('aria-expanded', 'true')
+  // click opens lightbox, Escape closes and restores focus
+  await fig.locator('.fig-trigger').click()
+  const lightbox = page.locator('[data-testid="image-lightbox"]')
+  await expect(lightbox).toBeVisible()
+  await expect(page.locator('.lightbox-close')).toBeFocused()
+  await page.keyboard.press('Escape')
+  await expect(lightbox).toBeHidden()
+  await expect(fig.locator('.fig-trigger')).toBeFocused()
+  // keyboard: focus opens details, Escape closes
+  await page.locator('body').click({ position: { x: 5, y: 5 } })
+  await fig.locator('.fig-trigger').focus()
+  await expect(details).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(details).toBeHidden()
+})
+
+test('every article has a hero; sources numbered; related slideshow of 3', async ({ page }) => {
+  for (const slug of ['protestant-tradition', 'geography-of-the-wood-surname', 'honorable-mention']) {
+    await page.goto(`/learning/${slug}/`)
+    await expect(page.locator('.article-head [data-hist-fig] img')).toBeAttached()
+  }
+  await page.goto('/learning/dissenting-voices/')
+  await expect(page.getByRole('heading', { name: 'Sources & references' })).toBeAttached()
+  const firstSource = page.locator('.source-list li').first()
+  await expect(firstSource.locator('.source-num')).toHaveText('[1]')
+  const align = await page.locator('.sources').evaluate((el) => getComputedStyle(el).textAlign)
+  expect(align).toBe('left')
+  // citation marker jumps to matching numbered entry
+  const marker = page.locator('sup.cite a').first()
+  const href = await marker.getAttribute('href')
+  expect(href).toMatch(/^#source-citation-/)
+  await expect(page.locator(href!)).toBeAttached()
+  // related: pool > 3, exactly 3 visible in the slideshow window (desktop)
+  const cards = page.locator('.related-card')
+  expect(await cards.count()).toBeGreaterThan(3)
+  const box = await page.locator('.related-slideshow').boundingBox()
+  const first = await cards.first().boundingBox()
+  if (page.viewportSize()!.width > 760) {
+    // desktop/tablet: 3 (or 2) cards visible in the slideshow window
+    expect(first!.width).toBeLessThan(box!.width / 2)
+  } else {
+    // mobile: horizontal rows with a small circular thumbnail before the title
+    const thumb = await cards.first().locator('.learn-card-img').boundingBox()
+    expect(Math.round(thumb!.width)).toBe(56)
+    expect(Math.round(thumb!.height)).toBe(56)
+    const radius = await cards.first().locator('.learn-card-img')
+      .evaluate((el) => getComputedStyle(el).borderRadius)
+    expect(radius).toContain('50%')
+    const titleBox = await cards.first().locator('h3').boundingBox()
+    expect(thumb!.x).toBeLessThan(titleBox!.x)
+  }
+})
+
+test('term popover on dotted underlined terms', async ({ page }) => {
+  await page.goto('/learning/explore-nonconformity-in-essex/')
+  const term = page.locator('[data-term-popover]').first()
+  await expect(term).toBeAttached()
+  await term.hover()
+  const pop = page.locator('.term-popover')
+  await expect(pop).toBeVisible()
+  await expect(pop.locator('.pop-title')).not.toBeEmpty()
+  await page.keyboard.press('Escape')
+  await expect(pop).toBeHidden()
 })

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import {
-  articles, sections, articlePath, canonicalUrl, cardImage,
+  articles, sections, articlePath, canonicalUrl, cardImage, heroImageFor, bodyBlocks, relatedArticles, contextPreview,
   articleToPlainText, parseInline, inlineToText,
 } from '../../src/data/learning'
 import { buildManifest } from '../../src/lib/manifest'
@@ -104,5 +104,27 @@ describe('content manifest', () => {
     const docs = JSON.parse(readFileSync(new URL('../../docs/content-manifest.json', import.meta.url), 'utf8'))
     expect(docs.schemaVersion).toBe(1)
     expect(docs.items).toHaveLength(17)
+  })
+})
+
+describe('readability audit fixes', () => {
+  it('every article has a hero image', () => {
+    for (const a of articles) expect(heroImageFor(a)?.src, a.slug).toBeTruthy()
+  })
+  it('promoted hero figure is not duplicated in the body', () => {
+    for (const a of articles.filter((x) => !x.heroImage)) {
+      const hero = heroImageFor(a)!
+      const dupes = bodyBlocks(a).filter((b) => b.type === 'figure' && b.image.src === hero.src)
+      expect(dupes, a.slug).toHaveLength(0)
+    }
+  })
+  it('related pool has up to 8, same section first', () => {
+    const rel = relatedArticles(articles[0])
+    expect(rel.length).toBeGreaterThan(3)
+    expect(rel[0].categoryLabel).toBe(articles[0].categoryLabel)
+  })
+  it('context previews resolve for curated terms and internal articles', () => {
+    expect(contextPreview('https://en.wikipedia.org/wiki/Act_of_Uniformity_1662')?.title).toBeTruthy()
+    expect(contextPreview('/learning/catholic-history/')?.ctaLabel).toBe('Read the article')
   })
 })

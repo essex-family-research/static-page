@@ -1,8 +1,8 @@
 ---
 import Inline from './Inline.astro'
 import ArticleFigure from './ArticleFigure.astro'
-import type { CatalogBlock } from '../data/learning'
-const { blocks } = Astro.props as { blocks: CatalogBlock[] }
+import type { CatalogBlock, CatalogCitation } from '../data/learning'
+const { blocks, citations = [] } = Astro.props as { blocks: CatalogBlock[]; citations?: CatalogCitation[] }
 const pieColors = ['#8b071c', '#c24b5e', '#e08a97', '#5f5f64', '#9a9aa0', '#c9c9ce', '#e3e3e8', '#f0d9dc', '#7a4a52', '#b98a92']
 function pieStyle(slices: { label: string; value: number; color?: string }[]) {
   const total = slices.reduce((s, x) => s + x.value, 0) || 100
@@ -24,7 +24,7 @@ const slugify = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').repla
       : <h3 id={b.id ?? slugify(b.text)} class="article-h3">{b.text}</h3>
   )
   : b.type === 'paragraph' ? (
-    <p class={b.variant === 'lede' ? 'lede' : b.variant === 'law' ? 'law' : undefined}><Inline text={b.text} /></p>
+    <p class={b.variant === 'lede' ? 'lede' : b.variant === 'law' ? 'law' : undefined}><Inline text={b.text} citations={citations} /></p>
   )
   : b.type === 'figure' ? <ArticleFigure image={b.image} />
   : b.type === 'figurePair' ? (
@@ -35,12 +35,11 @@ const slugify = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').repla
       {b.entries.map((e) => (
         <article class="bio">
           {e.image?.src && (
-            <img src={e.image.src} srcset={e.image.srcset} sizes="(max-width: 760px) 40vw, 200px"
-              alt={e.image.alt} width={e.image.width} height={e.image.height} loading="lazy" decoding="async" />
+            <div class="bio-fig"><ArticleFigure image={{ ...e.image, layout: 'full', presentation: 'portrait' }} /></div>
           )}
           <div>
             <h3>{e.name}{e.dates && <span class="bio-dates"> · {e.dates}</span>}</h3>
-            <p><Inline text={e.text} /></p>
+            <p><Inline text={e.text} citations={citations} /></p>
             {e.image?.sourceLabel && (
               <p class="fig-source">{e.image.sourceUrl
                 ? <a href={e.image.sourceUrl} target="_blank" rel="noopener noreferrer">{e.image.sourceLabel}</a>
@@ -103,12 +102,12 @@ const slugify = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').repla
   : (
     <div class="card-grid-block">
       {b.title && <h2 class="article-h2">{b.title}</h2>}
-      {b.intro && <p><Inline text={b.intro} /></p>}
+      {b.intro && <p><Inline text={b.intro} citations={citations} /></p>}
       <div class="mini-cards">
         {b.cards.map((c) => (
           <div class="mini-card">
             <h3>{c.href ? <a href={c.href}>{c.title}</a> : c.title}</h3>
-            <p><Inline text={c.text} /></p>
+            <p><Inline text={c.text} citations={citations} /></p>
           </div>
         ))}
       </div>

@@ -1,44 +1,97 @@
 ---
 import type { CatalogImage } from '../data/learning'
+// Ported from the old site's HistoricalImageBlockView
+// (src/blocks/BlogComponents/Component.tsx in genealogy-website-v1.0):
+// bottom-centred gradient overlay with white serif title (plus description
+// and source link per Michael's feedback), "Image details" popover on
+// hover/focus, click opens a lightbox. Behaviour is wired by the shared
+// script in Base.astro (data-hist-fig delegation).
 const { image, eager = false } = Astro.props as { image: CatalogImage; eager?: boolean }
+const title = image.title?.trim() || image.alt
+const description = image.caption || image.context
+const hasDetails = Boolean(
+  image.title || image.context || image.sourceLabel || image.creator || image.dateLabel || image.license,
+)
+const id = 'fig-' + [...(image.src ?? title)].reduce((h, c) => ((h * 31 + c.charCodeAt(0)) >>> 0), 7).toString(36)
 const cls = [
   'fig',
   image.layout === 'left' ? 'fig-left' : image.layout === 'right' ? 'fig-right' : 'fig-full',
   image.presentation === 'portrait' ? 'fig-portrait' : '',
 ].join(' ')
 const sizes = image.layout === 'left' || image.layout === 'right'
-  ? '(max-width: 760px) 62vw, 340px'
+  ? '(max-width: 760px) 92vw, 340px'
   : '(max-width: 760px) 92vw, 760px'
+const safeUrl = (u?: string) => (u && /^https?:\/\//i.test(u) ? u : undefined)
+const sourceUrl = safeUrl(image.sourceUrl)
+const licenseUrl = safeUrl(image.licenseUrl)
 ---
-<figure class={cls}>
-  {image.src && (
-    <img
-      src={image.src}
-      srcset={image.srcset}
-      sizes={sizes}
-      alt={image.alt}
-      width={image.width}
-      height={image.height}
-      loading={eager ? 'eager' : 'lazy'}
-      decoding="async"
-      style={image.objectPosition ? `object-position:${image.objectPosition}` : undefined}
-    />
-  )}
-  <figcaption>
-    <span class="fig-title">{image.title}</span>
-    {image.dateLabel && <span class="fig-date"> · {image.dateLabel}</span>}
-    {image.caption && <span class="fig-caption">{image.caption}</span>}
-    {image.context && <span class="fig-context">{image.context}</span>}
-    {(image.sourceLabel || image.creator || image.license) && (
-      <span class="fig-source">
-        {image.creator && <>{image.creator} · </>}
-        {image.sourceLabel && (image.sourceUrl
-          ? <a href={image.sourceUrl} target="_blank" rel="noopener noreferrer">{image.sourceLabel}</a>
-          : image.sourceLabel)}
-        {image.license && <> · {image.licenseUrl
-          ? <a href={image.licenseUrl} target="_blank" rel="noopener noreferrer">{image.license}</a>
-          : image.license}</>}
+<figure class={cls} data-hist-fig>
+  <div class="fig-wrap">
+    <button
+      type="button"
+      class="fig-trigger"
+      aria-label={hasDetails ? `Show image details for ${title}` : title}
+      aria-expanded={hasDetails ? 'false' : undefined}
+      aria-haspopup={hasDetails ? 'dialog' : undefined}
+      aria-controls={hasDetails ? id : undefined}
+      data-lightbox-src={image.src}
+      data-lightbox-alt={image.alt}
+      data-lightbox-title={title}
+    >
+      <span class="fig-frame">
+        {image.src && (
+          <img
+            src={image.src}
+            srcset={image.srcset}
+            sizes={sizes}
+            alt={image.alt}
+            width={image.width}
+            height={image.height}
+            loading={eager ? 'eager' : 'lazy'}
+            decoding="async"
+            style={image.objectPosition ? `object-position:${image.objectPosition}` : undefined}
+          />
+        )}
       </span>
+    </button>
+    <span class="fig-overlay" aria-hidden="false">
+      <span class="fig-overlay-title">{title}</span>
+      {description && <span class="fig-overlay-desc">{description}</span>}
+      {image.sourceLabel && (
+        <span class="fig-overlay-source">
+          Source:{' '}
+          {sourceUrl
+            ? <a href={sourceUrl} target="_blank" rel="noopener noreferrer">{image.sourceLabel}</a>
+            : image.sourceLabel}
+        </span>
+      )}
+    </span>
+    {hasDetails && (
+      <div class="fig-details" id={id} role="dialog" aria-labelledby={`${id}-title`} hidden>
+        <p class="fig-details-eyebrow">Image details</p>
+        <p class="fig-details-title" id={`${id}-title`}>{title}</p>
+        {image.context && <p class="fig-details-context">{image.context}</p>}
+        {(image.dateLabel || image.creator) && (
+          <p class="fig-details-meta">{[image.dateLabel, image.creator].filter(Boolean).join(' · ')}</p>
+        )}
+        {image.sourceLabel && (
+          <p class="fig-details-source">
+            Source:{' '}
+            {sourceUrl
+              ? <a href={sourceUrl} target="_blank" rel="noopener noreferrer">{image.sourceLabel}</a>
+              : image.sourceLabel}
+          </p>
+        )}
+        {image.license && (
+          <p class="fig-details-license">
+            License:{' '}
+            {licenseUrl
+              ? <a href={licenseUrl} target="_blank" rel="noopener noreferrer">{image.license}</a>
+              : image.license}
+          </p>
+        )}
+      </div>
     )}
-  </figcaption>
+  </div>
+  <figcaption class="sr-only">{image.alt}</figcaption>
 </figure>

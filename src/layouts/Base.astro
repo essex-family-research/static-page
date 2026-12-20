@@ -71,5 +71,188 @@ const nav = [
       requestAnimationFrame(() => setTimeout(() => document.querySelector('h1.anim')?.classList.add('in'), 120))
       if (reducedMotion) document.querySelectorAll('.reveal,.anim').forEach((el) => el.classList.add('in'))
     </script>
+
+    <script is:inline>
+      // Historical image figures (old HistoricalImageBlockView behaviour):
+      // hover/focus shows the "Image details" popover (500ms grace on leave,
+      // Escape / outside pointerdown closes), click opens the lightbox
+      // (Escape/backdrop closes, focus trapped on close, restored after).
+      ;(() => {
+        const figures = document.querySelectorAll('[data-hist-fig]')
+        if (!figures.length) return
+        let lightbox = null
+        let lastTrigger = null
+        let suppressFocusOpen = false
+        const closeDetails = (fig) => {
+          const d = fig.querySelector('.fig-details')
+          if (d) d.hidden = true
+          fig.querySelector('.fig-trigger')?.setAttribute('aria-expanded', 'false')
+        }
+        const openDetails = (fig) => {
+          const d = fig.querySelector('.fig-details')
+          if (!d) return
+          d.hidden = false
+          fig.querySelector('.fig-trigger')?.setAttribute('aria-expanded', 'true')
+        }
+        const ensureLightbox = () => {
+          if (lightbox) return lightbox
+          lightbox = document.createElement('div')
+          lightbox.className = 'lightbox'
+          lightbox.hidden = true
+          lightbox.innerHTML =
+            '<div class="lightbox-inner" role="dialog" aria-modal="true" data-testid="image-lightbox">' +
+            '<img alt="" />' +
+            '<button type="button" class="lightbox-close" aria-label="Close image viewer">' +
+            '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg>' +
+            '</button></div>'
+          document.body.appendChild(lightbox)
+          lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox() })
+          lightbox.querySelector('.lightbox-close').addEventListener('click', closeLightbox)
+          return lightbox
+        }
+        const closeLightbox = () => {
+          if (!lightbox || lightbox.hidden) return
+          lightbox.hidden = true
+          document.body.style.overflow = ''
+          suppressFocusOpen = true
+          lastTrigger?.focus()
+        }
+        const openLightbox = (trigger) => {
+          const lb = ensureLightbox()
+          const img = lb.querySelector('img')
+          img.src = trigger.dataset.lightboxSrc
+          img.alt = trigger.dataset.lightboxAlt || ''
+          lb.querySelector('.lightbox-inner').setAttribute('aria-label', 'Image viewer: ' + (trigger.dataset.lightboxTitle || ''))
+          lastTrigger = trigger
+          lb.hidden = false
+          document.body.style.overflow = 'hidden'
+          setTimeout(() => lb.querySelector('.lightbox-close').focus(), 0)
+        }
+        document.addEventListener('keydown', (e) => {
+          if (lightbox && !lightbox.hidden) {
+            if (e.key === 'Escape') { e.preventDefault(); closeLightbox() }
+            if (e.key === 'Tab') { e.preventDefault(); lightbox.querySelector('.lightbox-close').focus() }
+            return
+          }
+          if (e.key === 'Escape') figures.forEach(closeDetails)
+        })
+        document.addEventListener('pointerdown', (e) => {
+          figures.forEach((fig) => { if (!fig.contains(e.target)) closeDetails(fig) })
+        })
+        figures.forEach((fig) => {
+          const trigger = fig.querySelector('.fig-trigger')
+          let timer = null
+          const cancel = () => { if (timer) { clearTimeout(timer); timer = null } }
+          const schedule = () => {
+            cancel()
+            timer = setTimeout(() => {
+              timer = null
+              if (!fig.contains(document.activeElement)) closeDetails(fig)
+            }, 500)
+          }
+          fig.addEventListener('mouseenter', () => { cancel(); openDetails(fig) })
+          fig.addEventListener('mouseleave', schedule)
+          fig.addEventListener('focusin', cancel)
+          fig.addEventListener('focusout', (e) => { if (!fig.contains(e.relatedTarget)) schedule() })
+          trigger?.addEventListener('focus', () => {
+            if (suppressFocusOpen) { suppressFocusOpen = false; return }
+            openDetails(fig)
+          })
+          trigger?.addEventListener('click', () => {
+            openDetails(fig)
+            if (trigger.dataset.lightboxSrc) openLightbox(trigger)
+          })
+        })
+      })()
+    </script>
+
+    <script is:inline>
+      // Term/citation popovers + Related articles slideshow.
+      ;(() => {
+        // --- Term popover: hover/focus/tap on dotted terms & citations ---
+        const terms = document.querySelectorAll('[data-term-popover]')
+        if (terms.length) {
+          const pop = document.createElement('div')
+          pop.className = 'term-popover'
+          pop.setAttribute('role', 'dialog')
+          pop.hidden = true
+          document.body.appendChild(pop)
+          let hideTimer = null
+          let current = null
+          const hide = () => { pop.hidden = true; current = null }
+          const scheduleHide = () => { clearTimeout(hideTimer); hideTimer = setTimeout(hide, 350) }
+          const show = (el) => {
+            clearTimeout(hideTimer)
+            current = el
+            const d = el.dataset
+            pop.innerHTML =
+              (d.popImg ? '<img alt="" />' : '') +
+              '<p class="pop-eyebrow"></p><p class="pop-title"></p><p class="pop-desc"></p>' +
+              (d.popCredit ? '<p class="pop-credit"></p>' : '') +
+              (d.popCta ? '<p class="pop-cta"></p>' : '')
+            if (d.popImg) { const img = pop.querySelector('img'); img.src = d.popImg; img.alt = d.popImgAlt || '' }
+            pop.querySelector('.pop-eyebrow').textContent = d.popEyebrow || ''
+            pop.querySelector('.pop-title').textContent = d.popTitle || ''
+            pop.querySelector('.pop-desc').textContent = d.popDesc || ''
+            if (d.popCredit) pop.querySelector('.pop-credit').textContent = d.popCredit
+            if (d.popCta) pop.querySelector('.pop-cta').textContent = d.popCta + ' ›'
+            pop.hidden = false
+            const r = el.getBoundingClientRect()
+            const pw = pop.offsetWidth
+            const left = Math.min(Math.max(12, r.left + scrollX + r.width / 2 - pw / 2), scrollX + innerWidth - pw - 12)
+            pop.style.left = left + 'px'
+            pop.style.top = (r.bottom + scrollY + 8) + 'px'
+          }
+          terms.forEach((el) => {
+            el.addEventListener('mouseenter', () => show(el))
+            el.addEventListener('mouseleave', scheduleHide)
+            el.addEventListener('focus', () => show(el))
+            el.addEventListener('blur', scheduleHide)
+            el.addEventListener('touchstart', () => show(el), { passive: true })
+          })
+          pop.addEventListener('mouseenter', () => clearTimeout(hideTimer))
+          pop.addEventListener('mouseleave', scheduleHide)
+          document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide() })
+          document.addEventListener('pointerdown', (e) => {
+            if (current && e.target !== current && !pop.contains(e.target)) hide()
+          })
+        }
+        // --- Related slideshow: 3 visible, auto-rotate, pause hover/tap ---
+        document.querySelectorAll('[data-related-slideshow]').forEach((box) => {
+          const track = box.querySelector('.related-track')
+          const cards = [...track.children]
+          if (cards.length <= 3) return
+          const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+          let index = 0
+          let timer = null
+          const visible = () => (innerWidth <= 760 ? cards.length : innerWidth <= 1100 ? 2 : 3)
+          const paintMobileWindow = () => {
+            cards.forEach((c, i) => c.classList.toggle('in-window',
+              i >= index && i < index + 3))
+          }
+          paintMobileWindow()
+          const step = () => {
+            if (innerWidth <= 760) {
+              index = (index + 1) % (cards.length - 2)
+              paintMobileWindow()
+              return
+            }
+            const card = cards[0]
+            const w = card.getBoundingClientRect().width + 16
+            index = (index + 1) % (cards.length - visible() + 1)
+            track.style.transform = `translateX(${-index * w}px)`
+          }
+          const start = () => { if (!reduced && !timer) timer = setInterval(step, 4000) }
+          const stop = () => { clearInterval(timer); timer = null }
+          box.addEventListener('mouseenter', stop)
+          box.addEventListener('mouseleave', start)
+          box.addEventListener('focusin', stop)
+          box.addEventListener('focusout', start)
+          box.addEventListener('touchstart', stop, { passive: true })
+          start()
+        })
+      })()
+    </script>
+
   </body>
 </html>

@@ -3,6 +3,7 @@
 // src/data/learning/articles.json (15 articles, incl. Acts of Parliament
 // assembled from catalog material — see its sourceNote).
 import articlesJson from './learning/articles.json'
+import contextLinksJson from './learning/context-links.json'
 
 export interface CatalogImage {
   src?: string
@@ -224,4 +225,69 @@ export function articleExcerpt(article: CatalogArticle, max = 320): string {
 export function articleReadingMinutes(article: CatalogArticle): number {
   const words = articleToPlainText(article).split(/\s+/).filter(Boolean).length
   return Math.max(1, Math.ceil(words / 220))
+}
+
+export interface ContextLink {
+  eyebrow: string
+  title: string
+  description: string
+  image?: { src: string; alt: string; credit?: string }
+  ctaLabel?: string
+}
+export const contextLinks = contextLinksJson as unknown as Record<string, ContextLink>
+
+/** Curated popover preview for a link, mirroring the old resolveCatalogContextLink. */
+export function contextPreview(href: string): ContextLink | undefined {
+  const internal = articles.find((a) => `/learning/${a.slug}/` === href)
+  if (internal) {
+    const img = cardImage(internal)
+    return {
+      eyebrow: internal.categoryLabel,
+      title: internal.heading ?? internal.title,
+      description: internal.description,
+      image: img?.src ? { src: img.src, alt: img.alt } : undefined,
+      ctaLabel: 'Read the article',
+    }
+  }
+  return contextLinks[href]
+}
+
+/**
+ * Every article gets a hero. Nine catalog articles have no heroImage, so
+ * their first body image is promoted (the tithe map for the Wiffen name
+ * history, which reads better than the newspaper clipping).
+ */
+const heroOverrides: Record<string, string> = {
+  'history-of-the-wiffen-name': 'wiffen-wood-farms-tithe-map-1839',
+}
+export function heroImageFor(a: CatalogArticle): CatalogImage | undefined {
+  if (a.heroImage?.src) return a.heroImage
+  const override = heroOverrides[a.slug]
+  if (override) {
+    for (const b of a.blocks) {
+      if (b.type === 'figure' && b.image.src?.includes(override)) return b.image
+    }
+  }
+  return cardImage(a)
+}
+
+/** Body blocks with the promoted hero figure removed to avoid duplication. */
+export function bodyBlocks(a: CatalogArticle): CatalogBlock[] {
+  if (a.heroImage?.src) return a.blocks
+  const hero = heroImageFor(a)
+  let removed = false
+  return a.blocks.filter((b) => {
+    if (!removed && b.type === 'figure' && hero && b.image.src === hero.src) {
+      removed = true
+      return false
+    }
+    return true
+  })
+}
+
+/** Related pool: same section first, then the rest, up to 8 for the slideshow. */
+export function relatedArticles(a: CatalogArticle, max = 8): CatalogArticle[] {
+  const same = articles.filter((x) => x.categoryLabel === a.categoryLabel && x.slug !== a.slug)
+  const rest = articles.filter((x) => x.categoryLabel !== a.categoryLabel)
+  return [...same, ...rest].slice(0, max)
 }

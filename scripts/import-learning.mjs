@@ -178,6 +178,12 @@ articles.sort((x, y) =>
 
 writeFileSync('src/data/learning/articles.json', JSON.stringify(articles, null, 1) + '\n')
 
+// Curated term/place popover previews for links inside articles.
+cpSync(join(catalog, 'contextLinks.ts'), join(stage, 'contextLinks.ts'))
+const contextLinks = (await import(join(stage, 'contextLinks.ts'))).CATALOG_CONTEXT_LINKS
+writeFileSync('src/data/learning/context-links.json', JSON.stringify(contextLinks, null, 1) + '\n')
+console.log(`contextLinks=${Object.keys(contextLinks).length}`)
+
 const myst = (await import(join(OLD, 'src/app/(frontend)/mysteries/_data.ts'))).mysteriesPageDefaults
 writeFileSync('src/data/mysteries.json', JSON.stringify(myst, null, 1) + '\n')
 

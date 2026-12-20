@@ -1,7 +1,19 @@
 @import "tailwindcss";
 /* Ported faithfully from Michael's approved mockup (mockup_homepage.html):
    same palette, type scale, spacing, hero collage, cards, tiles, keyframes. */
-:root{--red:#8b071c;--ink:#1d1d1f;--gray:#5f5f64;--bg:#fbfbfd;--tile:#f5f5f7;--blue:#0066cc}
+:root{
+  /* Unified design system (homepage is the reference standard):
+     one burgundy accent, solid-black titles, equal section spacing,
+     alternating section backgrounds, thin divider only when adjacent
+     sections share a background. See openspec/design-system.md. */
+  --red:#8b071c;--red-bright:#a81735;--ink:#1d1d1f;--title:#000;--gray:#5f5f64;
+  --bg:#fbfbfd;--tile:#f5f5f7;--cream:#fdf6f2;--blue:#0066cc;
+  --section-pad:clamp(64px,9vw,110px);
+  --radius-card:18px;--radius-fig:10px;
+  --shadow-card:0 18px 38px rgba(60,30,20,.12);
+  --divider:1px solid rgba(29,29,31,.08);
+  --serif:ui-serif,Georgia,Cambria,"Times New Roman",serif;
+}
 *{box-sizing:border-box}
 img{max-width:100%;height:auto}
 body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;line-height:normal}
@@ -10,7 +22,7 @@ nav.site-nav a{color:inherit;text-decoration:none}
 nav.site-nav a:hover{color:#000}
 .brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:600;font-size:13px}
 .brand img{width:34px;height:34px}
-section{padding:110px 24px;text-align:center;border-top:1px solid rgba(29,29,31,.08)}
+section{padding:var(--section-pad) 24px;text-align:center}
 .kicker{color:var(--red);font-size:clamp(13px,1.6vw,15px);font-weight:600}
 h1{font-size:clamp(34px,7vw,76px);text-wrap:balance;font-weight:700;letter-spacing:-.018em;line-height:1.04;margin:12px 0 16px;color:#000}
 h2{font-size:clamp(27px,5vw,56px);text-wrap:balance;font-weight:700;letter-spacing:-.015em;line-height:1.08;margin:10px 0 14px;color:#000}
@@ -116,7 +128,7 @@ section.dark-cta .sub{color:rgba(255,255,255,.88)}
   .tiles,.cards{grid-template-columns:1fr}
   .tile{padding:52px 24px;border-radius:18px}
   .card{padding:24px;border-radius:16px}
-  section{padding:64px 20px}
+  section{padding:var(--section-pad) 20px}
   .hero{padding:56px 20px 64px}
   h1{font-size:clamp(30px,8.6vw,38px);line-height:1.1;letter-spacing:-.02em;max-width:94vw;margin-left:auto;margin-right:auto}
   h2{font-size:clamp(25px,7vw,32px);line-height:1.14}
