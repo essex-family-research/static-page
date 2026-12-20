@@ -23,9 +23,9 @@ Atomic tasks with dependencies, suitable model, and acceptance criteria. Muse co
 
 ## Wave 3 — Hetzner aggregate API (deps: H2; parallel with Wave 2)
 
-- [ ] H11. Implement public aggregate endpoint in the existing Next.js app: 30-day most-viewed Maps/Wills from ViewStats, deterministic ranking, cache headers, last-good snapshot fallback with `stale` flag. Deps: H2. Model: DeepSeek. Accept: unit/integration tests for window, ranking, cache, and failure fallback; no non-public fields in payload.
+- [~] H11. (implemented on genealogy-website-v1.0 branch feat/homepage-aggregate-api, PR #205 to staging, unit tests pass; awaiting Michael merge approval) Implement public aggregate endpoint in the existing Next.js app: 30-day most-viewed Maps/Wills from ViewStats, deterministic ranking, cache headers, last-good snapshot fallback with `stale` flag. Deps: H2. Model: DeepSeek. Accept: unit/integration tests for window, ranking, cache, and failure fallback; no non-public fields in payload.
 - [ ] H12. Weekly picks / popular topic / active members: implement only after Michael confirms definitions; until then return null/empty with tests proving no fabricated data and consent-gated `activeMembers`. Deps: H2, Michael's definitions. Model: DeepSeek. Accept: definitions recorded in design.md; tests cover consent gating.
-- [ ] H13. Connect Astro dynamic sections to the real endpoint with edge cache + snapshot fallback and schema-version guard. Deps: H10, H11. Model: DeepSeek. Accept: homepage renders with live data from the staging-deployed endpoint (Michael-approved staging deploy; production untouched); simulated API failure shows stale snapshot, not an error page.
+- [~] H13. (preview fetches staging aggregate API with schema guard + fixture snapshot fallback; live data activates after PR #205 merges and staging deploys) Connect Astro dynamic sections to the real endpoint with edge cache + snapshot fallback and schema-version guard. Deps: H10, H11. Model: DeepSeek. Accept: homepage renders with live data from the staging-deployed endpoint (Michael-approved staging deploy; production untouched); simulated API failure shows stale snapshot, not an error page.
 
 ## Wave 4 — Verification and handoff (deps: Waves 2–3)
 

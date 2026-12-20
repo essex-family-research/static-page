@@ -57,10 +57,10 @@ const topics = [d.popularBlogTopic, ...d.risingBlogTopics].filter(Boolean)
         <p class="sub">The Maps and Wills drawing the most attention in the last 30 days.</p>
         <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {mostViewed.map((x) => (
-            <article class="rounded-3xl bg-white p-5 shadow-sm">
+            <article class="rounded-3xl bg-white p-5 shadow-sm" data-agg-card data-kind={x.kind}>
               <img class="card-img aspect-[4/3]" src={x.image.src} srcset={x.image.srcset} sizes="(max-width:640px) 100vw, 360px" alt="" width="960" height="720" loading="lazy" />
               <p class="mt-4 text-xs font-bold tracking-widest text-burgundy uppercase">{x.kind}</p>
-              <h3 class="mt-1 text-xl font-semibold"><a href={x.url}>{x.title}</a></h3>
+              <h3 class="mt-1 text-xl font-semibold"><a data-agg-title href={x.url}>{x.title}</a></h3>
               <p class="mt-2 text-ink-soft">{x.blurb}</p>
               <p class="mt-3 text-sm text-ink-soft">{x.viewCount30d > 0 ? `${x.viewCount30d} views in 30 days` : 'Live view counts connect here'}</p>
             </article>
@@ -227,5 +227,22 @@ const topics = [d.popularBlogTopic, ...d.risingBlogTopics].filter(Boolean)
       document.addEventListener('visibilitychange', () => document.hidden ? stop() : start())
       start()
     }
+    // Wave 3: live aggregate data with fixture snapshot fallback.
+    // Staging API is behind Access until the PR merges/deploys; any failure
+    // or schema mismatch silently keeps the rendered fixture snapshot.
+    fetch('https://staging.essexfr.org/api/homepage-aggregate', { credentials: 'include' })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then((data) => {
+        if (!data || data.schemaVersion !== 1) return
+        const pools = { Maps: data.mostViewedMaps || [], Wills: data.mostViewedWills || [] }
+        document.querySelectorAll('[data-agg-card]').forEach((card) => {
+          const pool = pools[card.getAttribute('data-kind')] || []
+          const item = pool.shift()
+          if (!item) return
+          const a = card.querySelector('[data-agg-title]')
+          if (a) { a.textContent = item.title; a.href = item.url }
+        })
+      })
+      .catch(() => {})
   </script>
 </Base>
