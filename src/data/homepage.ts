@@ -57,10 +57,10 @@ export const img = (name: string) => ({
 })
 // Floating hero photo cards, exactly as the approved mockup collage.
 export const heroPieces = [
-  { cls: 'hero-map', src: `${R2}/home/hero-map.webp`, alt: 'Historic Essex map', w: 532, h: 408 },
-  { cls: 'hero-church', src: `${R2}/home/hero-church.webp`, alt: 'Essex church photograph', w: 284, h: 266 },
-  { cls: 'hero-will', src: `${R2}/home/hero-will.webp`, alt: 'Last will and testament', w: 471, h: 461 },
-  { cls: 'hero-photo', src: `${R2}/home/hero-photo.webp`, alt: 'Family photograph', w: 320, h: 354 },
+  { cls: 'hero-map', src: `${R2}/home/hero-map.webp`, srcset: `${R2}/home/hero-map-240.webp 240w, ${R2}/home/hero-map-480.webp 480w, ${R2}/home/hero-map.webp 532w`, sizes: '(max-width: 760px) 27vw, (max-width: 1100px) 21vw, 218px', alt: 'Historic Essex map', w: 532, h: 408 },
+  { cls: 'hero-church', src: `${R2}/home/hero-church.webp`, srcset: `${R2}/home/hero-church-240.webp 240w, ${R2}/home/hero-church.webp 284w`, sizes: '(max-width: 760px) 17vw, (max-width: 1100px) 11.5vw, 112px', alt: 'Essex church photograph', w: 284, h: 266 },
+  { cls: 'hero-will', src: `${R2}/home/hero-will.webp`, srcset: `${R2}/home/hero-will-240.webp 240w, ${R2}/home/hero-will.webp 471w`, sizes: '(max-width: 760px) 24vw, (max-width: 1100px) 17vw, 172px', alt: 'Last will and testament', w: 471, h: 461 },
+  { cls: 'hero-photo', src: `${R2}/home/hero-photo.webp`, srcset: `${R2}/home/hero-photo-240.webp 240w, ${R2}/home/hero-photo.webp 320w`, sizes: '(max-width: 760px) 15vw, (max-width: 1100px) 10.5vw, 104px', alt: 'Family photograph', w: 320, h: 354 },
 ]
 
 export function isHomepageAggregate(x: unknown): x is HomepageAggregate {

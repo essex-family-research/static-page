@@ -32,7 +32,7 @@ const avatarColors = ['#8b071c', '#1d1d1f', '#6e6e73']
     <div class="links"><a href="https://essexfr.org/maps">Explore Maps ›</a><a href="https://essexfr.org/wills">Read the Wills ›</a></div>
     <div class="collage" aria-hidden="false">
       {heroPieces.map((p) => (
-        <figure class={`piece ${p.cls}`}><img src={p.src} alt={p.alt} width={p.w} height={p.h} loading="eager" decoding="async" /></figure>
+        <figure class={`piece ${p.cls}`}><img src={p.src} srcset={p.srcset} sizes={p.sizes} alt={p.alt} width={p.w} height={p.h} loading="eager" decoding="async" /></figure>
       ))}
     </div>
     <form class="search" id="search" action="https://essexfr.org/search" method="get" role="search">
