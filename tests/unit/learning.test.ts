@@ -273,3 +273,30 @@ describe('readability audit fixes', () => {
     expect(contextPreview('/learning/catholic-history/')?.ctaLabel).toBe('Read the article')
   })
 })
+
+describe('popover thumbnail data (2026-12-20 broken-thumbnail regression)', () => {
+  it('every R2 popover image references a variant that exists in article data', () => {
+    // Root cause of the blue-"?" thumbnails: context-links pointed at
+    // "-960.webp" variants that were never uploaded (only 720/640/425
+    // exist on R2). A popover image must reuse an image variant already
+    // referenced by article figures, so a size suffix can never be
+    // invented without the file existing. Two verified exceptions are
+    // uploaded at 960 but only used at 720 in articles.
+    const articlesJson = readFileSync(new URL('../../src/data/learning/articles.json', import.meta.url), 'utf8')
+    const contextLinks = JSON.parse(
+      readFileSync(new URL('../../src/data/learning/context-links.json', import.meta.url), 'utf8'))
+    const verifiedExceptions = new Set([
+      'https://public-media.essexfr.org/media/staging/astro-public/learning/dengie-crops-960.webp',
+      'https://public-media.essexfr.org/media/staging/astro-public/learning/essex-countryside-960.webp',
+    ])
+    const offenders: string[] = []
+    for (const entry of Object.values<any>(contextLinks)) {
+      const src = entry?.image?.src
+      if (typeof src === 'string' && src.includes('public-media.essexfr.org')
+          && !articlesJson.includes(src) && !verifiedExceptions.has(src)) {
+        offenders.push(`${entry.title}: ${src}`)
+      }
+    }
+    expect(offenders).toEqual([])
+  })
+})
