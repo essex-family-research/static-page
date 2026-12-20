@@ -183,5 +183,480 @@
   "eyebrow": "Glossary",
   "title": "Quakers",
   "description": "Members of the Religious Society of Friends, which emerged in mid-17th-century England. They worship in silence and value peace, equality, simplicity and integrity."
+ },
+ "philip morant": {
+  "eyebrow": "Person",
+  "title": "Philip Morant (1700–1770)",
+  "description": "Essex clergyman and historian whose History and Antiquities of the County of Essex, published in parts in 1763–1768, remains a foundational source for the county’s parishes and families."
+ },
+ "wilcuma": {
+  "eyebrow": "Glossary",
+  "title": "Wilcuma: Essex in the Eighteenth Century",
+  "description": "A concise online survey of eighteenth-century Essex life, credited here wherever its observations are used. Its authorship and date are not stated on the page."
+ },
+ "dagenham breach": {
+  "eyebrow": "Place",
+  "title": "Dagenham Breach",
+  "description": "The gap torn in the Thames bank at Dagenham by a very high tide on 17 December 1707. More than 1,000 acres of marsh flooded; Captain John Perry closed the breach about 1719–20 at a cost of over £40,000."
+ },
+ "crop rotation": {
+  "eyebrow": "Term",
+  "title": "Crop rotation",
+  "description": "Growing different crops in sequence on the same land to maintain soil fertility and reduce pests, instead of leaving fields fallow."
+ },
+ "heybridge": {
+  "eyebrow": "Place",
+  "title": "Heybridge",
+  "description": "Essex village near Maldon where William Bentall’s agricultural machinery works moved in 1805, growing into a major nineteenth-century manufacturer."
+ },
+ "cottage weaving": {
+  "eyebrow": "Term",
+  "title": "Cottage weaving",
+  "description": "Weaving done on a hand-operated loom in the worker’s home, typical of the Essex woollen trade before northern mills undercut it."
+ },
+ "blacksmith": {
+  "eyebrow": "Term",
+  "title": "Blacksmith",
+  "description": "A smith who forges and repairs iron goods — tools, horseshoes, wagon fittings — at a forge. Essential to every farming village."
+ },
+ "farrier": {
+  "eyebrow": "Term",
+  "title": "Farrier",
+  "description": "A specialist in shoeing horses and caring for their hooves. In small villages the blacksmith often did this work too."
+ },
+ "ornamental ironwork": {
+  "eyebrow": "Term",
+  "title": "Ornamental ironwork",
+  "description": "Decorative ironwork on buildings, railings and gates. Much Victorian work was cast in factories rather than hand-forged by local smiths."
+ },
+ "chelmsford chronicle": {
+  "eyebrow": "Glossary",
+  "title": "Chelmsford Chronicle",
+  "description": "Chelmsford’s first newspaper, launched by William Strupar on 10 August 1764 and later the Essex Chronicle. A rich source for everyday Essex life."
+ },
+ "parish records": {
+  "eyebrow": "Glossary",
+  "title": "Parish records",
+  "description": "Registers and papers kept by the parish church — baptisms, marriages, burials, churchwardens’ accounts and notes of discipline and charity."
+ },
+ "penance": {
+  "eyebrow": "Term",
+  "title": "Penance",
+  "description": "A public act of repentance imposed by a church court for moral offences, often performed before the congregation."
+ },
+ "fornication": {
+  "eyebrow": "Term",
+  "title": "Fornication",
+  "description": "The historical church-court term for sex outside marriage. Women were presented and punished far more often than the men involved."
+ },
+ "warley camp": {
+  "eyebrow": "Place",
+  "title": "Warley Camp",
+  "description": "The great military encampment on Warley Common near Brentwood in 1778, reviewed by George III on 20 October that year and painted by Loutherbourg."
+ },
+ "press gangs": {
+  "eyebrow": "Term",
+  "title": "Press gang",
+  "description": "A party authorised to seize men — especially fishermen and merchant sailors — and force them into Royal Navy service."
+ },
+ "duke of wellington": {
+  "eyebrow": "Person",
+  "title": "Duke of Wellington",
+  "description": "Arthur Wellesley, 1st Duke of Wellington, commander of the allied army that defeated Napoleon at Waterloo in 1815."
+ },
+ "waterloo": {
+  "eyebrow": "Term",
+  "title": "Waterloo",
+  "description": "The battle of 18 June 1815 in Belgium where Wellington’s and Blücher’s armies defeated Napoleon. The 2nd Battalion, 44th (East Essex) fought there."
+ },
+ "turnpike": {
+  "eyebrow": "Term",
+  "title": "Turnpike",
+  "description": "A toll road maintained by a turnpike trust, which charged travellers at toll gates and used the money for repairs."
+ },
+ "apprenticeship": {
+  "eyebrow": "Term",
+  "title": "Apprenticeship",
+  "description": "A formal arrangement by which a young person learned a trade from a master over several years; apprenticeship records can link generations of a family."
+ },
+ "1841 census": {
+  "eyebrow": "Glossary",
+  "title": "1841 census",
+  "description": "The first census to record every individual by name, with age, sex and occupation. Adult ages were rounded down to the nearest five years."
+ },
+ "landholders": {
+  "eyebrow": "Term",
+  "title": "Landholder",
+  "description": "Someone holding land — as owner, tenant farmer or independent proprietor — rather than working only for wages. The distinction matters in census and land-tax records."
+ },
+ "servants": {
+  "eyebrow": "Term",
+  "title": "Servant",
+  "description": "A domestic worker living or working in another household. In the Wood-family 1841 data most servants were female."
+ },
+ "tradesman or shopkeeper": {
+  "eyebrow": "Term",
+  "title": "Tradesman or shopkeeper",
+  "description": "A skilled craftsman or retailer — carpenter, blacksmith, butcher, grocer — whose advertisements, directories and apprenticeship records leave a rich paper trail."
+ },
+ "wheat prices": {
+  "eyebrow": "Term",
+  "title": "Wheat prices",
+  "description": "The price of wheat governed bread costs and farm incomes. Long price series must be read carefully: some are adjusted to modern money, not the cash prices of the day."
+ },
+ "constant 1996 pounds": {
+  "eyebrow": "Term",
+  "title": "Constant 1996 pounds",
+  "description": "Prices adjusted for inflation so that every year is expressed in pounds of 1996 value, allowing fair comparison across centuries."
+ },
+ "agricultural labourer": {
+  "eyebrow": "Term",
+  "title": "Agricultural labourer",
+  "description": "A farm worker hired for wages, often by the day or season, rather than holding land of his own."
+ },
+ "flemish refugees": {
+  "eyebrow": "Place",
+  "title": "Flemish refugees and the Dutch Quarter",
+  "description": "Flemish Protestant weavers who settled in Colchester from the 1560s, building the bays-and-says trade; their streets survive as the Dutch Quarter."
+ },
+ "bays and says": {
+  "eyebrow": "Term",
+  "title": "Bays and says",
+  "description": "Woollen cloths introduced by Flemish weavers: bays coarse with a long nap, says lighter and serge-like. Colchester and Bocking were famous for them."
+ },
+ "reaney": {
+  "eyebrow": "Person",
+  "title": "P. H. Reaney",
+  "description": "Percy Hide Reaney, historian and place-name scholar, author of Essex (1928, reprinted 1970), a classic account of the county."
+ },
+ "nap": {
+  "eyebrow": "Term",
+  "title": "Nap",
+  "description": "The raised surface fibres of a cloth, brushed up to give it a soft, warm finish. A long nap was a mark of bay cloth."
+ },
+ "burying in woollen acts": {
+  "eyebrow": "Term",
+  "title": "Burying in Woollen Acts",
+  "description": "Acts of 1666, 1678 and 1680 requiring burial in a woollen shroud, with a £5 penalty, to support the woollen trade. Repealed in 1814."
+ },
+ "shroud": {
+  "eyebrow": "Term",
+  "title": "Burial shroud",
+  "description": "The cloth in which a body was wrapped for burial. Parliament required it to be woollen under the Burying in Woollen Acts."
+ },
+ "parish registers": {
+  "eyebrow": "Term",
+  "title": "Parish registers",
+  "description": "Church books of baptisms, marriages and burials, ordered from 1538 — the main source before civil registration in 1837."
+ },
+ "quarter sessions": {
+  "eyebrow": "Term",
+  "title": "Quarter Sessions",
+  "description": "The county court of justices of the peace, meeting four times a year: crime plus roads, bridges, poor law and licensing."
+ },
+ "probate": {
+  "eyebrow": "Term",
+  "title": "Probate",
+  "description": "The legal right to deal with a dead person's estate. Wills and administrations name kin and property."
+ },
+ "tithe": {
+  "eyebrow": "Term",
+  "title": "Tithe",
+  "description": "Notionally a tenth of produce supporting the parish church and clergy — in practice often custom, composition or lay-owned."
+ },
+ "modus decimandi": {
+  "eyebrow": "Term",
+  "title": "Modus decimandi",
+  "description": "A customary fixed payment instead of a literal tenth of produce in kind."
+ },
+ "apportionment": {
+  "eyebrow": "Term",
+  "title": "Apportionment",
+  "description": "The schedule sharing a parish rentcharge plot by plot: owner, occupier, acreage, land use and amount payable."
+ },
+ "tithe rentcharge": {
+  "eyebrow": "Term",
+  "title": "Tithe rentcharge",
+  "description": "The yearly money payment that replaced tithe in kind after 1836, varying with seven-year average wheat, barley and oats prices."
+ },
+ "hundred": {
+  "eyebrow": "Place",
+  "title": "Hundred",
+  "description": "An Anglo-Saxon division of a shire with its own court, between parish and county. Essex had nineteen."
+ },
+ "poor rate": {
+  "eyebrow": "Term",
+  "title": "Poor rate",
+  "description": "A parish levy under the Poor Relief Act 1601, raised by churchwardens and overseers for poor relief, work and apprenticeships."
+ },
+ "phillimore atlas": {
+  "eyebrow": "Term",
+  "title": "Phillimore Atlas",
+  "description": "The Phillimore Atlas and Index of Parish Registers (3rd edition, edited by Cecil R. Humphery-Smith): pre-1832 parish maps with an index of where registers are held."
+ },
+ "historic county": {
+  "eyebrow": "Place",
+  "title": "Historic county",
+  "description": "The ancient county of Essex at its fullest, including east London boroughs and three parishes now in Cambridgeshire."
+ },
+ "ceremonial county": {
+  "eyebrow": "Place",
+  "title": "Ceremonial county",
+  "description": "The Lord-Lieutenant's area: modern Essex plus Southend-on-Sea and Thurrock, but not the London boroughs lost in 1965."
+ },
+ "postal county": {
+  "eyebrow": "Place",
+  "title": "Postal county",
+  "description": "A former Royal Mail sorting area. Routine use ended in 1996, so an 'Essex' postal address does not prove a place was in the county."
+ },
+ "greater london": {
+  "eyebrow": "Place",
+  "title": "Greater London",
+  "description": "The administrative area created on 1 April 1965, taking in the old County of London and parts of Essex including Barking, Ilford, Romford, Walthamstow, East Ham and West Ham."
+ },
+ "essex record office": {
+  "eyebrow": "Place",
+  "title": "Essex Record Office",
+  "description": "The county archive at Wharf Road, Chelmsford, holding parish-register images for historic Essex — including parishes now in London."
+ },
+ "chelmsford": {
+  "eyebrow": "Place",
+  "title": "Chelmsford",
+  "description": "Essex's county town and cathedral city, home to the Essex Record Office on Wharf Road."
+ },
+ "diocese of london": {
+  "eyebrow": "Place",
+  "title": "Diocese of London",
+  "description": "Most of Essex was in this diocese until 1 January 1846; nine parishes near London stayed until 1867, so their diocesan-court wills are in London."
+ },
+ "tithes": {
+  "eyebrow": "Term",
+  "title": "Tithe",
+  "description": "Notionally a tenth of produce supporting the parish church and clergy — in practice often custom, composition or lay-owned."
+ },
+ "parish register": {
+  "eyebrow": "Term",
+  "title": "Parish registers",
+  "description": "Church books of baptisms, marriages and burials, ordered from 1538 — the main source before civil registration in 1837."
+ },
+ "anglican": {
+  "eyebrow": "DENOMINATION",
+  "title": "Anglican / Church of England",
+  "description": "A member or church of the Church of England, the established church organised into parishes, each with its own parish church and registers."
+ },
+ "meeting house": {
+  "eyebrow": "TERM",
+  "title": "Meeting house",
+  "description": "The usual name for a Nonconformist place of worship, especially for Quakers and early Independents; often plainer than a parish church."
+ },
+ "recusant": {
+  "eyebrow": "TERM",
+  "title": "Recusant",
+  "description": "A Catholic who refused to attend Church of England services after the Reformation, often fined and recorded in recusant rolls."
+ },
+ "act of toleration": {
+  "eyebrow": "TERM",
+  "title": "Act of Toleration 1689",
+  "description": "The 1689 Act that allowed Protestant dissenters to worship openly in registered meeting houses, though civil disabilities remained."
+ },
+ "catholic emancipation": {
+  "eyebrow": "TERM",
+  "title": "Catholic emancipation 1829",
+  "description": "The 1829 Act allowing Catholics to sit in Parliament, vote and hold public office; public Catholic worship had been legal since 1791."
+ },
+ "independent": {
+  "eyebrow": "DENOMINATION",
+  "title": "Independent / Congregational",
+  "description": "Nonconformists who believed each congregation should govern itself independently; later generally called Congregationalists."
+ },
+ "baptist": {
+  "eyebrow": "DENOMINATION",
+  "title": "Baptist",
+  "description": "A Nonconformist denomination practising baptism of believers by immersion, often in a baptistery within the chapel."
+ },
+ "methodist": {
+  "eyebrow": "DENOMINATION",
+  "title": "Methodist",
+  "description": "Followers of the Wesleyan revival who built chapels rapidly from the late 18th century, leading Nonconformist chapel-building by 1800–1850."
+ },
+ "presbyterian": {
+  "eyebrow": "DENOMINATION",
+  "title": "Presbyterian",
+  "description": "A Reformed denomination governed by elders (presbyters); in 17th-century Essex its meetings were licensed in private houses."
+ },
+ "united reformed church": {
+  "eyebrow": "DENOMINATION",
+  "title": "United Reformed Church",
+  "description": "Formed in 1972 mainly from Congregational and Presbyterian churches; many Essex chapels, such as Little Waltham, are now URC."
+ },
+ "benefice": {
+  "eyebrow": "TERM",
+  "title": "Benefice / living",
+  "description": "A church post with an income, such as a rectory or vicarage; a clergyman was presented to a living by its patron."
+ },
+ "advowson": {
+  "eyebrow": "TERM",
+  "title": "Advowson / patron",
+  "description": "The patron’s right to present a clergyman to a benefice; often held by the lord of the manor or a religious house."
+ },
+ "lord of the manor": {
+  "eyebrow": "TERM",
+  "title": "Lord of the manor",
+  "description": "The owner of a manor and its rights over tenants and land; manorial records can name generations of local families."
+ },
+ "commissioners church": {
+  "eyebrow": "TERM",
+  "title": "Commissioners’ Church",
+  "description": "An Anglican church built or enlarged with money from the Church Building Act of 1818, administered by commissioners."
+ },
+ "chantry chapel": {
+  "eyebrow": "TERM",
+  "title": "Chantry chapel",
+  "description": "A chapel endowed for prayers for a founder’s soul; later, as at Thorndon, a family mortuary chapel and mausoleum."
+ },
+ "apse": {
+  "eyebrow": "ARCHITECTURE",
+  "title": "Apse",
+  "description": "The semicircular or polygonal east end of a church, as at Norman Copford, where the altar stands."
+ },
+ "wall painting": {
+  "eyebrow": "ARCHITECTURE",
+  "title": "Wall painting / fresco",
+  "description": "Medieval paintings on church walls, often whitewashed at the Reformation and uncovered centuries later."
+ },
+ "perpendicular": {
+  "eyebrow": "ARCHITECTURE",
+  "title": "Perpendicular Gothic",
+  "description": "The late English Gothic style, about 1350–1530, with large windows and strong vertical lines, as at Thaxted."
+ },
+ "wool church": {
+  "eyebrow": "TERM",
+  "title": "Wool church",
+  "description": "A large, richly built medieval church paid for by a town’s wool-trade prosperity; Thaxted also grew rich on cutlery."
+ },
+ "gothic revival": {
+  "eyebrow": "ARCHITECTURE",
+  "title": "Gothic Revival",
+  "description": "The 19th-century revival of medieval Gothic forms for new churches and chapels, Anglican, Catholic and Nonconformist alike."
+ },
+ "baptistery": {
+  "eyebrow": "TERM",
+  "title": "Baptistery",
+  "description": "A pool or font for baptising believers by immersion, in some Baptist chapels hidden beneath removable pews or flooring."
+ },
+ "bradwell on sea": {
+  "eyebrow": "PLACE",
+  "title": "Bradwell-on-Sea / Othona",
+  "description": "Essex coastal parish on the Dengie peninsula, site of the Roman fort of Othona and St Peter-on-the-Wall chapel."
+ },
+ "copford": {
+  "eyebrow": "PLACE",
+  "title": "Copford",
+  "description": "Essex village near Colchester whose Norman church keeps an original apse vault and medieval wall paintings."
+ },
+ "tilty": {
+  "eyebrow": "PLACE",
+  "title": "Tilty",
+  "description": "Rural Essex parish where a Cistercian abbey was founded in 1153; only fragments of the abbey survive."
+ },
+ "thaxted": {
+  "eyebrow": "PLACE",
+  "title": "Thaxted",
+  "description": "North-west Essex market town, once rich on wool and cutlery, dominated by its great parish church and stone spire."
+ },
+ "mountnessing": {
+  "eyebrow": "PLACE",
+  "title": "Mountnessing",
+  "description": "Essex village on Roman Road near Brentwood, with St Giles Church and the George and Dragon public house."
+ },
+ "ingrave": {
+  "eyebrow": "PLACE",
+  "title": "Ingrave",
+  "description": "Essex parish near Brentwood, united with West Horndon in 1712; St Nicholas Church was built for the united parishes."
+ },
+ "little waltham": {
+  "eyebrow": "PLACE",
+  "title": "Little Waltham",
+  "description": "Essex village north of Chelmsford with a United Reformed chapel built in 1803 by local donor families."
+ },
+ "maldon": {
+  "eyebrow": "PLACE",
+  "title": "Maldon",
+  "description": "Historic Essex port on the Blackwater estuary, with All Saints’ Church, the Friends Meeting House and the Blue Boar inn."
+ },
+ "bishop cedd": {
+  "eyebrow": "PERSON",
+  "title": "Bishop Cedd",
+  "description": "Northumbrian monk sent to evangelise the East Saxons in 653 and made their bishop in 654; founder of Bradwell chapel by tradition."
+ },
+ "laurence washington": {
+  "eyebrow": "PERSON",
+  "title": "Laurence Washington",
+  "description": "Essex clergyman (died Maldon, 1652), great-great-grandfather of George Washington, commemorated by a Maldon window."
+ },
+ "petre family": {
+  "eyebrow": "PERSON",
+  "title": "Petre family",
+  "description": "Catholic landowning family of Ingatestone Hall and Thorndon, Essex patrons, employers and recusants for centuries."
+ },
+ "victualler": {
+  "eyebrow": "OCCUPATION",
+  "title": "Victualler",
+  "description": "A person licensed to sell food and drink — in practice a publican or innkeeper; records often say “licensed victualler”."
+ },
+ "alehouse recognizance": {
+  "eyebrow": "RECORD",
+  "title": "Alehouse recognizance",
+  "description": "A bond by a licensee and sureties to keep good order, naming the keeper, parish and sometimes the inn sign."
+ },
+ "inn": {
+  "eyebrow": "PLACE TYPE",
+  "title": "Inn",
+  "description": "A house offering lodging, food and drink to travellers, usually larger and more respectable than an alehouse."
+ },
+ "tavern": {
+  "eyebrow": "PLACE TYPE",
+  "title": "Tavern",
+  "description": "A house selling wine, generally more urban and upmarket than an alehouse; counted separately in the 1577 survey."
+ },
+ "alehouse": {
+  "eyebrow": "PLACE TYPE",
+  "title": "Alehouse",
+  "description": "A house selling ale or beer, often the keeper’s own home; by far the commonest drinking house in 1577."
+ },
+ "domesday book": {
+  "eyebrow": "RECORD",
+  "title": "Domesday Book",
+  "description": "William the Conqueror’s survey of landholding in 1086; Essex is in Little Domesday. It rarely proves a pub existed."
+ },
+ "copyhold": {
+  "eyebrow": "LAND TENURE",
+  "title": "Copyhold",
+  "description": "Manorial tenancy held by copy of the court roll, transferred by surrender and admission in the manor court."
+ },
+ "danbury": {
+  "eyebrow": "PLACE",
+  "title": "Danbury",
+  "description": "Essex village east of Chelmsford, by Danbury Common and church; the Griffin inn stands on Main Road."
+ },
+ "walter scott": {
+  "eyebrow": "PERSON",
+  "title": "Walter Scott",
+  "description": "Scottish poet and novelist who completed Strutt’s Queenhoo Hall in 1808, writing the Griffin at Danbury into it; Waverley (1814) was his first novel."
+ },
+ "malthouse": {
+  "eyebrow": "BUILDING",
+  "title": "Malthouse",
+  "description": "A building for malting barley — steeping, germinating and drying it — for brewing, often attached to an inn or brewhouse."
+ },
+ "manorial survey": {
+  "eyebrow": "RECORD",
+  "title": "Manorial survey",
+  "description": "A survey of a manor listing tenants, holdings, rents and customs; the 1566 Roxwell survey names Mutwells, Rowges and Broadgates."
+ },
+ "roxwell": {
+  "eyebrow": "PLACE",
+  "title": "Roxwell",
+  "description": "Essex village west of Chelmsford, home of the Chequers inn beside the historic Broadgates property."
  }
 }

@@ -11,8 +11,8 @@ const manifest = JSON.parse(readFileSync(built, 'utf8'))
 const problems = []
 if (manifest.schemaVersion !== 1) problems.push('schemaVersion !== 1')
 if (manifest.sourceProject !== 'static-page') problems.push('sourceProject !== static-page')
-if (!Array.isArray(manifest.items) || manifest.items.length !== 17)
-  problems.push(`expected 17 items, got ${manifest.items?.length}`)
+if (!Array.isArray(manifest.items) || manifest.items.length !== 23)
+  problems.push(`expected 23 items, got ${manifest.items?.length}`)
 for (const item of manifest.items ?? []) {
   for (const key of ['sourceId', 'canonicalUrl', 'title', 'excerpt', 'plainText', 'contentHash', 'status'])
     if (!item[key]) problems.push(`${item.sourceId}: empty ${key}`)

@@ -5,12 +5,12 @@ test.beforeEach(async ({ page }) => {
   await page.route('**staging.essexfr.org**', (r) => r.abort())
 })
 
-test('learning index lists 15 articles across 3 sections', async ({ page }) => {
+test('learning index lists 21 articles across 3 sections', async ({ page }) => {
   await page.goto('/learning/')
   await expect(page.getByRole('heading', { name: /Guides that turn records/ })).toBeAttached()
   for (const label of ['Library of Nonconformity', 'Research Strategies', 'Surnames'])
     await expect(page.locator(`section[aria-label="${label}"]`)).toBeAttached()
-  await expect(page.locator('.learn-card')).toHaveCount(15)
+  await expect(page.locator('.learn-card')).toHaveCount(21)
   await expect(page.locator('a[href="/learning/acts-of-parliament/"]').first()).toBeAttached()
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/)
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://essexfr.org/learning/')
@@ -73,7 +73,7 @@ test('sitemap and content manifest are emitted', async ({ page }) => {
   expect(manifestRes.ok()).toBe(true)
   const manifest = await manifestRes.json()
   expect(manifest.schemaVersion).toBe(1)
-  expect(manifest.items).toHaveLength(17)
+  expect(manifest.items).toHaveLength(23)
 })
 
 for (const path of ['/learning/', '/learning/petre-family/', '/mysteries/']) {
@@ -632,4 +632,33 @@ test('article spacing: compact References-like rhythm between subtitles (Michael
   expect(gaps.pH2.length).toBeGreaterThan(0)
   for (const g of gaps.pH2) { expect(g).toBeGreaterThan(24); expect(g).toBeLessThanOrEqual(64) }
   for (const g of gaps.h2P) expect(g).toBeLessThanOrEqual(26)
+})
+
+test('Research Strategies labels: Places + About Ancestors cards and article headers', async ({ page }) => {
+  await page.goto('/learning/')
+  const rs = page.locator('section[aria-label="Research Strategies"]')
+  await expect(rs.locator('.learn-card')).toHaveCount(8)
+  await expect(rs.locator('.learn-card .tag', { hasText: 'Places' })).toHaveCount(4)
+  await expect(rs.locator('.learn-card .tag', { hasText: 'About Ancestors' })).toHaveCount(2)
+  for (const [slug, label, title] of [
+    ['stories-of-wood-families-before-1852', 'About Ancestors', 'The Stories of Wood Families Before 1852'],
+    ['trades-land-and-economics', 'About Ancestors', 'Trades, Land, and Economics'],
+    ['land-records', 'Places', 'Land Records'],
+    ['places-of-worship-in-essex', 'Places', 'Places of Worship in Essex'],
+    ['why-public-houses-matter-to-family-historians', 'Places', 'Why Public Houses Matter to Family Historians'],
+    ['phillimore-atlas-and-the-borders-of-essex', 'Places', 'The Phillimore Atlas and the Borders of Essex'],
+  ] as const) {
+    await page.goto(`/learning/${slug}/`)
+    await expect(page.locator('h1')).toContainText(title)
+    await expect(page.locator('.article-label .tag')).toHaveText(label)
+    await expect(page.locator('.breadcrumb')).toContainText('Research Strategies')
+    await expect(page.locator('.article-head .fig img').first()).toBeAttached()
+    await expect(page.locator('.references-title')).toHaveText('References')
+    await expect(page.locator('.reference-entry').first()).toBeAttached()
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+      'content', /public-media\.essexfr\.org\/media\/staging\/astro-public\/learning\/.+\.webp$/)
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+    expect(overflow, slug).toBeLessThanOrEqual(1)
+  }
 })

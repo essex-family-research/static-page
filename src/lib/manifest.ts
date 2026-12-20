@@ -76,7 +76,7 @@ export function buildManifest(now = new Date()): ContentManifest {
         title: a.title, excerpt: articleExcerpt(a), plainText,
         publishedAt: a.publishedAt, updatedAt: generatedAt,
         contentHash: hash(plainText), status: 'published',
-        topics: [a.categoryLabel, ...a.keywords],
+        topics: [a.categoryLabel, ...(a.label ? [a.label] : []), ...a.keywords],
         citations: [
           ...(a.citations ?? []).map((c) => ({ id: c.id, title: c.title, url: c.url ?? null })),
           ...(a.references ?? []).map((r, i) => ({ id: `reference-${i + 1}`, title: r.label, url: r.url ?? null })),

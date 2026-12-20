@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import {
-  articles, sections, articlePath, canonicalUrl, cardImage, heroImageFor, bodyBlocks, relatedArticles, contextPreview,
+  articles, sections, articlePath, canonicalUrl, cardImage, heroImageFor, bodyBlocks, relatedArticles, contextPreview, articleTag,
   articleToPlainText, parseInline, inlineToText,
   termKey, createTermTracker,
   type CatalogArticle, type InlineSegment,
@@ -12,16 +12,20 @@ const EXPECTED_SLUGS = [
   'explore-nonconformity-in-essex', 'acts-of-parliament', 'catholic-history',
   'catholic-parishes', 'petre-family', 'protestant-tradition', 'protestant-parishes',
   'dissenting-voices', 'church-attendance-and-its-social-network',
+  'stories-of-wood-families-before-1852', 'trades-land-and-economics',
+  'land-records', 'places-of-worship-in-essex',
+  'why-public-houses-matter-to-family-historians',
+  'phillimore-atlas-and-the-borders-of-essex',
   'geography-of-the-wood-surname', 'wood-honorable-mention', 'history-of-the-wood-name',
   'geography-of-the-wiffen-surname', 'history-of-the-wiffen-name', 'honorable-mention',
 ]
 
 describe('learning catalog data', () => {
-  it('has exactly the 15 articles in section order', () => {
+  it('has exactly the 21 articles in section order', () => {
     expect(articles.map((a) => a.slug)).toEqual(EXPECTED_SLUGS)
     expect(sections.map((s) => [s.label, s.articles.length])).toEqual([
       ['Library of Nonconformity', 7],
-      ['Research Strategies', 2],
+      ['Research Strategies', 8],
       ['Surnames', 6],
     ])
   })
@@ -58,6 +62,29 @@ describe('learning catalog data', () => {
     expect(acts.sourceNote).toMatch(/Payload CMS/)
     expect(acts.oldPath).toBe('/posts/acts-of-parliament')
   })
+  it('Research Strategies sub-labels: Places x4, About Ancestors x2, tag + related', () => {
+    const rs = sections.find((s) => s.label === 'Research Strategies')!
+    expect(rs.articles.map((a) => a.slug)).toEqual([
+      'dissenting-voices', 'church-attendance-and-its-social-network',
+      'stories-of-wood-families-before-1852', 'trades-land-and-economics',
+      'land-records', 'places-of-worship-in-essex',
+      'why-public-houses-matter-to-family-historians',
+      'phillimore-atlas-and-the-borders-of-essex',
+    ])
+    const labelled = rs.articles.filter((a) => a.label)
+    expect(labelled.filter((a) => a.label === 'Places')).toHaveLength(4)
+    expect(labelled.filter((a) => a.label === 'About Ancestors')).toHaveLength(2)
+    for (const a of labelled) expect(articleTag(a)).toBe(a.label)
+    for (const a of articles.filter((x) => !x.label)) expect(articleTag(a)).toBe(a.categoryLabel)
+    const land = articles.find((a) => a.slug === 'land-records')!
+    expect(relatedArticles(land).slice(0, 3).map((a) => a.label)).toEqual(['Places', 'Places', 'Places'])
+    const stories = articles.find((a) => a.slug === 'stories-of-wood-families-before-1852')!
+    expect(relatedArticles(stories)[0].slug).toBe('trades-land-and-economics')
+    const manifest = buildManifest(new Date('2026-12-20T00:00:00Z'))
+    const item = manifest.items.find((i) => i.slug === 'land-records')!
+    expect(item.topics).toContain('Research Strategies')
+    expect(item.topics).toContain('Places')
+  })
   it('inline parser handles links, citations, strong and italic', () => {
     const segs = parseInline('A [link](/learning/x/) and **bold** _it_ [^1] end')
     expect(segs.map((s) => s.type)).toEqual(['text', 'link', 'text', 'strong', 'text', 'italic', 'text', 'citation', 'text'])
@@ -67,8 +94,8 @@ describe('learning catalog data', () => {
 
 describe('redirect map', () => {
   const redirects = JSON.parse(readFileSync(new URL('../../docs/redirects.json', import.meta.url), 'utf8'))
-  it('maps all 15 old URLs to new learning URLs with 301', () => {
-    expect(redirects.redirects).toHaveLength(15)
+  it('maps all 21 old URLs to new learning URLs with 301', () => {
+    expect(redirects.redirects).toHaveLength(21)
     for (const a of articles) {
       const r = redirects.redirects.find((x: any) => x.from === a.oldPath)
       expect(r, a.slug).toBeTruthy()
@@ -80,13 +107,13 @@ describe('redirect map', () => {
 
 describe('content manifest', () => {
   const manifest = buildManifest(new Date('2026-12-19T00:00:00Z'))
-  it('is schemaVersion 1 with homepage + 15 learning + mysteries', () => {
+  it('is schemaVersion 1 with homepage + 21 learning + mysteries', () => {
     expect(manifest.schemaVersion).toBe(1)
     expect(manifest.sourceProject).toBe('static-page')
-    expect(manifest.items).toHaveLength(17)
-    expect(manifest.items.filter((i) => i.sourceType === 'learning-article')).toHaveLength(15)
+    expect(manifest.items).toHaveLength(23)
+    expect(manifest.items.filter((i) => i.sourceType === 'learning-article')).toHaveLength(21)
     expect(manifest.items[0].sourceType).toBe('homepage')
-    expect(manifest.items[16].sourceType).toBe('mysteries')
+    expect(manifest.items[22].sourceType).toBe('mysteries')
   })
   it('every item has canonical URL, plain text, hash, topics, citations array', () => {
     for (const item of manifest.items) {
@@ -105,7 +132,7 @@ describe('content manifest', () => {
   it('committed docs snapshot matches the schema', () => {
     const docs = JSON.parse(readFileSync(new URL('../../docs/content-manifest.json', import.meta.url), 'utf8'))
     expect(docs.schemaVersion).toBe(1)
-    expect(docs.items).toHaveLength(17)
+    expect(docs.items).toHaveLength(23)
   })
 })
 
@@ -185,8 +212,10 @@ describe('first-occurrence term dedupe', () => {
     // term entries mean every article link now resolves to a popover, and
     // church-attendance gained 7 place/term links (Castle Hedingham,
     // Coggeshall, Colchester, Maldon, Southend, Dukinfield, Congregational).
-    // 253 preview links, 205 first-occurrence underlines, 48 repeats plain.
-    expect(totals).toEqual({ previewLinks: 253, claimed: 205, repeats: 48 })
+    // Six Research Strategies articles added 2026-12-20 (Places /
+    // About Ancestors labels) bring the totals to 380 preview links,
+    // 326 first-occurrence underlines, 54 repeats plain.
+    expect(totals).toEqual({ previewLinks: 380, claimed: 326, repeats: 54 })
   })
 })
 

@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro'
 import '../../styles/learning.css'
 import AnimTitle from '../../components/AnimTitle.astro'
 import Breadcrumb from '../../components/Breadcrumb.astro'
-import { sections, articlePath, cardImage, articleReadingMinutes } from '../../data/learning'
+import { sections, articlePath, cardImage, articleReadingMinutes, articleTag } from '../../data/learning'
 const hero = cardImage(sections[0].articles[0])
 ---
 <Base
@@ -37,7 +37,7 @@ const hero = cardImage(sections[0].articles[0])
                 </a>
               )}
               <div class="learn-card-body">
-                <span class="tag">{a.categoryLabel}</span>
+                <span class="tag">{articleTag(a)}</span>
                 <h3><a href={articlePath(a.slug)}>{a.title}</a></h3>
                 <p>{a.description}</p>
                 <div class="views">{articleReadingMinutes(a)} min read</div>

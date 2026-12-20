@@ -92,6 +92,42 @@
    "to": "/learning/honorable-mention/",
    "status": 301,
    "title": "Honorable Mention"
+  },
+  {
+   "from": "/learning-research-strategies/stories-of-wood-families-before-1852",
+   "to": "/learning/stories-of-wood-families-before-1852/",
+   "status": 301,
+   "title": "The Stories of Wood Families Before 1852"
+  },
+  {
+   "from": "/learning-research-strategies/trades-land-and-economics",
+   "to": "/learning/trades-land-and-economics/",
+   "status": 301,
+   "title": "Trades, Land, and Economics"
+  },
+  {
+   "from": "/learning-research-strategies/land-records",
+   "to": "/learning/land-records/",
+   "status": 301,
+   "title": "Land Records"
+  },
+  {
+   "from": "/learning-research-strategies/places-of-worship-in-essex",
+   "to": "/learning/places-of-worship-in-essex/",
+   "status": 301,
+   "title": "Places of Worship in Essex"
+  },
+  {
+   "from": "/learning-research-strategies/why-public-houses-matter-to-family-historians",
+   "to": "/learning/why-public-houses-matter-to-family-historians/",
+   "status": 301,
+   "title": "Why Public Houses Matter to Family Historians"
+  },
+  {
+   "from": "/learning-research-strategies/phillimore-atlas-and-the-borders-of-essex",
+   "to": "/learning/phillimore-atlas-and-the-borders-of-essex/",
+   "status": 301,
+   "title": "The Phillimore Atlas and the Borders of Essex"
   }
  ],
  "sectionRedirects": [

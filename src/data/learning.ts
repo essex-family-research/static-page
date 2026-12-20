@@ -1,7 +1,8 @@
 // Learning catalog: Astro is the source of truth. Content was imported from
 // the genealogy website catalog with scripts/import-learning.mjs into
-// src/data/learning/articles.json (15 articles, incl. Acts of Parliament
-// assembled from catalog material — see its sourceNote).
+// src/data/learning/articles.json (21 articles: 15 imported incl. Acts of
+// Parliament assembled from catalog material, plus 6 Research Strategies
+// articles added 2026-12-20 under Places / About Ancestors labels).
 import articlesJson from './learning/articles.json'
 import contextLinksJson from './learning/context-links.json'
 import termEntriesJson from './learning/term-entries.json'
@@ -72,6 +73,9 @@ export interface CatalogArticle {
   subtitle?: string
   description: string
   categoryLabel: string
+  /** Sub-label within a section (e.g. Places / About Ancestors under
+   *  Research Strategies); shown as the card/header tag when present. */
+  label?: string
   publishedAt: string | null
   keywords: string[]
   order: number
@@ -90,8 +94,14 @@ export const articlePath = (slug: string) => `/learning/${slug}/`
 export const canonicalUrl = (slug: string) => `https://essexfr.org/learning/${slug}/`
 
 export const sections = ['Library of Nonconformity', 'Research Strategies', 'Surnames'].map(
-  (label) => ({ label, articles: articles.filter((a) => a.categoryLabel === label) }),
+  (label) => ({
+    label,
+    articles: articles.filter((a) => a.categoryLabel === label).sort((x, y) => x.order - y.order),
+  }),
 )
+
+/** Tag shown on cards/headers: sub-label when present, else the section. */
+export const articleTag = (a: CatalogArticle) => a.label ?? a.categoryLabel
 
 /** Card/OG image: hero, else first body image (figure, pair or biography). */
 export function cardImage(a: CatalogArticle): CatalogImage | undefined {
@@ -271,7 +281,7 @@ export function contextPreview(href: string, text?: string): ContextLink | undef
   if (internal) {
     const img = cardImage(internal)
     return {
-      eyebrow: internal.categoryLabel,
+      eyebrow: internal.label ?? internal.categoryLabel,
       title: internal.heading ?? internal.title,
       description: internal.description,
       image: img?.src ? { src: img.src, alt: img.alt } : undefined,
@@ -345,9 +355,14 @@ export function bodyBlocks(a: CatalogArticle): CatalogBlock[] {
   })
 }
 
-/** Related pool: same section first, then the rest, up to 8 for the slideshow. */
+/** Related pool: same sub-label first, then same section, then the rest,
+ *  up to 8 for the slideshow. */
 export function relatedArticles(a: CatalogArticle, max = 8): CatalogArticle[] {
-  const same = articles.filter((x) => x.categoryLabel === a.categoryLabel && x.slug !== a.slug)
-  const rest = articles.filter((x) => x.categoryLabel !== a.categoryLabel)
-  return [...same, ...rest].slice(0, max)
+  const others = articles.filter((x) => x.slug !== a.slug)
+  const sameLabel = a.label ? others.filter((x) => x.label === a.label) : []
+  const sameSection = others.filter(
+    (x) => x.categoryLabel === a.categoryLabel && !sameLabel.includes(x),
+  )
+  const rest = others.filter((x) => x.categoryLabel !== a.categoryLabel)
+  return [...sameLabel, ...sameSection, ...rest].slice(0, max)
 }
