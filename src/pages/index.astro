@@ -16,7 +16,13 @@ const tiles = [
 const weekly = [d.mapOfWeek, d.willOfWeek].filter(Boolean)
 const topics = [d.popularBlogTopic, ...d.risingBlogTopics].filter(Boolean)
 ---
-<Base title="Essex Family Research — History, sharpened by research.">
+<Base
+  title="Essex Family Research — History, sharpened by research."
+  description="Parish maps, wills and stories from centuries of Essex life. Explore most-viewed maps and wills, learning guides and unsolved mysteries."
+  canonical="https://essexfr.org/"
+  ogImage="https://public-media.essexfr.org/media/staging/astro-public/home/og.jpg"
+  ogImageAlt="Historic Essex parish map"
+>
   <!-- Hero -->
   <section class="section" style="padding-top:4rem">
     <div class="wrap">
@@ -26,7 +32,7 @@ const topics = [d.popularBlogTopic, ...d.risingBlogTopics].filter(Boolean)
       <div class="hero-frame" data-hero>
         {heroSlides.map((s, i) => (
           <figure class={`hero-slide${i === 0 ? ' active' : ''}`} data-slide>
-            <img src={s.src} srcset={s.srcset} sizes="(max-width: 800px) 100vw, 760px" alt={s.alt} width="1280" height="720" loading={i === 0 ? 'eager' : 'lazy'} />
+            <img src={s.src} srcset={s.srcset} sizes="(max-width: 800px) 100vw, 760px" alt={s.alt} width="1280" height="720" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'low'} decoding="async" />
             <figcaption class="hero-caption">{s.caption}</figcaption>
           </figure>
         ))}

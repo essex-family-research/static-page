@@ -1,9 +1,23 @@
 ---
-// Per-character entrance title. Text is fully visible without JS and under
+// Per-character entrance title. Words are wrapped in nowrap spans so lines
+// never break mid-word. Text is fully visible without JS and under
 // prefers-reduced-motion; JS adds .play when the title enters the viewport.
 const { text, variant = 'rise', as: Tag = 'h2', class: cls = '' } = Astro.props
-const chars = [...text]
+const words = text.split(' ')
+let idx = 0
+const rendered = words.map((word) => {
+  const chars = [...word].map((c) => ({ c, i: idx++ }))
+  idx++ // account for the space
+  return chars
+})
 ---
 <Tag class={`anim-title anim-${variant} ${cls}`} data-anim-title aria-label={text}>
-  {chars.map((c, i) => <span class="anim-char" style={`--i:${i}`} aria-hidden="true">{c === ' ' ? ' ' : c}</span>)}
+  {rendered.map((chars, w) => (
+    <>
+      <span class="anim-word" aria-hidden="true">
+        {chars.map(({ c, i }) => <span class="anim-char" style={`--i:${i}`}>{c}</span>)}
+      </span>
+      {w < rendered.length - 1 ? ' ' : ''}
+    </>
+  ))}
 </Tag>

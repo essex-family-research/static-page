@@ -1,6 +1,15 @@
 ---
 import '../styles/global.css'
-const { title = 'Essex Family Research' } = Astro.props
+// Per-page social/SEO metadata: every page passes its own title, description,
+// canonical URL and first/hero image so shared links show image+description+URL.
+const {
+  title = 'Essex Family Research',
+  description = 'Explore Essex parish maps, historic wills, learning guides and unsolved mysteries. Essex Family Research helps you find the people and places behind the records.',
+  canonical = 'https://essexfr.org/',
+  ogImage = 'https://public-media.essexfr.org/media/staging/astro-public/home/og.jpg',
+  ogImageAlt = 'Essex Family Research',
+  ogType = 'website',
+} = Astro.props
 const nav = [
   { href: 'https://essexfr.org/maps', label: 'Maps' },
   { href: 'https://essexfr.org/wills', label: 'Wills' },
@@ -16,18 +25,34 @@ const nav = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
-    <link rel="canonical" href="https://essexfr.org/" />
+    <link rel="canonical" href={canonical} />
+    <link rel="preconnect" href="https://public-media.essexfr.org" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Essex Family Research" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
     <title>{title}</title>
   </head>
   <body class="bg-paper text-ink font-sans antialiased">
     <header class="sticky top-0 z-50 border-b border-black/5 bg-white/80 backdrop-blur">
-      <nav class="mx-auto flex max-w-6xl items-center gap-6 px-5 py-3 text-sm" aria-label="Main">
+      <nav class="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 text-[13px] sm:gap-6 sm:px-5 sm:text-sm" aria-label="Main">
         <a href="https://essexfr.org/" class="flex items-center gap-2 font-semibold">
           <img src="/logo-wood.svg" alt="Essex Family Research logo" width="32" height="32" />
           <span class="hidden sm:inline">Essex Family Research</span>
         </a>
-        <ul class="ml-auto flex items-center gap-5">
+        <ul class="ml-auto flex items-center gap-3 sm:gap-5">
           {nav.map((item) => <li><a class="text-ink-soft hover:text-ink" href={item.href}>{item.label}</a></li>)}
         </ul>
       </nav>
