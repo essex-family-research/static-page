@@ -61,3 +61,29 @@ export const heroSlides = [
   { ...img('mysteries-card'), alt: 'Old documents and clues', caption: 'Unsolved mysteries' },
   { ...img('blog-card'), alt: 'Research notes and stories', caption: 'Stories from the blog' },
 ]
+
+export function isHomepageAggregate(x: unknown): x is HomepageAggregate {
+  if (!x || typeof x !== 'object') return false
+  const d = x as Record<string, unknown>
+  return (
+    d.schemaVersion === 1 &&
+    typeof d.generatedAt === 'string' &&
+    typeof d.stale === 'boolean' &&
+    Array.isArray(d.mostViewedMaps) &&
+    Array.isArray(d.mostViewedWills) &&
+    (d.risingBlogTopics === undefined || Array.isArray(d.risingBlogTopics)) &&
+    Array.isArray(d.activeMembers) &&
+    (d.mapOfWeek === null || typeof d.mapOfWeek === 'object') &&
+    (d.willOfWeek === null || typeof d.willOfWeek === 'object') &&
+    (d.popularBlogTopic === null || typeof d.popularBlogTopic === 'object')
+  )
+}
+
+export function visibleSections(d: HomepageAggregate) {
+  return {
+    mostViewed: d.mostViewedMaps.length + d.mostViewedWills.length > 0,
+    weeklyPicks: Boolean(d.mapOfWeek || d.willOfWeek),
+    popularTopic: Boolean(d.popularBlogTopic),
+    activeMembers: d.activeMembers.length > 0,
+  }
+}

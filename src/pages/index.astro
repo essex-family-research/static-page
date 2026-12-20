@@ -218,6 +218,7 @@ const topics = [d.popularBlogTopic, ...d.risingBlogTopics].filter(Boolean)
       const stop = () => { clearInterval(timer); timer = null }
       dots.forEach((d, k) => d.addEventListener('click', () => { show(k); stop(); start() }))
       hero.addEventListener('mouseenter', stop)
+      hero.addEventListener('mouseover', stop)
       hero.addEventListener('mouseleave', start)
       hero.addEventListener('focusin', stop)
       hero.addEventListener('focusout', start)
