@@ -1,0 +1,9 @@
+---
+// Per-character entrance title. Text is fully visible without JS and under
+// prefers-reduced-motion; JS adds .play when the title enters the viewport.
+const { text, variant = 'rise', as: Tag = 'h2', class: cls = '' } = Astro.props
+const chars = [...text]
+---
+<Tag class={`anim-title anim-${variant} ${cls}`} data-anim-title aria-label={text}>
+  {chars.map((c, i) => <span class="anim-char" style={`--i:${i}`} aria-hidden="true">{c === ' ' ? ' ' : c}</span>)}
+</Tag>

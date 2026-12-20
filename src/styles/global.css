@@ -10,3 +10,57 @@
   --color-paper-rose: #fdf6f6;
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
 }
+
+/* Section separation */
+.section { padding: 5.5rem 1.25rem; }
+.section-soft { background: var(--color-paper-soft); }
+.section-rose { background: var(--color-paper-rose); }
+.section + .section { border-top: 1px solid rgb(0 0 0 / 0.05); }
+.wrap { max-width: 72rem; margin-inline: auto; }
+.eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--color-burgundy); text-align: center; }
+.sub { max-width: 42rem; margin: 1rem auto 0; text-align: center; font-size: 1.125rem; color: var(--color-ink-soft); }
+.card-img { border-radius: 1rem; border: 1px solid rgb(255 255 255 / .9); box-shadow: 0 10px 30px rgb(0 0 0 / .12); object-fit: cover; width: 100%; }
+
+/* Animated titles: visible by default; JS adds .play on viewport entry.
+   Each variant is a distinct per-character entrance. Solid black text
+   (white only inside .on-dark). */
+.anim-title { text-align: center; font-weight: 650; letter-spacing: -0.02em; color: var(--color-ink); line-height: 1.08; }
+.on-dark .anim-title { color: #fff; }
+.anim-char { display: inline-block; white-space: pre; }
+.js .anim-title .anim-char { opacity: 0; }
+.js .anim-title.play .anim-char { animation-duration: .7s; animation-fill-mode: both; animation-delay: calc(var(--i) * 28ms); animation-timing-function: cubic-bezier(.2,.7,.2,1); }
+.js .anim-rise.play .anim-char { animation-name: rise; }
+.js .anim-drop.play .anim-char { animation-name: drop; }
+.js .anim-blur.play .anim-char { animation-name: blurIn; }
+.js .anim-flip.play .anim-char { animation-name: flip; }
+.js .anim-slide.play .anim-char { animation-name: slide; }
+.js .anim-scale.play .anim-char { animation-name: scaleIn; }
+.js .anim-swing.play .anim-char { animation-name: swing; transform-origin: top center; }
+.js .anim-wave.play .anim-char { animation-name: wave; }
+@keyframes rise { from { opacity: 0; transform: translateY(.6em); } to { opacity: 1; transform: none; } }
+@keyframes drop { from { opacity: 0; transform: translateY(-.6em); } to { opacity: 1; transform: none; } }
+@keyframes blurIn { from { opacity: 0; filter: blur(12px); } to { opacity: 1; filter: blur(0); } }
+@keyframes flip { from { opacity: 0; transform: rotateX(90deg); } to { opacity: 1; transform: none; } }
+@keyframes slide { from { opacity: 0; transform: translateX(-.5em); } to { opacity: 1; transform: none; } }
+@keyframes scaleIn { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
+@keyframes swing { 0% { opacity: 0; transform: rotate(14deg); } 60% { opacity: 1; transform: rotate(-6deg); } 100% { opacity: 1; transform: none; } }
+@keyframes wave { 0% { opacity: 0; transform: translateY(.4em) rotate(-4deg); } 60% { opacity: 1; transform: translateY(-.12em) rotate(2deg); } 100% { opacity: 1; transform: none; } }
+
+/* Hero slideshow */
+.hero-frame { position: relative; max-width: 760px; margin: 2.5rem auto 0; aspect-ratio: 16/9; border-radius: 1.25rem; overflow: hidden; border: 1px solid rgb(255 255 255 / .9); box-shadow: 0 24px 60px rgb(0 0 0 / .18); background: var(--color-paper-soft); }
+.hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease; }
+.hero-slide.active { opacity: 1; }
+.hero-slide img { width: 100%; height: 100%; object-fit: cover; }
+.hero-slide.active img { animation: kenburns 5s ease both; }
+@keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.07); } }
+.hero-caption { position: absolute; left: 1rem; bottom: 1rem; background: rgb(0 0 0 / .55); color: #fff; padding: .3rem .8rem; border-radius: 999px; font-size: .85rem; }
+.hero-controls { position: absolute; right: 1rem; bottom: 1rem; display: flex; gap: .5rem; align-items: center; }
+.hero-dot { width: .55rem; height: .55rem; border-radius: 999px; background: rgb(255 255 255 / .55); border: 0; cursor: pointer; }
+.hero-dot[aria-current="true"] { background: #fff; }
+.hero-pause { background: rgb(0 0 0 / .55); color: #fff; border: 0; border-radius: 999px; padding: .3rem .8rem; font-size: .85rem; cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .anim-title .anim-char { opacity: 1 !important; animation: none !important; }
+  .hero-slide { transition: none; }
+  .hero-slide.active img { animation: none; }
+}
