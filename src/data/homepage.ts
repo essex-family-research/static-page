@@ -55,11 +55,12 @@ export const img = (name: string) => ({
   src: `${R2}/home/${name}-960.webp`,
   srcset: `${R2}/home/${name}-480.webp 480w, ${R2}/home/${name}-960.webp 960w, ${R2}/home/${name}-1280.webp 1280w`,
 })
-export const heroSlides = [
-  { ...img('maps-card'), alt: 'Historic Essex parish map', caption: 'Parish maps' },
-  { ...img('library-card'), alt: 'Archive library shelves', caption: 'The learning library' },
-  { ...img('mysteries-card'), alt: 'Old documents and clues', caption: 'Unsolved mysteries' },
-  { ...img('blog-card'), alt: 'Research notes and stories', caption: 'Stories from the blog' },
+// Floating hero photo cards, exactly as the approved mockup collage.
+export const heroPieces = [
+  { cls: 'hero-map', src: `${R2}/home/hero-map.webp`, alt: 'Historic Essex map', w: 532, h: 408 },
+  { cls: 'hero-church', src: `${R2}/home/hero-church.webp`, alt: 'Essex church photograph', w: 284, h: 266 },
+  { cls: 'hero-will', src: `${R2}/home/hero-will.webp`, alt: 'Last will and testament', w: 471, h: 461 },
+  { cls: 'hero-photo', src: `${R2}/home/hero-photo.webp`, alt: 'Family photograph', w: 320, h: 354 },
 ]
 
 export function isHomepageAggregate(x: unknown): x is HomepageAggregate {

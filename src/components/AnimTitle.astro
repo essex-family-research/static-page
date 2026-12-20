@@ -1,23 +1,28 @@
 ---
-// Per-character entrance title. Words are wrapped in nowrap spans so lines
-// never break mid-word. Text is fully visible without JS and under
-// prefers-reduced-motion; JS adds .play when the title enters the viewport.
-const { text, variant = 'rise', as: Tag = 'h2', class: cls = '' } = Astro.props
-const words = text.split(' ')
+// Per-character entrance title, ported from the approved mockup.
+// Words wrapped in nowrap spans; "\n" in text forces the mockup line break.
+// Fully visible without JS / under prefers-reduced-motion; JS adds .in
+// when the title enters the viewport (mockup IntersectionObserver, .35).
+const { text, variant = 'rise', as: Tag = 'h2' } = Astro.props
 let idx = 0
-const rendered = words.map((word) => {
-  const chars = [...word].map((c) => ({ c, i: idx++ }))
-  idx++ // account for the space
-  return chars
-})
+const lines = text.split('\n').map((line: string) =>
+  line.split(' ').map((word: string) => {
+    const chars = [...word].map((c) => ({ c, i: idx++ }))
+    idx++ // space
+    return chars
+  }),
+)
 ---
-<Tag class={`anim-title anim-${variant} ${cls}`} data-anim-title aria-label={text}>
-  {rendered.map((chars, w) => (
+<Tag class="anim" data-anim={variant} data-anim-title aria-label={text.replace(/\n/g, ' ')}>
+  {lines.map((words, li) => (
     <>
-      <span class="anim-word" aria-hidden="true">
-        {chars.map(({ c, i }) => <span class="anim-char" style={`--i:${i}`}>{c}</span>)}
-      </span>
-      {w < rendered.length - 1 ? ' ' : ''}
+      {words.map((chars, w) => (
+        <>
+          <span class="word" aria-hidden="true">{chars.map(({ c, i }) => <span class="ch" style={`--i:${i}`}>{c}</span>)}</span>
+          {w < words.length - 1 ? ' ' : ''}
+        </>
+      ))}
+      {li < lines.length - 1 ? <br /> : ''}
     </>
   ))}
 </Tag>

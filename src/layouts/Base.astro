@@ -45,24 +45,16 @@ const nav = [
     <meta name="twitter:image:alt" content={ogImageAlt} />
     <title>{title}</title>
   </head>
-  <body class="bg-paper text-ink font-sans antialiased">
-    <header class="sticky top-0 z-50 border-b border-black/5 bg-white/80 backdrop-blur">
-      <nav class="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 text-[13px] sm:gap-6 sm:px-5 sm:text-sm" aria-label="Main">
-        <a href="https://essexfr.org/" class="flex items-center gap-2 font-semibold">
-          <img src="/logo-wood.svg" alt="Essex Family Research logo" width="32" height="32" />
-          <span class="hidden sm:inline">Essex Family Research</span>
-        </a>
-        <ul class="ml-auto flex items-center gap-3 sm:gap-5">
-          {nav.map((item) => <li><a class="text-ink-soft hover:text-ink" href={item.href}>{item.label}</a></li>)}
-        </ul>
-      </nav>
-    </header>
+  <body>
+    <nav class="site-nav" aria-label="Main">
+      <a class="brand" href="https://essexfr.org/"><img src="/logo-wood.svg" alt="Essex Family Research logo" width="34" height="34" />Essex Family Research</a>
+      {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
     <main><slot /></main>
-    <footer class="border-t border-black/5 bg-paper-soft">
-      <div class="mx-auto flex max-w-6xl items-center gap-3 px-5 py-10 text-sm text-ink-soft">
-        <img src="/logo-wood.svg" alt="" width="28" height="28" />
-        <p>Essex Family Research — preview build, not yet public.</p>
-      </div>
+    <footer>
+      <img src="/logo-wood.svg" alt="Essex Family Research logo" width="44" height="44" />
+      Essex Family Research · Maps · Wills · Learning · Mysteries · Blog<br />
+      Parish maps, wills and stories from centuries of Essex life.
     </footer>
   </body>
 </html>

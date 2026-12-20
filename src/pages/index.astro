@@ -1,20 +1,22 @@
 ---
 import Base from '../layouts/Base.astro'
 import AnimTitle from '../components/AnimTitle.astro'
-import { homepageData as d, heroSlides, img } from '../data/homepage'
+import { homepageData as d, heroPieces } from '../data/homepage'
 
+// Mockup card order: Maps, Wills, Maps.
 const mostViewed = [
-  ...d.mostViewedMaps.map((x) => ({ ...x, kind: 'Maps', image: img('maps-card') })),
-  ...d.mostViewedWills.map((x) => ({ ...x, kind: 'Wills', image: img('library-card') })),
-]
+  d.mostViewedMaps[0] && { ...d.mostViewedMaps[0], kind: 'Maps' },
+  d.mostViewedWills[0] && { ...d.mostViewedWills[0], kind: 'Wills' },
+  d.mostViewedMaps[1] && { ...d.mostViewedMaps[1], kind: 'Maps' },
+].filter(Boolean)
 const tiles = [
-  { title: 'Maps', text: 'Every parish. Every boundary. One living archive.', href: 'https://essexfr.org/maps', cta: 'Explore the maps', image: img('maps-card'), alt: 'Historic Essex parish map' },
-  { title: 'Wills', text: 'Last wishes, first clues. Read what they left behind.', href: 'https://essexfr.org/wills', cta: 'Read the wills', image: img('library-card'), alt: 'Archive shelves of wills' },
-  { title: 'Learning', text: 'Guides that turn records into understanding.', href: 'https://essexfr.org/#learning', cta: 'Start learning', image: img('blog-card'), alt: 'Research guides and notes' },
-  { title: 'Mysteries', text: 'Unsolved stories from the archive, waiting for a researcher.', href: 'https://essexfr.org/mysteries', cta: 'Open a case', image: img('mysteries-card'), alt: 'Old documents and clues' },
+  { id: 'maps', cls: 'tile dark reveal', title: 'Maps', variant: 'flip', text: 'Every parish. Every boundary. One living archive.', href: 'https://essexfr.org/maps', cta: 'Explore the maps ›' },
+  { id: 'wills', cls: 'tile reveal', title: 'Wills', variant: 'rise', text: 'Last wishes, first clues. Read what they left behind.', href: 'https://essexfr.org/wills', cta: 'Read the wills ›' },
+  { id: 'learning', cls: 'tile reveal', title: 'Learning', variant: 'sides', text: 'Guides that turn records into understanding.', href: 'https://essexfr.org/#learning', cta: 'Start learning ›' },
+  { id: 'mysteries', cls: 'tile red reveal', title: 'Mysteries', variant: 'blur', text: 'Unsolved stories from the archive, waiting for a researcher.', href: 'https://essexfr.org/mysteries', cta: 'Open a case ›' },
 ]
-const weekly = [d.mapOfWeek, d.willOfWeek].filter(Boolean)
 const topics = [d.popularBlogTopic, ...d.risingBlogTopics].filter(Boolean)
+const avatarColors = ['#8b071c', '#1d1d1f', '#6e6e73']
 ---
 <Base
   title="Essex Family Research — History, sharpened by research."
@@ -23,217 +25,151 @@ const topics = [d.popularBlogTopic, ...d.risingBlogTopics].filter(Boolean)
   ogImage="https://public-media.essexfr.org/media/staging/astro-public/home/og.jpg"
   ogImageAlt="Historic Essex parish map"
 >
-  <!-- Hero -->
-  <section class="section" style="padding-top:4rem">
-    <div class="wrap">
-      <p class="eyebrow">Essex Family Research</p>
-      <AnimTitle as="h1" variant="rise" text="History, sharpened by research." class="mt-4 text-5xl sm:text-6xl" />
-      <p class="sub">Parish maps, wills and stories from centuries of Essex life. Yours to explore.</p>
-      <div class="hero-frame" data-hero>
-        {heroSlides.map((s, i) => (
-          <figure class={`hero-slide${i === 0 ? ' active' : ''}`} data-slide>
-            <img src={s.src} srcset={s.srcset} sizes="(max-width: 800px) 100vw, 760px" alt={s.alt} width="1280" height="720" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'low'} decoding="async" />
-            <figcaption class="hero-caption">{s.caption}</figcaption>
-          </figure>
-        ))}
-        <div class="hero-controls">
-          {heroSlides.map((s, i) => <button class="hero-dot" data-dot aria-label={`Show slide ${i + 1}: ${s.caption}`} aria-current={i === 0 ? 'true' : 'false'}></button>)}
-        </div>
-      </div>
-      <form class="mx-auto mt-10 flex max-w-xl gap-2" action="https://essexfr.org/search" method="get" role="search">
-        <label class="sr-only" for="q">Search surname, parish, or place</label>
-        <input id="q" name="q" type="search" required minlength="2" placeholder="Surname, parish, or place" class="w-full rounded-full border border-black/10 px-5 py-3" />
-        <button class="rounded-full bg-burgundy px-6 py-3 font-medium text-white hover:bg-burgundy-dark" type="submit">Search</button>
-      </form>
-      <p class="mt-6 text-center">
-        <a class="font-medium text-burgundy" href="https://essexfr.org/maps">Explore Maps ›</a>
-        <span class="mx-3 text-ink-soft">·</span>
-        <a class="font-medium text-burgundy" href="https://essexfr.org/wills">Read the Wills ›</a>
-      </p>
+  <section class="hero reveal in">
+    <div class="kicker">Essex Family Research</div>
+    <AnimTitle as="h1" variant="sides" text={"History, sharpened\nby research."} />
+    <p class="sub">Parish maps, wills and stories from centuries of Essex life. Yours to explore.</p>
+    <div class="links"><a href="https://essexfr.org/maps">Explore Maps ›</a><a href="https://essexfr.org/wills">Read the Wills ›</a></div>
+    <div class="collage" aria-hidden="false">
+      {heroPieces.map((p) => (
+        <figure class={`piece ${p.cls}`}><img src={p.src} alt={p.alt} width={p.w} height={p.h} loading="eager" decoding="async" /></figure>
+      ))}
     </div>
+    <form class="search" id="search" action="https://essexfr.org/search" method="get" role="search">
+      <label class="sr-only" for="q">Search a surname, parish or place</label>
+      <input id="q" name="q" type="search" required minlength="2" placeholder="Search a surname, parish or place…" />
+      <button type="submit">Search</button>
+    </form>
   </section>
 
-  <!-- Most viewed (dynamic) -->
   {mostViewed.length > 0 && (
-    <section class="section section-soft" id="archive">
-      <div class="wrap">
-        <p class="eyebrow">Most viewed this month</p>
-        <AnimTitle variant="drop" text="Where researchers are looking now." class="mt-3 text-4xl sm:text-5xl" />
-        <p class="sub">The Maps and Wills drawing the most attention in the last 30 days.</p>
-        <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {mostViewed.map((x) => (
-            <article class="rounded-3xl bg-white p-5 shadow-sm" data-agg-card data-kind={x.kind}>
-              <img class="card-img aspect-[4/3]" src={x.image.src} srcset={x.image.srcset} sizes="(max-width:640px) 100vw, 360px" alt="" width="960" height="720" loading="lazy" />
-              <p class="mt-4 text-xs font-bold tracking-widest text-burgundy uppercase">{x.kind}</p>
-              <h3 class="mt-1 text-xl font-semibold"><a data-agg-title href={x.url}>{x.title}</a></h3>
-              <p class="mt-2 text-ink-soft">{x.blurb}</p>
-              <p class="mt-3 text-sm text-ink-soft">{x.viewCount30d > 0 ? `${x.viewCount30d} views in 30 days` : 'Live view counts connect here'}</p>
-            </article>
-          ))}
-        </div>
+    <section class="popular reveal" id="archive">
+      <div class="kicker">Most viewed this month</div>
+      <AnimTitle variant="blur" text={"Where researchers\nare looking now."} />
+      <p class="sub">The Maps and Wills drawing the most attention in the last 30 days.</p>
+      <div class="cards">
+        {mostViewed.map((x) => (
+          <div class="card" data-agg-card data-kind={x!.kind}>
+            <span class="tag">{x!.kind}</span>
+            <h4><a data-agg-title href={x!.url}>{x!.title}</a></h4>
+            <p>{x!.blurb}</p>
+            <div class="views">{x!.viewCount30d > 0 ? `${x!.viewCount30d} views in 30 days` : 'Placeholder · live view counts connect here'}</div>
+          </div>
+        ))}
       </div>
     </section>
   )}
 
-  <!-- Tiles -->
-  <section class="section" id="learning">
-    <div class="wrap grid gap-8 sm:grid-cols-2">
-      {tiles.map((t) => (
-        <article class="rounded-3xl bg-paper-soft p-6">
-          <img class="card-img aspect-[16/10]" src={t.image.src} srcset={t.image.srcset} sizes="(max-width:640px) 100vw, 540px" alt={t.alt} width="960" height="600" loading="lazy" />
-          <h3 class="mt-5 text-2xl font-semibold">{t.title}</h3>
-          <p class="mt-2 text-ink-soft">{t.text}</p>
-          <a class="mt-3 inline-block font-medium text-burgundy" href={t.href}>{t.cta} ›</a>
-        </article>
-      ))}
-    </div>
+  <div class="tiles">
+    {tiles.map((t) => (
+      <div class={t.cls} id={t.id}>
+        <AnimTitle as="h3" variant={t.variant} text={t.title} />
+        <p>{t.text}</p>
+        <a href={t.href}>{t.cta}</a>
+      </div>
+    ))}
+  </div>
+
+  <section class="reveal" id="blog">
+    <div class="kicker">From the Blog</div>
+    <AnimTitle variant="flip" text={"Stories the records\nwere hiding."} />
+    <p class="sub">New research, written from the archive and connected to the maps, wills and parishes behind every story.</p>
+    <div class="links"><a href="https://essexfr.org/blog">Read the latest ›</a><a href="https://essexfr.org/blog">Browse all stories ›</a></div>
   </section>
 
-  <!-- Blog -->
-  <section class="section section-rose">
-    <div class="wrap text-center">
-      <p class="eyebrow">From the Blog</p>
-      <AnimTitle variant="blur" text="Stories the records were hiding." class="mt-3 text-4xl sm:text-5xl" />
-      <p class="sub">New research, written from the archive and connected to the maps, wills and parishes behind every story.</p>
-      <img class="card-img mx-auto mt-10 aspect-[16/9] max-w-3xl" src={img('blog-card').src} srcset={img('blog-card').srcset} sizes="(max-width:800px) 100vw, 768px" alt="Research notes and stories from the archive" width="1280" height="720" loading="lazy" />
-      <p class="mt-8">
-        <a class="font-medium text-burgundy" href="https://essexfr.org/blog">Read the latest ›</a>
-        <span class="mx-3 text-ink-soft">·</span>
-        <a class="font-medium text-burgundy" href="https://essexfr.org/blog">Browse all stories ›</a>
-      </p>
-    </div>
+  <section class="reveal" id="about">
+    <div class="kicker">About</div>
+    <AnimTitle variant="rise" text={"An archive built\nby researchers."} />
+    <p class="sub">Essex Family Research brings together parish maps, wills, learning guides and unsolved mysteries, so every family story can be traced back to the records that prove it.</p>
+    <div class="links"><a href="https://essexfr.org/about">Our story ›</a><a href="https://essexfr.org/#learning">How to research ›</a></div>
   </section>
 
-  <!-- About + weekly picks -->
-  <section class="section">
-    <div class="wrap">
-      <p class="eyebrow">About</p>
-      <AnimTitle variant="flip" text="An archive built by researchers." class="mt-3 text-4xl sm:text-5xl" />
-      <p class="sub">Essex Family Research brings together parish maps, wills, learning guides and unsolved mysteries, so every family story can be traced back to the records that prove it.</p>
-      <p class="mt-6 text-center">
-        <a class="font-medium text-burgundy" href="https://essexfr.org/about">Our story ›</a>
-        <span class="mx-3 text-ink-soft">·</span>
-        <a class="font-medium text-burgundy" href="https://essexfr.org/#learning">How to research ›</a>
-      </p>
-      {weekly.length > 0 && (
-        <div class="mt-12 grid gap-8 sm:grid-cols-2">
-          {weekly.map((w, i) => (
-            <article class="rounded-3xl bg-paper-soft p-6">
-              <img class="card-img aspect-[16/10]" src={img(i === 0 ? 'maps-card' : 'library-card').src} srcset={img(i === 0 ? 'maps-card' : 'library-card').srcset} sizes="(max-width:640px) 100vw, 540px" alt="" width="960" height="600" loading="lazy" />
-              <h3 class="mt-5 text-2xl font-semibold">{w!.title}</h3>
-              <p class="mt-2 text-ink-soft">{w!.blurb}</p>
-              <a class="mt-3 inline-block font-medium text-burgundy" href={w!.url}>{i === 0 ? "View this week's map" : "Read this week's will"} ›</a>
-            </article>
-          ))}
+  {(d.mapOfWeek || d.willOfWeek) && (
+    <div class="tiles">
+      {d.mapOfWeek && (
+        <div class="tile red reveal">
+          <AnimTitle as="h3" variant="sides" text="Map of the Week" />
+          <p>{d.mapOfWeek.blurb}</p>
+          <a href={d.mapOfWeek.url}>View this week's map ›</a>
+        </div>
+      )}
+      {d.willOfWeek && (
+        <div class="tile dark reveal">
+          <AnimTitle as="h3" variant="blur" text="Will of the Week" />
+          <p>{d.willOfWeek.blurb}</p>
+          <a href={d.willOfWeek.url}>Read this week's will ›</a>
         </div>
       )}
     </div>
-  </section>
+  )}
 
-  <!-- Popular blog topic (dynamic) -->
   {topics.length > 0 && (
-    <section class="section section-soft">
-      <div class="wrap">
-        <p class="eyebrow">Most popular blog topic</p>
-        <AnimTitle variant="slide" text="The conversation everyone is joining." class="mt-3 text-4xl sm:text-5xl" />
-        <p class="sub">The blog topic drawing the most discussion this week.</p>
-        <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {topics.map((t, i) => (
-            <article class="rounded-3xl bg-white p-6 shadow-sm">
-              <p class="text-xs font-bold tracking-widest text-burgundy uppercase">Blog{i === 0 ? ' · Trending' : ''}</p>
-              <h3 class="mt-2 text-xl font-semibold"><a href={t!.url}>{t!.title}</a></h3>
-              <p class="mt-2 text-ink-soft">{t!.blurb}</p>
-              <p class="mt-3 text-sm text-ink-soft">{t!.commentCount7d > 0 ? `${t!.commentCount7d} comments this week` : 'Comments this week connect here'}</p>
-            </article>
-          ))}
-        </div>
+    <section class="popular reveal">
+      <div class="kicker">Most popular blog topic</div>
+      <AnimTitle variant="flip" text={"The conversation\neveryone is joining."} />
+      <p class="sub">The blog topic drawing the most discussion this week.</p>
+      <div class="cards">
+        {topics.map((t, i) => (
+          <div class="card">
+            <span class="tag">Blog{i === 0 ? ' · Trending' : ''}</span>
+            <h4><a href={t!.url}>{i === 0 ? `Placeholder: ${t!.title.toLowerCase()}` : `Placeholder: ${t!.title.toLowerCase()}`}</a></h4>
+            <p>{t!.blurb}</p>
+            <div class="views">{t!.commentCount7d > 0 ? `${t!.commentCount7d} comments this week` : 'Placeholder · comments this week'}</div>
+          </div>
+        ))}
       </div>
     </section>
   )}
 
-  <!-- Active members (dynamic, consent-gated) -->
   {d.activeMembers.length > 0 && (
-    <section class="section" id="community">
-      <div class="wrap">
-        <p class="eyebrow">Community</p>
-        <AnimTitle variant="scale" text="Researchers making discoveries now." class="mt-3 text-4xl sm:text-5xl" />
-        <p class="sub">The most active members this month, sharing records, transcriptions and breakthroughs.</p>
-        <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {d.activeMembers.map((m) => (
-            <article class="rounded-3xl bg-paper-soft p-6 text-center">
-              <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-burgundy text-2xl font-semibold text-white" aria-hidden="true">{m.name.charAt(0)}</div>
-              <h3 class="mt-4 text-xl font-semibold"><a href={m.url}>{m.name}</a></h3>
-              <p class="mt-2 text-ink-soft">{m.blurb}</p>
-              <p class="mt-3 text-sm text-ink-soft">{m.activity}</p>
-            </article>
-          ))}
-        </div>
+    <section class="reveal" id="community">
+      <div class="kicker">Community</div>
+      <AnimTitle variant="rise" text={"Researchers making\ndiscoveries now."} />
+      <p class="sub">The most active members this month, sharing records, transcriptions and breakthroughs.</p>
+      <div class="cards">
+        {d.activeMembers.map((m, i) => (
+          <div class="card member">
+            <div class="avatar" style={`background:${avatarColors[i % 3]}`} aria-hidden="true">{String.fromCharCode(65 + i)}</div>
+            <h4><a href={m.url}>{m.name}</a></h4>
+            <p>{m.blurb}</p>
+            <div class="views">Placeholder · {m.activity.toLowerCase()}</div>
+          </div>
+        ))}
       </div>
     </section>
   )}
 
-  <!-- CTA -->
-  <section class="section on-dark" id="join" style="background:var(--color-burgundy-dark)">
-    <div class="wrap text-center">
-      <p class="eyebrow" style="color:#f3c6cd">Join the research</p>
-      <AnimTitle variant="swing" text="Your ancestors are waiting to be found." class="mt-3 text-4xl sm:text-5xl" />
-      <p class="sub" style="color:#e8d5d8">Create a free account, follow your surnames and parishes, and share only what you choose, with the people you trust.</p>
-      <p class="mt-8">
-        <a class="inline-block rounded-full bg-white px-7 py-3 font-semibold text-burgundy-dark" href="https://essexfr.org/account">Create free account</a>
-        <a class="ml-4 font-medium text-white" href="https://essexfr.org/about">See how it works ›</a>
-      </p>
-    </div>
+  <section class="reveal dark-cta" id="join">
+    <div class="kicker">Join the research</div>
+    <AnimTitle variant="sides" text={"Your ancestors are\nwaiting to be found."} />
+    <p class="sub">Create a free account, follow your surnames and parishes, and share only what you choose, with the people you trust.</p>
+    <div class="links"><a class="cta-btn" href="https://essexfr.org/account">Create free account</a><a href="https://essexfr.org/about" style="color:#fff">See how it works ›</a></div>
   </section>
 
-  <!-- Contact -->
-  <section class="section">
-    <div class="wrap text-center">
-      <p class="eyebrow">Contact</p>
-      <AnimTitle variant="wave" text="Talk to the archive." class="mt-3 text-4xl sm:text-5xl" />
-      <p class="sub">Questions about a record, a parish, or your research? We would love to hear from you.</p>
-      <p class="mt-8">
-        <a class="inline-block rounded-full bg-burgundy px-7 py-3 font-semibold text-white hover:bg-burgundy-dark" href="https://essexfr.org/contact">Contact us</a>
-      </p>
-      <p class="mt-6">
-        <a class="font-medium text-burgundy" href="https://essexfr.org/contact">Email us ›</a>
-        <span class="mx-3 text-ink-soft">·</span>
-        <a class="font-medium text-burgundy" href="https://essexfr.org/about">Community guidelines ›</a>
-      </p>
-    </div>
+  <section class="reveal" id="contact">
+    <div class="kicker">Contact</div>
+    <AnimTitle variant="blur" text="Talk to the archive." />
+    <p class="sub">Questions about a record, a parish, or your research? We would love to hear from you.</p>
+    <form class="search" action="https://essexfr.org/contact" method="get">
+      <label class="sr-only" for="contact-email">Your email address</label>
+      <input id="contact-email" name="email" type="email" placeholder="Your email address" />
+      <button type="submit">Contact us</button>
+    </form>
+    <div class="links"><a href="https://essexfr.org/contact">Email us ›</a><a href="https://essexfr.org/about">Community guidelines ›</a></div>
   </section>
 
   <script is:inline>
     document.documentElement.classList.add('js')
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
-    // Title entrances
-    const titles = document.querySelectorAll('[data-anim-title]')
-    if (reduced || !('IntersectionObserver' in window)) {
-      titles.forEach((t) => t.classList.add('play'))
-    } else {
-      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('play'); io.unobserve(e.target) } }), { threshold: 0.35 })
-      titles.forEach((t) => io.observe(t))
-    }
-    // Hero slideshow
-    const hero = document.querySelector('[data-hero]')
-    if (hero) {
-      const slides = [...hero.querySelectorAll('[data-slide]')]
-      const dots = [...hero.querySelectorAll('[data-dot]')]
-      let i = 0, timer = null, paused = reduced
-      const show = (n) => { i = (n + slides.length) % slides.length; slides.forEach((s, k) => s.classList.toggle('active', k === i)); dots.forEach((d, k) => d.setAttribute('aria-current', k === i ? 'true' : 'false')) }
-      const start = () => { if (!paused && !timer && slides.length > 1) timer = setInterval(() => show(i + 1), 4000) }
-      const stop = () => { clearInterval(timer); timer = null }
-      dots.forEach((d, k) => d.addEventListener('click', () => { show(k); stop(); start() }))
-      hero.addEventListener('mouseenter', stop)
-      hero.addEventListener('mouseover', stop)
-      hero.addEventListener('mouseleave', start)
-      hero.addEventListener('focusin', stop)
-      hero.addEventListener('focusout', start)
-      document.addEventListener('visibilitychange', () => document.hidden ? stop() : start())
-      start()
-    }
-    // Wave 3: live aggregate data with fixture snapshot fallback.
-    // Staging API is behind Access until the PR merges/deploys; any failure
-    // or schema mismatch silently keeps the rendered fixture snapshot.
+    // Mockup reveal-on-scroll: IntersectionObserver threshold .16
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: 0.16 })
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el))
+    // Mockup title animations: threshold .35, replay on entry; hero after 120ms
+    const tio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.remove('in'); void e.target.offsetWidth; e.target.classList.add('in') } }), { threshold: 0.35 })
+    document.querySelectorAll('.anim').forEach((el) => tio.observe(el))
+    requestAnimationFrame(() => setTimeout(() => document.querySelector('h1.anim')?.classList.add('in'), 120))
+    if (reduced) document.querySelectorAll('.reveal,.anim').forEach((el) => el.classList.add('in'))
+    // Live aggregate data with fixture snapshot fallback (Wave 3).
     fetch('https://staging.essexfr.org/api/homepage-aggregate', { credentials: 'include' })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
       .then((data) => {

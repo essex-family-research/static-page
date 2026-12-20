@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import {
-  homepageData, emptyHomepageData, heroSlides, img,
+  homepageData, emptyHomepageData, heroPieces, img,
   isHomepageAggregate, visibleSections,
 } from '../../src/data/homepage'
 
@@ -42,13 +42,13 @@ describe('section visibility', () => {
   })
 })
 
-describe('hero images', () => {
-  it('4 slides with R2 webp srcset 480/960/1280', () => {
-    expect(heroSlides).toHaveLength(4)
-    for (const s of heroSlides) {
-      expect(s.src).toMatch(/public-media\.essexfr\.org\/media\/staging\/astro-public\/home\/.+-960\.webp$/)
-      expect(s.srcset).toContain('480w'); expect(s.srcset).toContain('1280w')
-      expect(s.alt.length).toBeGreaterThan(3); expect(s.caption.length).toBeGreaterThan(2)
+describe('hero floating cards (mockup collage)', () => {
+  it('4 pieces with R2 webp urls and mockup classes', () => {
+    expect(heroPieces).toHaveLength(4)
+    expect(heroPieces.map((x) => x.cls)).toEqual(['hero-map', 'hero-church', 'hero-will', 'hero-photo'])
+    for (const x of heroPieces) {
+      expect(x.src).toMatch(/public-media\.essexfr\.org\/media\/staging\/astro-public\/home\/hero-\w+\.webp$/)
+      expect(x.alt.length).toBeGreaterThan(3)
     }
   })
   it('img() builds staging R2 urls', () => {
