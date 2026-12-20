@@ -1,0 +1,82 @@
+---
+import Inline from './Inline.astro'
+import type { CatalogCitation, CatalogReference } from '../data/learning'
+// References end-matter (Michael's reference screenshot — church-attendance,
+// 2026-12-19): quiet academic close to the article. Thin hairline, serif bold
+// "References" (no AnimTitle / entrance animation), optional muted
+// referenceNote, then two optional groups each introduced by a burgundy
+// letterspaced kicker — "Editorial verification notes" (plain numbered <ol>)
+// and "Independent supporting sources" ([n] burgundy underlined link with a
+// small muted description under it). No cards, borders, dividers or circled
+// numbers between entries. Thin hairline below the last entry.
+//
+// citations[] are popover + [n]-marker data ONLY — they never render a second
+// list. Entry i carries id="source-citation-<citations[i].id>" so body [n]
+// markers jump to it (:target gets a subtle background) plus an inner
+// id="reference-<i+1>" anchor; entries without a citation take
+// id="reference-<i+1>" themselves.
+//
+// Spacing is the one documented exception to the equal --section-pad section
+// rhythm (openspec/design-system.md). Blog MUST reuse this exact component
+// and spacing.
+const props = Astro.props as {
+  note?: string
+  editorialItems?: string[]
+  references?: CatalogReference[]
+  citations?: CatalogCitation[]
+}
+const note = props.note
+const editorialItems = props.editorialItems ?? []
+const references = props.references ?? []
+const citations = props.citations ?? []
+// "[n] Label": drop a leading [n] already baked into the label (entries are
+// renumbered [1]..[n] in data order) and flatten markdown links to their
+// link text — raw markdown is never rendered.
+const cleanLabel = (label: string) =>
+  label.replace(/^\s*\[\d+\]\s*/, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').trim()
+const entryDescription = (r: CatalogReference) =>
+  r.lead && r.note ? `${r.lead} — ${r.note}` : r.note || r.lead || ''
+// Citations past the last entry (a few articles carry more citations than
+// references): keep their body [n] markers from dead-ending with an
+// invisible anchor at the end of the block — no fabricated entries.
+const orphanCitations = citations.slice(references.length)
+---
+<section class="references-section" id="references" aria-label="References">
+  <div class="article-column">
+    <h2 class="references-title">References</h2>
+    {note && <p class="reference-note">{note}</p>}
+    {editorialItems.length > 0 && (
+      <div class="editorial-notes">
+        <p class="references-kicker">Editorial verification notes</p>
+        <ol class="editorial-notes-list">
+          {editorialItems.map((item) => (
+            <li><Inline text={item} citations={citations} terms="off" /></li>
+          ))}
+        </ol>
+      </div>
+    )}
+    {references.length > 0 && (
+      <div class="supporting-sources">
+        <p class="references-kicker">Independent supporting sources</p>
+        <ul class="reference-entries">
+          {references.map((r, i) => {
+            const n = i + 1
+            const cite = citations[i]
+            const desc = entryDescription(r)
+            const label = `[${n}] ${cleanLabel(r.label)}`
+            return (
+              <li class="reference-entry" id={cite ? `source-citation-${cite.id}` : `reference-${n}`}>
+                {cite && <span id={`reference-${n}`} />}
+                {r.url
+                  ? <a class="reference-link" href={r.url} target="_blank" rel="noopener noreferrer">{label}</a>
+                  : <span class="reference-plain">{label}</span>}
+                {desc && <p class="reference-desc">{desc}</p>}
+              </li>
+            )
+          })}
+        </ul>
+      </div>
+    )}
+    {orphanCitations.map((c) => <span id={`source-citation-${c.id}`} />)}
+  </div>
+</section>

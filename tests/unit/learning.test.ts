@@ -184,7 +184,8 @@ describe('first-occurrence term dedupe', () => {
     // dissenting-voices 6). The 18 repeats match exactly; the rendered count
     // is 205 because the audit's 206th is a raw markdown link inside a
     // references[].label on explore-nonconformity ("[John Wesley](…)") — that
-    // text renders verbatim in the sources list and is never an Inline term.
+    // text renders as plain text in the References list (markdown stripped)
+    // and is never an Inline term.
     expect(totals).toEqual({ previewLinks: 205, claimed: 187, repeats: 18 })
   })
 })

@@ -58,9 +58,34 @@ off-system styles.
   credit — no thumbnail/credit means no thumbnail/footer shell.
 - Blog must reuse this exact term component and FIRST-OCCURRENCE-ONLY rule
   (no separate blog term/popover implementation).
-- Citations & references: one left-aligned, numbered "Sources &
-  references" section; numbers match the [n] markers; clicking a marker
-  jumps to and highlights the entry.
+- References end-matter (Michael's reference screenshot — church-attendance,
+  2026-12-19): quiet academic close in the article text column, left-aligned
+  throughout — thin hairline, serif bold "References" (~30px desktop /
+  ~26px mobile, solid black, NO entrance animation / AnimTitle), optional
+  small muted `referenceNote`, then two optional groups each introduced by a
+  burgundy letterspaced uppercase kicker (~12px semibold): "EDITORIAL
+  VERIFICATION NOTES" (plain numbered `<ol>`, "1." style, ~15px, ~10px item
+  gaps) and "INDEPENDENT SUPPORTING SOURCES" (entries numbered `[1]`..`[n]`
+  in data order — burgundy underlined link `[n] <label>`, plain dark text
+  when there is no URL, small muted description directly under each —
+  ~18px entry gaps, NO cards, borders, dividers or circled numbers), thin
+  hairline below the last entry. `citations[]` are popover/[n]-marker data
+  ONLY and never render a second list: entry *i* carries
+  `id="source-citation-<citations[i].id>"` (body `[n]` markers jump there;
+  `:target` gets a subtle background) plus an inner `id="reference-<i+1>"`;
+  entries without a citation take `id="reference-<i+1>"` themselves.
+  Implemented in the shared `src/components/References.astro`.
+- SPACING EXCEPTION — the one deviation from equal `--section-pad` section
+  spacing (2026-12-19, the end-matter rhythm above is the requirement):
+  body → hairline ~40–56px, hairline → "References" ~36–48px, last entry →
+  hairline ~32–44px, hairline → next section kicker ~40–56px (≥ ~28px on
+  mobile). The References section is always white regardless of band
+  alternation and its hairlines may sit against a differing band background;
+  the following section (Related) takes `.after-references` to cut its top
+  padding and drop its own top divider. Do NOT "fix" this back to
+  `--section-pad` stacking.
+- Blog must reuse this exact References component and spacing (no separate
+  blog end-matter implementation).
 - Related articles: exactly 3 visible, auto-rotating slideshow through
   all related articles, pausing on hover (desktop) or touch (mobile);
   on mobile, horizontal rows with a small circular thumbnail before the

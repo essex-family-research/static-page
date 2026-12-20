@@ -37,7 +37,7 @@ section.alt{background:#f5f5f7}
 .article-body p{margin:0 0 1.15em}
 .article-body p.lede{font-size:20px;line-height:1.6;color:#1d1d1f}
 .article-body p.law{background:var(--tile);border-left:4px solid var(--red);border-radius:0 12px 12px 0;padding:16px 20px;font-size:16px}
-.article-body a,.references a,.citations a,.toc a{color:var(--blue)}
+.article-body a,.toc a{color:var(--blue)}
 .article-h2{font-size:clamp(24px,4vw,34px);text-align:left;margin:1.6em 0 .55em;scroll-margin-top:76px}
 .article-h3{font-size:clamp(19px,3vw,23px);margin:1.4em 0 .5em;scroll-margin-top:76px}
 sup.cite{font-size:.72em}
@@ -112,11 +112,6 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .mini-card h3 a{color:inherit;text-decoration:none}
 .mini-card h3 a:hover{color:var(--red)}
 .mini-card p{font-size:14.5px;color:var(--gray);line-height:1.55;margin:0}
-.editorial-review{background:#fdf6f2;border-radius:16px;padding:8px 26px 20px;margin-top:44px;clear:both}
-.citations,.references{margin-top:44px;clear:both;font-size:15.5px;line-height:1.65}
-.citations li,.references li{margin-bottom:14px}
-.citations p{margin:4px 0}
-.reference-note{color:var(--gray)}
 .related{padding:70px 0 0;border-top:1px solid rgba(29,29,31,.08);margin-top:70px;text-align:center}
 
 /* Mysteries */
@@ -182,7 +177,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
   .pie-wrap{justify-content:center}
   .wide-fig img{aspect-ratio:4/3}
 }
-.article-body a,.references a,.citations a,.editorial-review a,.bio p a{text-decoration:underline;text-underline-offset:2px}
+.article-body a,.bio p a{text-decoration:underline;text-underline-offset:2px}
 sup.cite a{text-decoration:none}
 figcaption a,.fig-source a{text-decoration:underline;text-underline-offset:2px}
 .wide-pair .fig img{width:100%;border-radius:10px;display:block;background:#f4f2ee}
@@ -232,17 +227,34 @@ sup.cite a:hover{color:#5c1218}
 .term-popover .pop-more{color:#991a2f;font-style:italic;font-weight:600;text-decoration:underline;text-underline-offset:2px}
 .term-popover .pop-foot{margin-top:12px;border-top:1px solid rgba(29,29,31,.12);padding-top:8px}
 .term-popover .pop-credit{margin:0;font-size:11.5px;color:var(--gray)}
-/* Sources & references: left-aligned, numbered to match [n] markers */
-.article-section .sources{text-align:left}
-.sources h2{text-align:left}
-.source-list{list-style:none;margin:28px 0 0;padding:0}
-.source-list li{display:flex;gap:14px;padding:14px 12px;border-radius:10px;font-size:15.5px;line-height:1.62;color:#333338;scroll-margin-top:84px}
-.source-list li:target{background:#fdf0f2;box-shadow:inset 0 0 0 1px rgba(139,7,28,.35)}
-.source-list li+li{border-top:var(--divider)}
-.source-num{flex:none;font-weight:700;color:var(--red);font-variant-numeric:tabular-nums}
-.source-list p{margin:4px 0 0}
-.source-list a{color:#7c1d24;text-decoration:underline;text-decoration-color:#b98f8f;text-underline-offset:2px;word-break:break-word}
-.editorial-review{margin:0 0 44px}
+/* References end-matter (Michael's reference, church-attendance): quiet
+   academic close — hairlines top/bottom, serif bold "References" (no
+   AnimTitle), burgundy letterspaced kickers, plain numbered editorial notes,
+   [n] burgundy underlined source links with muted descriptions. No cards,
+   borders, dividers or circled numbers between entries.
+   SPACING EXCEPTION to the equal --section-pad section rhythm (recorded in
+   openspec/design-system.md — Blog reuses this component/spacing exactly):
+   the section pulls up over the previous section's --section-pad bottom
+   padding (margin-top below) so body→hairline stays ~40–56px on desktop, and
+   the following section takes .after-references to tighten hairline→kicker
+   and drop its own top divider. Always white, regardless of band alternation. */
+.references-section{clear:both;background:#fff;text-align:left;border-top:var(--divider);border-bottom:var(--divider);margin-top:calc(clamp(18px,2vw,24px) - var(--section-pad));padding:clamp(30px,3.2vw,42px) 0 clamp(28px,2.8vw,38px)}
+.references-title{font-family:var(--serif);font-weight:700;font-size:30px;line-height:1.2;color:var(--title);text-align:left;margin:0}
+.reference-note{color:var(--gray);font-size:14px;line-height:1.55;margin:12px 0 0}
+.editorial-notes{margin-top:18px;clear:both}
+.supporting-sources{margin-top:26px;clear:both}
+.references-kicker{margin:0 0 12px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#991a2f}
+.editorial-notes-list{list-style:decimal;margin:0;padding-left:22px;font-size:15px;line-height:1.6;color:#333338}
+.editorial-notes-list li{margin-bottom:10px}
+.editorial-notes-list li:last-child{margin-bottom:0}
+.reference-entries{list-style:none;margin:0;padding:0}
+.reference-entry{margin-bottom:18px;font-size:15px;line-height:1.55;color:#27251f;scroll-margin-top:84px}
+.reference-entry:last-child{margin-bottom:0}
+.reference-entry:target{background:#fdf0f2}
+.reference-link{color:#991a2f;text-decoration:underline;text-underline-offset:2px;word-break:break-word}
+.reference-desc{margin:4px 0 0;font-size:13.5px;line-height:1.5;color:var(--gray)}
+.related.after-references{margin-top:0;border-top:0;padding-top:clamp(32px,3.6vw,48px)}
+@media(max-width:760px){.references-title{font-size:26px}}
 /* Related articles slideshow: 3 visible, auto-rotate, pause on hover/tap */
 .related-inner{max-width:1080px;margin:0 auto;padding:0 24px;text-align:center}
 .related-slideshow{overflow:hidden;margin-top:44px}

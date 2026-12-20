@@ -24,7 +24,7 @@ test('article renders body, figures, references and OG tags', async ({ page }) =
   await expect(page.locator('h1')).toContainText('Catholic History in Essex')
   await expect(page.locator('.article-body p').first()).toBeAttached()
   await expect(page.locator('.article .fig img').first()).toBeAttached()
-  await expect(page.locator('.source-list li').first()).toBeAttached()
+  await expect(page.locator('.reference-entry').first()).toBeAttached()
   await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'article')
   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
     'content', 'https://essexfr.org/learning/catholic-history/')
@@ -247,16 +247,16 @@ test('image details popover stays within the viewport at every figure', async ({
   }
 })
 
-test('every article has a hero; sources numbered; related slideshow of 3', async ({ page }) => {
+test('every article has a hero; references numbered; related slideshow of 3', async ({ page }) => {
   for (const slug of ['protestant-tradition', 'geography-of-the-wood-surname', 'honorable-mention']) {
     await page.goto(`/learning/${slug}/`)
     await expect(page.locator('.article-head [data-hist-fig] img')).toBeAttached()
   }
   await page.goto('/learning/dissenting-voices/')
-  await expect(page.getByRole('heading', { name: 'Sources & references' })).toBeAttached()
-  const firstSource = page.locator('.source-list li').first()
-  await expect(firstSource.locator('.source-num')).toHaveText('[1]')
-  const align = await page.locator('.sources').evaluate((el) => getComputedStyle(el).textAlign)
+  await expect(page.getByRole('heading', { name: 'References' })).toBeAttached()
+  const firstSource = page.locator('.reference-entry').first()
+  await expect(firstSource.locator('.reference-link')).toHaveText(/^\[1\] /)
+  const align = await page.locator('.references-section').evaluate((el) => getComputedStyle(el).textAlign)
   expect(align).toBe('left')
   // citation marker jumps to matching numbered entry
   const marker = page.locator('sup.cite a').first()
@@ -282,6 +282,124 @@ test('every article has a hero; sources numbered; related slideshow of 3', async
     const titleBox = await cards.first().locator('h3').boundingBox()
     expect(thumb!.x).toBeLessThan(titleBox!.x)
   }
+})
+
+test('references end-matter matches the reference: kickers, notes, [n] entries, modest gaps', async ({ page }) => {
+  await page.goto('/learning/church-attendance-and-its-social-network/')
+  const section = page.locator('.references-section')
+  await expect(section).toHaveCount(1)
+  await expect(section).toHaveAttribute('aria-label', 'References')
+  // h2 "References": serif, bold, left, solid black, NO AnimTitle/animation
+  const heading = section.getByRole('heading', { name: 'References' })
+  await expect(heading).toHaveCount(1)
+  await expect(heading).not.toHaveClass(/anim/)
+  await expect(heading).not.toHaveAttribute('data-anim-title')
+  const h = await heading.evaluate((el) => {
+    const cs = getComputedStyle(el)
+    return {
+      font: cs.fontFamily.toLowerCase(), align: cs.textAlign, color: cs.color,
+      weight: Number(cs.fontWeight), size: parseFloat(cs.fontSize),
+    }
+  })
+  expect(h.font).toMatch(/georgia|serif/)
+  expect(h.align).toBe('left')
+  expect(h.color).toBe('rgb(0, 0, 0)')
+  expect(h.weight).toBeGreaterThanOrEqual(700)
+  expect(h.size).toBeGreaterThanOrEqual(25)
+  expect(h.size).toBeLessThanOrEqual(31)
+  // both burgundy letterspaced uppercase kickers
+  const kickers = section.locator('.references-kicker')
+  await expect(kickers).toHaveCount(2)
+  await expect(kickers.nth(0)).toHaveText('Editorial verification notes')
+  await expect(kickers.nth(1)).toHaveText('Independent supporting sources')
+  const k = await kickers.first().evaluate((el) => {
+    const cs = getComputedStyle(el)
+    return {
+      color: cs.color, transform: cs.textTransform, weight: Number(cs.fontWeight),
+      size: parseFloat(cs.fontSize), tracking: parseFloat(cs.letterSpacing),
+    }
+  })
+  expect(k.color).toBe('rgb(153, 26, 47)')
+  expect(k.transform).toBe('uppercase')
+  expect(k.weight).toBeGreaterThanOrEqual(600)
+  expect(k.size).toBeLessThanOrEqual(13)
+  expect(k.tracking).toBeGreaterThan(0)
+  // 6 editorial verification notes: plain "1." numbering, no cards
+  const notes = section.locator('.editorial-notes-list li')
+  await expect(notes).toHaveCount(6)
+  await expect(notes.nth(0)).toContainText('The original article is preserved.')
+  expect(await section.locator('.editorial-notes-list')
+    .evaluate((el) => getComputedStyle(el).listStyleType)).toBe('decimal')
+  // 6 supporting entries: [n] burgundy underlined link + muted description
+  const entries = section.locator('.reference-entry')
+  await expect(entries).toHaveCount(6)
+  // citations[] never render a second list: 6 notes + 6 entries, nothing else
+  await expect(section.locator('li')).toHaveCount(12)
+  await expect(page.locator('.source-list')).toHaveCount(0)
+  await expect(page.locator('.source-num')).toHaveCount(0)
+  const first = entries.first()
+  const link = first.locator('a.reference-link')
+  await expect(link).toHaveText('[1] The National Archives — Nonconformists')
+  await expect(link).toHaveAttribute(
+    'href', 'https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/nonconformists/')
+  await expect(link).toHaveAttribute('target', '_blank')
+  await expect(link).toHaveAttribute('rel', /noopener/)
+  const l = await link.evaluate((el) => {
+    const cs = getComputedStyle(el)
+    return { color: cs.color, deco: cs.textDecorationLine }
+  })
+  expect(l.color).toBe('rgb(153, 26, 47)')
+  expect(l.deco).toContain('underline')
+  const desc = first.locator('.reference-desc')
+  await expect(desc).toHaveText('Research guide to non-parochial registers; does not establish the Wood household estimate.')
+  const d = await desc.evaluate((el) => {
+    const cs = getComputedStyle(el)
+    return { color: cs.color, size: parseFloat(cs.fontSize) }
+  })
+  expect(d.color).toBe('rgb(95, 95, 100)')
+  expect(d.size).toBeLessThanOrEqual(14)
+  // entry i carries the citation anchor + an inner reference anchor
+  await expect(first).toHaveAttribute('id', 'source-citation-1')
+  await expect(first.locator('#reference-1')).toBeAttached()
+  // body citation marker [1] jumps to that entry
+  await expect(page.locator('sup.cite a[href="#source-citation-1"]').first()).toBeAttached()
+  await expect(page.locator('#source-citation-1')).toBeAttached()
+  // SPACING IS THE COMPLAINT: modest gaps with tight upper bounds so the old
+  // --section-pad top+bottom stacking cannot regress.
+  const gaps = await page.evaluate(() => {
+    const sec = document.querySelector('.references-section')!
+    const prev = sec.previousElementSibling!
+    const lastBody = (prev.querySelector('.article-column') ?? prev).lastElementChild!
+    const headingEl = sec.querySelector('.references-title')!
+    const entryList = [...sec.querySelectorAll('.reference-entry')]
+    const lastEntry = entryList[entryList.length - 1]
+    const kicker = document.querySelector('.related .kicker')!
+    const secBox = sec.getBoundingClientRect()
+    return {
+      bodyToHairline: secBox.top - lastBody.getBoundingClientRect().bottom,
+      hairlineToHeading: headingEl.getBoundingClientRect().top - secBox.top,
+      entryToHairline: secBox.bottom - lastEntry.getBoundingClientRect().bottom,
+      hairlineToRelatedKicker: kicker.getBoundingClientRect().top - secBox.bottom,
+      secPaddingTop: parseFloat(getComputedStyle(sec).paddingTop),
+      relatedPaddingTop: parseFloat(getComputedStyle(document.querySelector('.article-section.related')!).paddingTop),
+    }
+  })
+  expect(gaps.bodyToHairline).toBeGreaterThanOrEqual(28)
+  expect(gaps.bodyToHairline).toBeLessThanOrEqual(58)
+  expect(gaps.hairlineToHeading).toBeGreaterThanOrEqual(20)
+  expect(gaps.hairlineToHeading).toBeLessThanOrEqual(56)
+  expect(gaps.entryToHairline).toBeGreaterThanOrEqual(24)
+  expect(gaps.entryToHairline).toBeLessThanOrEqual(48)
+  expect(gaps.hairlineToRelatedKicker).toBeGreaterThanOrEqual(28)
+  expect(gaps.hairlineToRelatedKicker).toBeLessThanOrEqual(60)
+  // hard upper bounds: --section-pad (>= 64px) must not come back
+  expect(gaps.secPaddingTop).toBeLessThanOrEqual(56)
+  expect(gaps.secPaddingTop).toBeLessThan(64)
+  expect(gaps.relatedPaddingTop).toBeLessThanOrEqual(64)
+  // mobile: the pulled-up section must not overflow horizontally
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+  expect(overflow).toBeLessThanOrEqual(1)
 })
 
 test('term popover on dotted underlined terms', async ({ page }) => {

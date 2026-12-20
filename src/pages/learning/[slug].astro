@@ -4,7 +4,7 @@ import '../../styles/learning.css'
 import AnimTitle from '../../components/AnimTitle.astro'
 import ArticleFigure from '../../components/ArticleFigure.astro'
 import ArticleBlocks from '../../components/ArticleBlocks.astro'
-import Inline from '../../components/Inline.astro'
+import References from '../../components/References.astro'
 import {
   articles, articlePath, canonicalUrl, heroImageFor, bodyBlocks,
   relatedArticles, articleReadingMinutes, createTermTracker,
@@ -30,14 +30,17 @@ const headings = blocks.filter((b) => b.type === 'heading' && b.level === 2)
 const slugify = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 const citations = a.citations ?? []
 const references = a.references ?? []
+const editorialItems = a.editorialReview?.items ?? []
 // One first-occurrence term tracker for the whole article (all section groups
 // share it, in document order): each entity is a popover term only once.
 const tracker = createTermTracker()
-const hasSources = citations.length + references.length > 0
-// Alternation continues after the body groups.
+const hasReferences = references.length > 0 || editorialItems.length > 0 || Boolean(a.referenceNote)
+// Alternation continues after the body groups. The References end-matter is
+// always white (its own quiet band) but still keeps Related's alternation
+// slot, so Related's band is unchanged from the old sources-section layout.
 const band = (i: number) => (i % 2 === 0 ? 'band-white' : 'band-alt')
 let bandIndex = groups.length
-const sourcesBand = hasSources || a.editorialReview ? band(bandIndex++) : null
+if (hasReferences) bandIndex++
 const relatedBand = band(bandIndex++)
 ---
 <Base
@@ -79,52 +82,11 @@ const relatedBand = band(bandIndex++)
       </section>
     ))}
 
-    {(a.editorialReview || hasSources) && (
-      <section class={`article-section ${sourcesBand}`} aria-label="Sources and references">
-        <div class="article-column">
-          {a.editorialReview && (
-            <div class="editorial-review" id="editorial-review">
-              <h2 class="article-h2">{a.editorialReview.heading ?? 'Editorial review'}</h2>
-              <ul>{a.editorialReview.items.map((item) => <li><Inline text={item} citations={citations} terms="off" /></li>)}</ul>
-            </div>
-          )}
-          {hasSources && (
-            <div class="sources" id="sources">
-              <AnimTitle variant="blur" text="Sources & references" />
-              {a.referenceNote && <p class="reference-note">{a.referenceNote}</p>}
-              <ol class="source-list">
-                {citations.map((c) => (
-                  <li id={`source-citation-${c.id}`} value={Number(c.id) || undefined}>
-                    <span class="source-num">[{c.id}]</span>
-                    <div>
-                      <strong>{c.title}</strong>
-                      <p>{c.description}</p>
-                      {c.url && !c.url.startsWith('#') && (
-                        <p><a href={c.url} target="_blank" rel="noopener noreferrer">{c.sourceLabel ?? c.url}</a></p>
-                      )}
-                    </div>
-                  </li>
-                ))}
-                {references.map((r, i) => (
-                  <li id={`reference-${i + 1}`}>
-                    <span class="source-num">[{citations.length + i + 1}]</span>
-                    <div>
-                      {r.lead && <strong>{r.lead}: </strong>}
-                      {r.url
-                        ? <a href={r.url} target="_blank" rel="noopener noreferrer">{r.label}</a>
-                        : r.label}
-                      {r.note && <span> — {r.note}</span>}
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          )}
-        </div>
-      </section>
+    {hasReferences && (
+      <References note={a.referenceNote} editorialItems={editorialItems} references={references} citations={citations} />
     )}
 
-    <section class={`article-section related ${relatedBand}`} aria-label="Related learning articles">
+    <section class={`article-section related ${relatedBand}${hasReferences ? ' after-references' : ''}`} aria-label="Related learning articles">
       <div class="related-inner">
         <div class="kicker">Keep learning</div>
         <AnimTitle variant="flip" text="Related articles" />
