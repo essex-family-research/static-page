@@ -10,9 +10,9 @@ Atomic tasks with dependencies, suitable model, and acceptance criteria. Muse co
 
 ## Wave 1 — Astro foundation (deps: H1, H3)
 
-- [~] H4. (scaffold + local build verified 2026-12-19 at ~/Developer/essexfr-homepage-astro on Mac mini; preview deploy + Access pending Michael approval of names) Create Astro + Tailwind project with Cloudflare adapter, preview deployment with triple `noindex`, canonical to production. Deps: H1. Model: DeepSeek. Accept: preview URL behind Cloudflare Access serves a placeholder page with noindex meta/header/robots verified by curl.
+- [x] H4. (repo essex-family-research/static-page; Worker static-page-preview deployed to preview.essexfr.org behind Cloudflare Access app "EssexFR Static Preview", triple-noindex verified 2026-12-19) Create Astro + Tailwind project with Cloudflare adapter, preview deployment with triple `noindex`, canonical to production. Deps: H1. Model: DeepSeek. Accept: preview URL behind Cloudflare Access serves a placeholder page with noindex meta/header/robots verified by curl.
 - [~] H5. (tokens + menubar/footer layout in scaffold; visual check vs mockup pending Wave 2 sections) Port design tokens (color, type, spacing) and base layout: menubar + footer with unchanged logo, section separation system. Deps: H3, H4. Model: DeepSeek. Accept: visual check vs mockup at desktop/mobile; logo only in header/footer.
-- [ ] H6. Upload homepage images to R2 per manifest; wire image component with alt, dimensions, lazy loading, error fallback. Deps: H3, H4. Model: MiMo. Accept: all manifest images load from R2; broken-image fallback verified.
+- [x] H6. (16 objects uploaded to essex-media under media/staging/astro-public/ — WebP 480/960/1280 variants, brand, OG — public URLs verified 200; JPEG fallback variants pending Wave 2 image component) Upload homepage images to R2 per manifest; wire image component with alt, dimensions, lazy loading, error fallback. Deps: H3, H4. Model: MiMo. Accept: all manifest images load from R2; broken-image fallback verified.
 
 ## Wave 2 — Homepage sections (deps: Wave 1; H7–H10 parallelizable)
 

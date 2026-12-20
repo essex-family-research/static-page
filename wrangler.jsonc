@@ -1,0 +1,11 @@
+{
+  "name": "static-page-preview",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".cloudflare/output/v1/workers/default/assets",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash"
+  },
+  "routes": [{ "pattern": "preview.essexfr.org", "custom_domain": true }]
+}
