@@ -1,0 +1,16 @@
+---
+// Shared fig-source credit line (Michael's rule: never two components that do
+// the same function). The label renders as an external link when a URL is
+// present, else plain text; the optional note follows as a plain-text segment
+// ("{label} {note}"). Extracted from the three copies in ArticleBlocks (bio
+// image source, table source, pie chart source); Blog figure credits reuse it.
+const { label, url, note } = Astro.props as { label?: string; url?: string; note?: string }
+---
+{(label || note) && (
+  <p class="fig-source">
+    {label && (url
+      ? <a href={url} target="_blank" rel="noopener noreferrer">{label}</a>
+      : label)}
+    {note && <> {note}</>}
+  </p>
+)}

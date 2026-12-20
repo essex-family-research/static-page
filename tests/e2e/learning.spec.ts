@@ -698,3 +698,45 @@ test('magazine layout: 6 Research Strategies articles alternate floated figures 
     })
   }
 })
+
+test('every R2 term-popover thumbnail actually loads (no broken "?" box)', async ({ page }) => {
+  // Regression 2026-12-20: 47 popovers pointed at "-960.webp" R2 variants
+  // that were never uploaded, rendering the blue broken-image placeholder
+  // (e.g. Coggeshall / Stuart Logan CC BY-SA 2.0 in the pubs article).
+  const slugs = [
+    'why-public-houses-matter-to-family-historians', 'places-of-worship-in-essex',
+    'land-records', 'phillimore-atlas-and-the-borders-of-essex',
+    'stories-of-wood-families-before-1852', 'trades-land-and-economics',
+    'explore-nonconformity-in-essex',
+  ]
+  const srcs = new Set<string>()
+  for (const slug of slugs) {
+    await page.goto(`/learning/${slug}/`)
+    for (const src of await page.locator('[data-pop-img]').evaluateAll(
+      (els) => els.map((e) => e.getAttribute('data-pop-img')!))) {
+      if (src.includes('public-media.essexfr.org')) srcs.add(src)
+    }
+  }
+  expect(srcs.size).toBeGreaterThan(20)
+  const broken = await page.evaluate(async (urls: string[]) => {
+    const bad: string[] = []
+    await Promise.all(urls.map((url) => new Promise<void>((resolve) => {
+      const img = new Image()
+      img.onload = () => { if (!img.naturalWidth) bad.push(url); resolve() }
+      img.onerror = () => { bad.push(url); resolve() }
+      img.src = url
+    })))
+    return bad
+  }, [...srcs])
+  expect(broken).toEqual([])
+  // The exact case Michael reported: Coggeshall popover shows its photo.
+  await page.goto('/learning/why-public-houses-matter-to-family-historians/')
+  const term = page.locator('.article-body .term-link[data-pop-title="Coggeshall"]').first()
+  await term.scrollIntoViewIfNeeded()
+  await term.hover()
+  const pop = page.locator('.term-popover')
+  await expect(pop).toBeVisible()
+  await expect(pop.locator('.pop-credit')).toHaveText('Photo credit: Stuart Logan, CC BY-SA 2.0')
+  await expect.poll(() => pop.locator('img.pop-thumb')
+    .evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0)
+})

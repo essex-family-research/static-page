@@ -2,7 +2,9 @@
 import Base from '../../layouts/Base.astro'
 import '../../styles/learning.css'
 import AnimTitle from '../../components/AnimTitle.astro'
+import ArticleFigure from '../../components/ArticleFigure.astro'
 import Breadcrumb from '../../components/Breadcrumb.astro'
+import type { CatalogImage } from '../../data/learning'
 import { shouldShowEyebrow } from '../../lib/breadcrumb'
 import mysteriesJson from '../../data/mysteries.json'
 
@@ -11,6 +13,20 @@ import mysteriesJson from '../../data/mysteries.json'
 // override these defaults is behind Cloudflare Access and was not exported;
 // _cms.ts normalization falls back to exactly these defaults.
 interface Photo { src: string; alt: string; credit: string; photoUrl: string }
+// Shared ArticleFigure shape for the figure pairs (Michael's rule: one figure
+// component, no hand-rolled duplicates): the visible caption becomes the
+// figure title (and the popover context — identical text collapses to one
+// paragraph), the credit becomes the popover "Source" link. layout 'full'
+// keeps each pair slot full-width.
+const figureImage = (img: Photo, caption: string): CatalogImage => ({
+  src: img.src,
+  alt: img.alt,
+  title: caption,
+  context: caption,
+  sourceLabel: img.credit,
+  sourceUrl: img.photoUrl,
+  layout: 'full',
+})
 const m = mysteriesJson as any
 const heroTitle = `${m.hero.titlePrefix}\n${m.hero.titleEmphasis}${m.hero.titleSuffix}`
 ---
@@ -57,16 +73,8 @@ const heroTitle = `${m.hero.titlePrefix}\n${m.hero.titleEmphasis}${m.hero.titleS
     <AnimTitle variant="sides" text={m.ringProject.title} />
     <p class="sub">{m.ringProject.body}</p>
     <div class="fig-pair wide-pair">
-      <figure class="fig fig-full">
-        <img src={m.ringProject.primaryImage.src} alt={m.ringProject.primaryImage.alt} loading="lazy" decoding="async" />
-        <figcaption><span class="fig-title">{m.ringProject.primaryCaption}</span>
-          <span class="fig-source">Photo: <a href={m.ringProject.primaryImage.photoUrl} target="_blank" rel="noopener noreferrer">{m.ringProject.primaryImage.credit}</a></span></figcaption>
-      </figure>
-      <figure class="fig fig-full">
-        <img src={m.ringProject.secondaryImage.src} alt={m.ringProject.secondaryImage.alt} loading="lazy" decoding="async" />
-        <figcaption><span class="fig-title">{m.ringProject.secondaryCaption}</span>
-          <span class="fig-source">Photo: <a href={m.ringProject.secondaryImage.photoUrl} target="_blank" rel="noopener noreferrer">{m.ringProject.secondaryImage.credit}</a></span></figcaption>
-      </figure>
+      <ArticleFigure image={figureImage(m.ringProject.primaryImage, m.ringProject.primaryCaption)} />
+      <ArticleFigure image={figureImage(m.ringProject.secondaryImage, m.ringProject.secondaryCaption)} />
     </div>
     <div class="cards">
       {m.ringProject.reports.map((r: any) => (
@@ -91,11 +99,7 @@ const heroTitle = `${m.hero.titlePrefix}\n${m.hero.titleEmphasis}${m.hero.titleS
     </div>
     <div class="fig-pair wide-pair">
       {[m.coreDistricts.primaryImage, m.coreDistricts.secondaryImage].map((img: Photo) => (
-        <figure class="fig fig-full">
-          <img src={img.src} alt={img.alt} loading="lazy" decoding="async" />
-          <figcaption><span class="fig-title">{img.alt}</span>
-            <span class="fig-source">Photo: <a href={img.photoUrl} target="_blank" rel="noopener noreferrer">{img.credit}</a></span></figcaption>
-        </figure>
+        <ArticleFigure image={figureImage(img, img.alt)} />
       ))}
     </div>
   </section>

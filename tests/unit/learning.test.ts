@@ -238,7 +238,17 @@ describe('first-occurrence term dedupe', () => {
     // Six Research Strategies articles added 2026-12-20 (Places /
     // About Ancestors labels) bring the totals to 380 preview links,
     // 326 first-occurrence underlines, 54 repeats plain.
-    expect(totals).toEqual({ previewLinks: 380, claimed: 326, repeats: 54 })
+    // Reader review 2026-12-20: repaired link destinations kept their
+    // context-link previews (URL-encoded John Owen, Pilgrims_Hatch, and
+    // Cedd/Tilty/Wool_church/Advowson/Baptistery key renames) and new
+    // first-occurrence term links (Quarter Sessions, Act of Supremacy,
+    // Papistry, Glorious Revolution, Jesuit, Hundred Rolls, fief, forest
+    // law, Dissolution of the Monasteries, One Name Study, lay
+    // impropriators, chancel, nave, chapel-of-ease, sureties, Prerogative
+    // Court of Canterbury, CAMPOP, muster rolls, and the five next-step
+    // closing paragraphs) give 398 preview links,
+    // 345 first-occurrence underlines, 53 repeats plain.
+    expect(totals).toEqual({ previewLinks: 398, claimed: 345, repeats: 53 })
   })
 })
 
@@ -261,5 +271,32 @@ describe('readability audit fixes', () => {
   it('context previews resolve for curated terms and internal articles', () => {
     expect(contextPreview('https://en.wikipedia.org/wiki/Act_of_Uniformity_1662')?.title).toBeTruthy()
     expect(contextPreview('/learning/catholic-history/')?.ctaLabel).toBe('Read the article')
+  })
+})
+
+describe('popover thumbnail data (2026-12-20 broken-thumbnail regression)', () => {
+  it('every R2 popover image references a variant that exists in article data', () => {
+    // Root cause of the blue-"?" thumbnails: context-links pointed at
+    // "-960.webp" variants that were never uploaded (only 720/640/425
+    // exist on R2). A popover image must reuse an image variant already
+    // referenced by article figures, so a size suffix can never be
+    // invented without the file existing. Two verified exceptions are
+    // uploaded at 960 but only used at 720 in articles.
+    const articlesJson = readFileSync(new URL('../../src/data/learning/articles.json', import.meta.url), 'utf8')
+    const contextLinks = JSON.parse(
+      readFileSync(new URL('../../src/data/learning/context-links.json', import.meta.url), 'utf8'))
+    const verifiedExceptions = new Set([
+      'https://public-media.essexfr.org/media/staging/astro-public/learning/dengie-crops-960.webp',
+      'https://public-media.essexfr.org/media/staging/astro-public/learning/essex-countryside-960.webp',
+    ])
+    const offenders: string[] = []
+    for (const entry of Object.values<any>(contextLinks)) {
+      const src = entry?.image?.src
+      if (typeof src === 'string' && src.includes('public-media.essexfr.org')
+          && !articlesJson.includes(src) && !verifiedExceptions.has(src)) {
+        offenders.push(`${entry.title}: ${src}`)
+      }
+    }
+    expect(offenders).toEqual([])
   })
 })

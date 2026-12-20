@@ -50,9 +50,9 @@
   "description": "Church of England parish books recording baptisms, marriages and burials. Before civil registration began in 1837, they are the main record of these events."
  },
  "meeting houses": {
-  "eyebrow": "Glossary",
+  "eyebrow": "TERM",
   "title": "Meeting houses",
-  "description": "Places of worship built by Nonconformists outside the Church of England. By the mid-1800s their chapels and meeting houses outnumbered Anglican churches."
+  "description": "The usual name for Nonconformist places of worship, especially Quaker and early Independent ones; often plainer than a parish church."
  },
  "methodism": {
   "eyebrow": "Glossary",
@@ -70,9 +70,9 @@
   "description": "Church of England evangelist (1714–1770) whose popular preaching helped spark the 18th-century Protestant revival in Britain and the American colonies."
  },
  "pulpits": {
-  "eyebrow": "Glossary",
+  "eyebrow": "TERM",
   "title": "Pulpits",
-  "description": "Raised platforms in a church or chapel from which the minister preached. In Nonconformist chapels a tall central pulpit often dominated the interior."
+  "description": "The raised platforms in churches and chapels from which sermons are preached; Nonconformist chapels were typically planned around them."
  },
  "protestant dissenters": {
   "eyebrow": "Glossary",
@@ -658,5 +658,110 @@
   "eyebrow": "PLACE",
   "title": "Roxwell",
   "description": "Essex village west of Chelmsford, home of the Chequers inn beside the historic Broadgates property."
+ },
+ "act of uniformity 1662": {
+  "eyebrow": "LAW",
+  "title": "Act of Uniformity 1662",
+  "description": "The 1662 Act required use of the Book of Common Prayer in all church services; about 2,000 ministers who refused to conform were ejected from the Church of England."
+ },
+ "thorndon hall": {
+  "eyebrow": "PLACE",
+  "title": "Thorndon Hall",
+  "description": "The Petre family seat near Ingrave, Essex. The present Palladian house was designed by James Paine from 1764 for Robert Edward, 9th Baron Petre; the earlier hall was remodelled for Robert James, 8th Baron Petre."
+ },
+ "act of supremacy": {
+  "eyebrow": "LAW",
+  "title": "Act of Supremacy (1534)",
+  "description": "The 1534 statute that recognised Henry VIII as supreme head of the Church of England, breaking with Rome."
+ },
+ "papistry": {
+  "eyebrow": "TERM",
+  "title": "Papistry",
+  "description": "An old and hostile word for Roman Catholicism, or adherence to the Pope."
+ },
+ "glorious revolution": {
+  "eyebrow": "LAW",
+  "title": "Glorious Revolution",
+  "description": "The revolution of 1688–89 that deposed King James II and brought William III and Mary II to the throne."
+ },
+ "jesuit": {
+  "eyebrow": "TERM",
+  "title": "Jesuit",
+  "description": "A member of the Society of Jesus, the religious order founded by Ignatius of Loyola in 1540; Jesuits are priests trained for teaching and mission."
+ },
+ "society of jesus": {
+  "eyebrow": "TERM",
+  "title": "Society of Jesus",
+  "description": "The religious order founded by Ignatius of Loyola in 1540, commonly called the Jesuits; its members are priests trained for teaching and mission."
+ },
+ "hundred rolls": {
+  "eyebrow": "RECORD",
+  "title": "Hundred Rolls",
+  "description": "Royal surveys of landholding made in 1274–79, hundred by hundred, naming who held land and by what right; among the earliest sources for English surnames."
+ },
+ "fief": {
+  "eyebrow": "LAW",
+  "title": "Fief",
+  "description": "An estate of land held from a lord in return for service and loyalty."
+ },
+ "forest law": {
+  "eyebrow": "LAW",
+  "title": "Forest law",
+  "description": "The separate law of the royal forests — royally protected hunting grounds, wooded or not — enforced by their own officers and courts."
+ },
+ "dissolution of the monasteries": {
+  "eyebrow": "LAW",
+  "title": "Dissolution of the Monasteries",
+  "description": "Henry VIII’s closure of England’s monasteries and religious houses (1536–41); their lands were then granted or sold to lay owners."
+ },
+ "one name study": {
+  "eyebrow": "RECORD",
+  "title": "One Name Study",
+  "description": "A research project that collects every occurrence of a single surname across all places and periods, rather than tracing one family line."
+ },
+ "lay impropriators": {
+  "eyebrow": "LAW",
+  "title": "Lay impropriators",
+  "description": "Laypeople, not clergy, who held the right to collect a parish’s great tithes — a right often acquired after the monasteries were dissolved."
+ },
+ "chancel": {
+  "eyebrow": "TERM",
+  "title": "Chancel",
+  "description": "The eastern part of a church around the altar, traditionally the part the rector was responsible for maintaining."
+ },
+ "nave": {
+  "eyebrow": "TERM",
+  "title": "Nave",
+  "description": "The main body of a church where the congregation sits, traditionally maintained by the parishioners."
+ },
+ "chapel-of-ease": {
+  "eyebrow": "TERM",
+  "title": "Chapel-of-ease",
+  "description": "A chapel built so people in a large or remote parish could worship without walking to the mother church; it depended on the parish church."
+ },
+ "sureties": {
+  "eyebrow": "LAW",
+  "title": "Sureties",
+  "description": "People — often relatives or neighbours — who vouch for a licensee and are financially liable if the house breaks the rules; licensing bonds name them."
+ },
+ "prerogative court of canterbury": {
+  "eyebrow": "RECORD",
+  "title": "Prerogative Court of Canterbury",
+  "description": "The senior church court of the Province of Canterbury; before 1858 it proved wills whose property spanned several dioceses."
+ },
+ "campop": {
+  "eyebrow": "TERM",
+  "title": "CAMPOP",
+  "description": "The Cambridge Group for the History of Population and Social Structure, a University of Cambridge research group that reconstructs past populations from parish registers and censuses."
+ },
+ "muster rolls": {
+  "eyebrow": "RECORD",
+  "title": "Muster rolls",
+  "description": "Periodic lists of soldiers present for pay or inspection; they can show that an individual served in a regiment in a given period."
+ },
+ "essex archives online": {
+  "eyebrow": "RECORD",
+  "title": "Essex Archives Online",
+  "description": "The Essex Record Office’s online catalogue, where you can search parish registers, estate papers and other Essex collections."
  }
 }

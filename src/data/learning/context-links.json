@@ -379,9 +379,9 @@
    "credit": "Wikimedia Commons"
   }
  },
- "https://en.wikipedia.org/wiki/Pilgrim_Hatch": {
+ "https://en.wikipedia.org/wiki/Pilgrims_Hatch": {
   "eyebrow": "Place",
-  "title": "Pilgrim Hatch",
+  "title": "Pilgrims Hatch",
   "description": "A locality mentioned in this article’s account of Essex religious history. Open the linked geographical entry for further context."
  },
  "https://en.wikipedia.org/wiki/Predestination": {
@@ -579,10 +579,10 @@
    "credit": "Wikimedia Commons"
   }
  },
- "https://heritage.essex.gov.uk/Monument/MEX40599": {
-  "eyebrow": "Supporting source · original unresolved",
-  "title": "Reference [5] · Chelmer and Blackwater Navigation",
-  "description": "The Essex heritage record documents Lord Petre’s support for the navigation; the archive article provides context on Catholic relief. The original citation remains unknown."
+ "https://en.wikipedia.org/wiki/Chelmer_and_Blackwater_Navigation": {
+  "eyebrow": "PLACE",
+  "title": "Chelmer and Blackwater Navigation",
+  "description": "A canal company whose waterway connects Chelmsford to the sea at Heybridge Basin, near Maldon; Robert, 9th Baron Petre, was its first chairman."
  },
  "https://historicengland.org.uk/listing/the-list/list-entry/1021226": {
   "eyebrow": "Supporting source · original unresolved",
@@ -1219,7 +1219,7 @@
   "title": "Sir Thomas Fowell Buxton",
   "description": "British reformer associated with abolition and prison reform; his wife Hannah Gurney came from a prominent Quaker family."
  },
- "https://en.wikipedia.org/wiki/John_Owen_(theologian)": {
+ "https://en.wikipedia.org/wiki/John_Owen_%28theologian%29": {
   "eyebrow": "Historical person",
   "title": "John Owen",
   "description": "English Puritan theologian and preacher (1616–1683)."
@@ -1419,7 +1419,7 @@
   "title": "Tithe",
   "description": "Notionally a tenth of produce supporting the parish church and clergy — in practice often custom, composition or lay-owned.",
   "image": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/westbury-wiltshire-tithe-map-1842-960.webp",
+   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/westbury-wiltshire-tithe-map-1842-720.webp",
    "alt": "Detail of the 1842 tithe map of Westbury, Wiltshire, showing numbered plots and buildings (example outside Essex)",
    "credit": "Cotterells & Cooper (1842), public domain"
   }
@@ -1434,7 +1434,7 @@
   "title": "Apportionment",
   "description": "The schedule sharing a parish rentcharge plot by plot: owner, occupier, acreage, land use and amount payable.",
   "image": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/westbury-wiltshire-tithe-map-1842-960.webp",
+   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/westbury-wiltshire-tithe-map-1842-720.webp",
    "alt": "Detail of the 1842 tithe map of Westbury, Wiltshire, showing numbered plots and buildings (example outside Essex)",
    "credit": "Cotterells & Cooper (1842), public domain"
   }
@@ -1454,7 +1454,7 @@
   "title": "Hundred",
   "description": "An Anglo-Saxon division of a shire with its own court, between parish and county. Essex had nineteen.",
   "image": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/essex-hundreds-1830-960.webp",
+   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/essex-hundreds-1830-720.webp",
    "alt": "Map of the historic Hundreds and boroughs of Essex in 1830",
    "credit": "Smb1001, CC BY-SA 3.0"
   }
@@ -1469,7 +1469,7 @@
   "title": "Phillimore Atlas",
   "description": "The Phillimore Atlas and Index of Parish Registers (3rd edition, edited by Cecil R. Humphery-Smith): pre-1832 parish maps with an index of where registers are held.",
   "image": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/speed-essex-1610-960.webp",
+   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/speed-essex-1610-720.webp",
    "alt": "John Speed's 1610 map of Essex divided into hundreds, with an inset of Colchester",
    "credit": "John Speed (1610), public domain"
   }
@@ -1479,7 +1479,7 @@
   "title": "Parish registers",
   "description": "Church books of baptisms, marriages and burials, ordered from 1538 — the main source before civil registration in 1837.",
   "image": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/essex-record-office-chelmsford-960.webp",
+   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/essex-record-office-chelmsford-720.webp",
    "alt": "The Essex Record Office building on Wharf Road, Chelmsford",
    "credit": "Christopher Hilton, CC BY-SA 2.0"
   }
@@ -1489,7 +1489,7 @@
   "title": "Historic county",
   "description": "The ancient county of Essex at its fullest, including east London boroughs and three parishes now in Cambridgeshire.",
   "image": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/saxton-essex-1576-960.webp",
+   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/saxton-essex-1576-720.webp",
    "alt": "Christopher Saxton's 1576 map of Essex, reaching west to the River Lea",
    "credit": "Christopher Saxton (1576), CC0 1.0"
   }
@@ -1499,7 +1499,7 @@
   "title": "Ceremonial county",
   "description": "The Lord-Lieutenant's area: modern Essex plus Southend-on-Sea and Thurrock, but not the London boroughs lost in 1965.",
   "image": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/essex-uk-locator-map-2010-960.webp",
+   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/essex-uk-locator-map-2010-720.webp",
    "alt": "Locator map showing the modern ceremonial county of Essex within England",
    "credit": "Nilfanion, CC BY-SA 3.0"
   }
@@ -1514,7 +1514,7 @@
   "title": "Greater London",
   "description": "The administrative area created on 1 April 1965, taking in the old County of London and parts of Essex including Barking, Ilford, Romford, Walthamstow, East Ham and West Ham.",
   "image": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/essex-uk-locator-map-2010-960.webp",
+   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/essex-uk-locator-map-2010-720.webp",
    "alt": "Locator map showing the modern ceremonial county of Essex within England",
    "credit": "Nilfanion, CC BY-SA 3.0"
   }
@@ -1524,7 +1524,7 @@
   "title": "Essex Record Office",
   "description": "The county archive at Wharf Road, Chelmsford, holding parish-register images for historic Essex — including parishes now in London.",
   "image": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/essex-record-office-chelmsford-960.webp",
+   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/essex-record-office-chelmsford-720.webp",
    "alt": "The Essex Record Office building on Wharf Road, Chelmsford",
    "credit": "Christopher Hilton, CC BY-SA 2.0"
   }
@@ -1534,7 +1534,7 @@
   "title": "Chelmsford",
   "description": "Essex's county town and cathedral city, home to the Essex Record Office on Wharf Road.",
   "image": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/essex-record-office-chelmsford-960.webp",
+   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/essex-record-office-chelmsford-720.webp",
    "alt": "The Essex Record Office building on Wharf Road, Chelmsford",
    "credit": "Christopher Hilton, CC BY-SA 2.0"
   }
@@ -1549,7 +1549,7 @@
   "title": "Anglican / Church of England",
   "description": "A member or church of the Church of England, the established church organised into parishes, each with its own parish church and registers.",
   "image": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-thaxted-spire-960.webp",
+   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-thaxted-spire-720.webp",
    "alt": "The stone spire of Thaxted parish church rising above the town",
    "credit": "Acabashi, CC BY-SA 4.0"
   }
@@ -1559,7 +1559,7 @@
   "title": "Nonconformist",
   "description": "A Protestant who did not conform to the Church of England — for example an Independent, Baptist, Methodist or Quaker — worshipping in a chapel or meeting house.",
   "image": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/pubs-woolpack-coggeshall-960.webp",
+   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/pubs-woolpack-coggeshall-720.webp",
    "alt": "The timber-framed Woolpack Inn at Coggeshall beside the church",
    "credit": "Stuart Logan, CC BY-SA 2.0"
   }
@@ -1569,7 +1569,7 @@
   "title": "Meeting house",
   "description": "The usual name for a Nonconformist place of worship, especially for Quakers and early Independents; often plainer than a parish church.",
   "image": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-maldon-friends-meeting-house-960.webp",
+   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-maldon-friends-meeting-house-720.webp",
    "alt": "The red-brick Friends Meeting House at Maldon",
    "credit": "Mike Faherty, CC BY-SA 2.0"
   }
@@ -1584,7 +1584,7 @@
   "title": "Recusant",
   "description": "A Catholic who refused to attend Church of England services after the Reformation, often fined and recorded in recusant rolls.",
   "image": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-petre-chapel-thorndon-960.webp",
+   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-petre-chapel-thorndon-425.webp",
    "alt": "The Petre Chapel at Thorndon Park in Gothic Revival style",
    "credit": "Trevor Harris, CC BY-SA 2.0"
   }
@@ -1599,7 +1599,7 @@
   "title": "Catholic emancipation 1829",
   "description": "The 1829 Act allowing Catholics to sit in Parliament, vote and hold public office; public Catholic worship had been legal since 1791.",
   "image": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-petre-chapel-thorndon-960.webp",
+   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-petre-chapel-thorndon-425.webp",
    "alt": "The Petre Chapel at Thorndon Park in Gothic Revival style",
    "credit": "Trevor Harris, CC BY-SA 2.0"
   }
@@ -1609,7 +1609,7 @@
   "title": "Independent / Congregational",
   "description": "Nonconformists who believed each congregation should govern itself independently; later generally called Congregationalists.",
   "image": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-little-waltham-urc-960.webp",
+   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-little-waltham-urc-640.webp",
    "alt": "Little Waltham United Reformed Church",
    "credit": "Robin Webster, CC BY-SA 2.0"
   }
@@ -1619,7 +1619,7 @@
   "title": "Quaker / Society of Friends",
   "description": "Members of the Religious Society of Friends, known for silent worship, plain meeting houses and exceptionally detailed records.",
   "image": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-maldon-friends-meeting-house-960.webp",
+   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-maldon-friends-meeting-house-720.webp",
    "alt": "The red-brick Friends Meeting House at Maldon",
    "credit": "Mike Faherty, CC BY-SA 2.0"
   }
@@ -1639,7 +1639,7 @@
   "title": "Presbyterian",
   "description": "A Reformed denomination governed by elders (presbyters); in 17th-century Essex its meetings were licensed in private houses.",
   "image": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-little-waltham-urc-960.webp",
+   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-little-waltham-urc-640.webp",
    "alt": "Little Waltham United Reformed Church",
    "credit": "Robin Webster, CC BY-SA 2.0"
   }
@@ -1649,7 +1649,7 @@
   "title": "United Reformed Church",
   "description": "Formed in 1972 mainly from Congregational and Presbyterian churches; many Essex chapels, such as Little Waltham, are now URC.",
   "image": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-little-waltham-urc-960.webp",
+   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-little-waltham-urc-640.webp",
    "alt": "Little Waltham United Reformed Church",
    "credit": "Robin Webster, CC BY-SA 2.0"
   }
@@ -1659,7 +1659,7 @@
   "title": "Benefice / living",
   "description": "A church post with an income, such as a rectory or vicarage; a clergyman was presented to a living by its patron."
  },
- "https://hansard.parliament.uk/Lords/1909-08-05/debates/fadfda2d-755d-40f9-a0fe-472b872f1dda/TheUp-KeepOfChurchChancels": {
+ "https://en.wikisource.org/wiki/Encyclop%C3%A6dia_Britannica,_Ninth_Edition/Advowson": {
   "eyebrow": "TERM",
   "title": "Advowson / patron",
   "description": "The patron’s right to present a clergyman to a benefice; often held by the lord of the manor or a religious house."
@@ -1669,7 +1669,7 @@
   "title": "Lord of the manor",
   "description": "The owner of a manor and its rights over tenants and land; manorial records can name generations of local families.",
   "image": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-st-giles-mountnessing-960.webp",
+   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-st-giles-mountnessing-640.webp",
    "alt": "St Giles Church, Mountnessing, with its timber belfry",
    "credit": "Glyn Baker, CC BY-SA 2.0"
   }
@@ -1684,7 +1684,7 @@
   "title": "Chantry chapel",
   "description": "A chapel endowed for prayers for a founder’s soul; later, as at Thorndon, a family mortuary chapel and mausoleum.",
   "image": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-petre-chapel-thorndon-960.webp",
+   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-petre-chapel-thorndon-425.webp",
    "alt": "The Petre Chapel at Thorndon Park in Gothic Revival style",
    "credit": "Trevor Harris, CC BY-SA 2.0"
   }
@@ -1694,7 +1694,7 @@
   "title": "Apse",
   "description": "The semicircular or polygonal east end of a church, as at Norman Copford, where the altar stands.",
   "image": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-copford-apse-960.webp",
+   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-copford-apse-720.webp",
    "alt": "The Norman apse at Copford church with medieval wall paintings",
    "credit": "Michael Garlick, CC BY-SA 2.0"
   }
@@ -1704,7 +1704,7 @@
   "title": "Wall painting / fresco",
   "description": "Medieval paintings on church walls, often whitewashed at the Reformation and uncovered centuries later.",
   "image": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-copford-apse-960.webp",
+   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-copford-apse-720.webp",
    "alt": "The Norman apse at Copford church with medieval wall paintings",
    "credit": "Michael Garlick, CC BY-SA 2.0"
   }
@@ -1714,17 +1714,17 @@
   "title": "Perpendicular Gothic",
   "description": "The late English Gothic style, about 1350–1530, with large windows and strong vertical lines, as at Thaxted.",
   "image": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-thaxted-spire-960.webp",
+   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-thaxted-spire-720.webp",
    "alt": "The stone spire of Thaxted parish church rising above the town",
    "credit": "Acabashi, CC BY-SA 4.0"
   }
  },
- "https://heritage.essex.gov.uk/Monument/MEX5042": {
+ "https://en.wikipedia.org/wiki/Wool_church": {
   "eyebrow": "TERM",
   "title": "Wool church",
   "description": "A large, richly built medieval church paid for by a town’s wool-trade prosperity; Thaxted also grew rich on cutlery.",
   "image": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-thaxted-spire-960.webp",
+   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-thaxted-spire-720.webp",
    "alt": "The stone spire of Thaxted parish church rising above the town",
    "credit": "Acabashi, CC BY-SA 4.0"
   }
@@ -1734,12 +1734,12 @@
   "title": "Gothic Revival",
   "description": "The 19th-century revival of medieval Gothic forms for new churches and chapels, Anglican, Catholic and Nonconformist alike.",
   "image": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-petre-chapel-thorndon-960.webp",
+   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-petre-chapel-thorndon-425.webp",
    "alt": "The Petre Chapel at Thorndon Park in Gothic Revival style",
    "credit": "Trevor Harris, CC BY-SA 2.0"
   }
  },
- "https://catuk.org/building/baptist-church-eld-lane-north-side/": {
+ "https://en.wikipedia.org/wiki/Baptistery": {
   "eyebrow": "TERM",
   "title": "Baptistery",
   "description": "A pool or font for baptising believers by immersion, in some Baptist chapels hidden beneath removable pews or flooring."
@@ -1749,7 +1749,7 @@
   "title": "Bradwell-on-Sea / Othona",
   "description": "Essex coastal parish on the Dengie peninsula, site of the Roman fort of Othona and St Peter-on-the-Wall chapel.",
   "image": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-st-peter-on-the-wall-960.webp",
+   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-st-peter-on-the-wall-720.webp",
    "alt": "The plain stone Chapel of St Peter-on-the-Wall standing alone near the Essex coast",
    "credit": "Michael Garlick, CC BY-SA 2.0"
   }
@@ -1759,17 +1759,17 @@
   "title": "Copford",
   "description": "Essex village near Colchester whose Norman church keeps an original apse vault and medieval wall paintings.",
   "image": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-copford-apse-960.webp",
+   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-copford-apse-720.webp",
    "alt": "The Norman apse at Copford church with medieval wall paintings",
    "credit": "Michael Garlick, CC BY-SA 2.0"
   }
  },
- "https://heritage.essex.gov.uk/Monument/MEX4217": {
+ "https://en.wikipedia.org/wiki/Tilty": {
   "eyebrow": "PLACE",
   "title": "Tilty",
   "description": "Rural Essex parish where a Cistercian abbey was founded in 1153; only fragments of the abbey survive.",
   "image": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-tilty-abbey-960.webp",
+   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-tilty-abbey-720.webp",
    "alt": "Surviving stone remains of Tilty Abbey in Essex",
    "credit": "Acabashi, CC BY-SA 4.0"
   }
@@ -1779,7 +1779,7 @@
   "title": "Thaxted",
   "description": "North-west Essex market town, once rich on wool and cutlery, dominated by its great parish church and stone spire.",
   "image": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-thaxted-spire-960.webp",
+   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-thaxted-spire-720.webp",
    "alt": "The stone spire of Thaxted parish church rising above the town",
    "credit": "Acabashi, CC BY-SA 4.0"
   }
@@ -1789,7 +1789,7 @@
   "title": "Mountnessing",
   "description": "Essex village on Roman Road near Brentwood, with St Giles Church and the George and Dragon public house.",
   "image": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-st-giles-mountnessing-960.webp",
+   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-st-giles-mountnessing-640.webp",
    "alt": "St Giles Church, Mountnessing, with its timber belfry",
    "credit": "Glyn Baker, CC BY-SA 2.0"
   }
@@ -1799,7 +1799,7 @@
   "title": "Ingrave",
   "description": "Essex parish near Brentwood, united with West Horndon in 1712; St Nicholas Church was built for the united parishes.",
   "image": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-st-nicholas-ingrave-960.webp",
+   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-st-nicholas-ingrave-720.webp",
    "alt": "St Nicholas Church, Ingrave, built in the 18th century",
    "credit": "John Salmon, CC BY-SA 2.0"
   }
@@ -1809,7 +1809,7 @@
   "title": "Little Waltham",
   "description": "Essex village north of Chelmsford with a United Reformed chapel built in 1803 by local donor families.",
   "image": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-little-waltham-urc-960.webp",
+   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-little-waltham-urc-640.webp",
    "alt": "Little Waltham United Reformed Church",
    "credit": "Robin Webster, CC BY-SA 2.0"
   }
@@ -1819,17 +1819,17 @@
   "title": "Maldon",
   "description": "Historic Essex port on the Blackwater estuary, with All Saints’ Church, the Friends Meeting House and the Blue Boar inn.",
   "image": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-maldon-friends-meeting-house-960.webp",
+   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-maldon-friends-meeting-house-720.webp",
    "alt": "The red-brick Friends Meeting House at Maldon",
    "credit": "Mike Faherty, CC BY-SA 2.0"
   }
  },
- "https://heritage.essex.gov.uk/Monument/MEX384": {
+ "https://en.wikipedia.org/wiki/Cedd": {
   "eyebrow": "PERSON",
   "title": "Bishop Cedd",
   "description": "Northumbrian monk sent to evangelise the East Saxons in 653 and made their bishop in 654; founder of Bradwell chapel by tradition.",
   "image": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-st-peter-on-the-wall-960.webp",
+   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-st-peter-on-the-wall-720.webp",
    "alt": "The plain stone Chapel of St Peter-on-the-Wall standing alone near the Essex coast",
    "credit": "Michael Garlick, CC BY-SA 2.0"
   }
@@ -1849,7 +1849,7 @@
   "title": "Victualler",
   "description": "A person licensed to sell food and drink — in practice a publican or innkeeper; records often say “licensed victualler”.",
   "image": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/pubs-woolpack-coggeshall-960.webp",
+   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/pubs-woolpack-coggeshall-720.webp",
    "alt": "The timber-framed Woolpack Inn at Coggeshall beside the church",
    "credit": "Stuart Logan, CC BY-SA 2.0"
   }
@@ -1864,7 +1864,7 @@
   "title": "Alehouse recognizance",
   "description": "A bond by a licensee and sureties to keep good order, naming the keeper, parish and sometimes the inn sign.",
   "image": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/pubs-george-and-dragon-mountnessing-960.webp",
+   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/pubs-george-and-dragon-mountnessing-640.webp",
    "alt": "The George and Dragon public house at Mountnessing",
    "credit": "Robin Lucas, CC BY-SA 2.0"
   }
@@ -1874,7 +1874,7 @@
   "title": "Inn",
   "description": "A house offering lodging, food and drink to travellers, usually larger and more respectable than an alehouse.",
   "image": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/pubs-blue-boar-maldon-960.webp",
+   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/pubs-blue-boar-maldon-720.webp",
    "alt": "The Blue Boar Hotel in Maldon",
    "credit": "Derek Voller, CC BY-SA 2.0"
   }
@@ -1889,7 +1889,7 @@
   "title": "Alehouse",
   "description": "A house selling ale or beer, often the keeper’s own home; by far the commonest drinking house in 1577.",
   "image": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/pubs-chequers-roxwell-960.webp",
+   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/pubs-chequers-roxwell-720.webp",
    "alt": "The Chequers Inn at Roxwell",
    "credit": "Bikeboy, CC BY-SA 2.0"
   }
@@ -1904,7 +1904,7 @@
   "title": "Copyhold",
   "description": "Manorial tenancy held by copy of the court roll, transferred by surrender and admission in the manor court.",
   "image": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/pubs-chequers-roxwell-960.webp",
+   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/pubs-chequers-roxwell-720.webp",
    "alt": "The Chequers Inn at Roxwell",
    "credit": "Bikeboy, CC BY-SA 2.0"
   }
@@ -1914,7 +1914,7 @@
   "title": "Coggeshall",
   "description": "Essex wool and cloth market town where both the Woolpack and the Chapel Inn claim great age.",
   "image": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/pubs-woolpack-coggeshall-960.webp",
+   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/pubs-woolpack-coggeshall-720.webp",
    "alt": "The timber-framed Woolpack Inn at Coggeshall beside the church",
    "credit": "Stuart Logan, CC BY-SA 2.0"
   }
@@ -1924,7 +1924,7 @@
   "title": "Lord Petre",
   "description": "Head of the Catholic Petre family of Ingatestone Hall, Essex landowners since 1539 and patrons around Mountnessing and Ingrave.",
   "image": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-petre-chapel-thorndon-960.webp",
+   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-petre-chapel-thorndon-425.webp",
    "alt": "The Petre Chapel at Thorndon Park in Gothic Revival style",
    "credit": "Trevor Harris, CC BY-SA 2.0"
   }
@@ -1934,7 +1934,7 @@
   "title": "Danbury",
   "description": "Essex village east of Chelmsford, by Danbury Common and church; the Griffin inn stands on Main Road.",
   "image": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/pubs-griffin-danbury-960.webp",
+   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/pubs-griffin-danbury-640.webp",
    "alt": "The Griffin inn at Danbury",
    "credit": "Robert Edwards, CC BY-SA 2.0"
   }
@@ -1944,7 +1944,7 @@
   "title": "Walter Scott",
   "description": "Scottish poet and novelist who completed Strutt’s Queenhoo Hall in 1808, writing the Griffin at Danbury into it; Waverley (1814) was his first novel.",
   "image": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/pubs-griffin-danbury-960.webp",
+   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/pubs-griffin-danbury-640.webp",
    "alt": "The Griffin inn at Danbury",
    "credit": "Robert Edwards, CC BY-SA 2.0"
   }
@@ -1954,7 +1954,7 @@
   "title": "Malthouse",
   "description": "A building for malting barley — steeping, germinating and drying it — for brewing, often attached to an inn or brewhouse.",
   "image": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/pubs-chequers-roxwell-960.webp",
+   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/pubs-chequers-roxwell-720.webp",
    "alt": "The Chequers Inn at Roxwell",
    "credit": "Bikeboy, CC BY-SA 2.0"
   }
@@ -1964,7 +1964,7 @@
   "title": "Manorial survey",
   "description": "A survey of a manor listing tenants, holdings, rents and customs; the 1566 Roxwell survey names Mutwells, Rowges and Broadgates.",
   "image": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/pubs-chequers-roxwell-960.webp",
+   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/pubs-chequers-roxwell-720.webp",
    "alt": "The Chequers Inn at Roxwell",
    "credit": "Bikeboy, CC BY-SA 2.0"
   }
@@ -1974,7 +1974,7 @@
   "title": "Roxwell",
   "description": "Essex village west of Chelmsford, home of the Chequers inn beside the historic Broadgates property.",
   "image": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/pubs-chequers-roxwell-960.webp",
+   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/pubs-chequers-roxwell-720.webp",
    "alt": "The Chequers Inn at Roxwell",
    "credit": "Bikeboy, CC BY-SA 2.0"
   }
