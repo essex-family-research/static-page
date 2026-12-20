@@ -1,0 +1,152 @@
+{
+  "assets": [
+    {
+      "alt": "Essex Family Research logo",
+      "bytes": 64186,
+      "height": 95,
+      "immutable": true,
+      "key": "brand/logo-wood.svg",
+      "role": "logo-header-footer-only",
+      "sha256Prefix": "64a797e6b130797d",
+      "source": "public/logo-wood.svg",
+      "width": 95,
+      "stagingUrl": "https://public-media.essexfr.org/media/staging/astro-public/brand/logo-wood.svg",
+      "prodUrl": "https://public-media.essexfr.org/media/prod/astro-public/brand/logo-wood.svg"
+    },
+    {
+      "alt": "",
+      "bytes": 47657,
+      "height": 120,
+      "key": "brand/logo-wood-grain.png",
+      "role": "brand-texture",
+      "sha256Prefix": "5c0c6c5aabef40e2",
+      "source": "public/logo-wood-grain.png",
+      "width": 390,
+      "stagingUrl": "https://public-media.essexfr.org/media/staging/astro-public/brand/logo-wood-grain.png",
+      "prodUrl": "https://public-media.essexfr.org/media/prod/astro-public/brand/logo-wood-grain.png"
+    },
+    {
+      "alt": "",
+      "bytes": 718,
+      "height": 95,
+      "immutable": true,
+      "key": "brand/favicon.svg",
+      "role": "favicon",
+      "sha256Prefix": "cad0b32a0bc321c6",
+      "source": "public/favicon.svg",
+      "width": 95,
+      "stagingUrl": "https://public-media.essexfr.org/media/staging/astro-public/brand/favicon.svg",
+      "prodUrl": "https://public-media.essexfr.org/media/prod/astro-public/brand/favicon.svg"
+    },
+    {
+      "alt": "Antique map of Essex parishes",
+      "bytes": 3800191,
+      "height": 3648,
+      "key": "home/maps-card.jpg",
+      "role": "tile-maps+hero",
+      "sha256Prefix": "94969b75c4b3470b",
+      "source": "public/maps-card.jpg",
+      "variants": [
+        480,
+        960,
+        1600
+      ],
+      "width": 5472,
+      "stagingUrl": "https://public-media.essexfr.org/media/staging/astro-public/home/maps-card.jpg",
+      "prodUrl": "https://public-media.essexfr.org/media/prod/astro-public/home/maps-card.jpg"
+    },
+    {
+      "alt": "Research library shelves",
+      "bytes": 1945182,
+      "height": 2667,
+      "key": "home/library-card.jpg",
+      "role": "tile-learning+hero",
+      "sha256Prefix": "51388f2702ad2b16",
+      "source": "public/library-card.jpg",
+      "variants": [
+        480,
+        960,
+        1600
+      ],
+      "width": 4000,
+      "stagingUrl": "https://public-media.essexfr.org/media/staging/astro-public/home/library-card.jpg",
+      "prodUrl": "https://public-media.essexfr.org/media/prod/astro-public/home/library-card.jpg"
+    },
+    {
+      "alt": "Mysteries of Essex research",
+      "bytes": 158626,
+      "height": 1910,
+      "key": "home/mysteries-card.jpg",
+      "role": "tile-mysteries+hero",
+      "sha256Prefix": "1f606caa15610e8c",
+      "source": "public/mysteries-card.jpg",
+      "variants": [
+        480,
+        960,
+        1600
+      ],
+      "width": 2865,
+      "stagingUrl": "https://public-media.essexfr.org/media/staging/astro-public/home/mysteries-card.jpg",
+      "prodUrl": "https://public-media.essexfr.org/media/prod/astro-public/home/mysteries-card.jpg"
+    },
+    {
+      "alt": "Family history documents",
+      "bytes": 958636,
+      "height": 3744,
+      "key": "home/blog-card.jpg",
+      "role": "blog+hero",
+      "sha256Prefix": "bcff28752fd05cb9",
+      "source": "public/blog-card.jpg",
+      "variants": [
+        480,
+        960,
+        1600
+      ],
+      "width": 5616,
+      "stagingUrl": "https://public-media.essexfr.org/media/staging/astro-public/home/blog-card.jpg",
+      "prodUrl": "https://public-media.essexfr.org/media/prod/astro-public/home/blog-card.jpg"
+    },
+    {
+      "alt": "",
+      "bytes": 101500,
+      "height": 630,
+      "key": "home/og.webp",
+      "role": "open-graph",
+      "sha256Prefix": "8b6112b6497f0fc6",
+      "source": "public/website-template-OG.webp",
+      "width": 1200,
+      "stagingUrl": "https://public-media.essexfr.org/media/staging/astro-public/home/og.webp",
+      "prodUrl": "https://public-media.essexfr.org/media/prod/astro-public/home/og.webp"
+    }
+  ],
+  "generatedAt": "2026-12-19",
+  "heroImageKeys": [
+    "home/maps-card.jpg",
+    "home/library-card.jpg",
+    "home/mysteries-card.jpg",
+    "home/blog-card.jpg"
+  ],
+  "note": "Copy to R2 under stable keys; generate responsive variants (480/960/1600w, AVIF/WebP + JPEG fallback) at upload time. Logo must remain byte-identical.",
+  "pendingMichaelSelection": "Michael noted public/ contains many more images; hero set can grow via config once he picks additional frames. Card originals are large (up to 3.8MB) — never serve originals directly; R2 variants only.",
+  "sourceRepo": "essex-family-research/genealogy-website-v1.0",
+  "version": 1,
+  "storage": {
+    "bucket": "essex-media",
+    "publicBaseUrl": "https://public-media.essexfr.org",
+    "environments": {
+      "staging": {
+        "MEDIA_STORAGE_ENV": "staging",
+        "R2_MEDIA_PREFIX": "media/staging/",
+        "keyPrefix": "media/staging/astro-public/"
+      },
+      "prod": {
+        "MEDIA_STORAGE_ENV": "prod",
+        "R2_MEDIA_PREFIX": "media/prod/",
+        "keyPrefix": "media/prod/astro-public/"
+      }
+    },
+    "uploadTarget": "r2-imported-b2 (existing Payload ordinary-image route; Astro assets use the astro-public sub-namespace to avoid colliding with Payload AI media keys media/<env>/<sha256>/...)",
+    "scope": "All public-page images: Homepage, the 15 Learning articles, Mysteries, and any other public page. Member-only/private assets never go here.",
+    "credentials": "R2 access keys stay in server/CI secrets only; never in repo, chat, or browser bundle. Endpoint configured via R2_MEDIA_ENDPOINT env."
+  }
+}

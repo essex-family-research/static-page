@@ -1,0 +1,43 @@
+---
+import '../styles/global.css'
+const { title = 'Essex Family Research' } = Astro.props
+const nav = [
+  { href: 'https://essexfr.org/maps', label: 'Maps' },
+  { href: 'https://essexfr.org/wills', label: 'Wills' },
+  { href: 'https://essexfr.org/#learning', label: 'Learning' },
+  { href: 'https://essexfr.org/mysteries', label: 'Mysteries' },
+  { href: 'https://essexfr.org/blog', label: 'Blog' },
+  { href: 'https://essexfr.org/search', label: 'Search' },
+]
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="canonical" href="https://essexfr.org/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body class="bg-paper text-ink font-sans antialiased">
+    <header class="sticky top-0 z-50 border-b border-black/5 bg-white/80 backdrop-blur">
+      <nav class="mx-auto flex max-w-6xl items-center gap-6 px-5 py-3 text-sm" aria-label="Main">
+        <a href="https://essexfr.org/" class="flex items-center gap-2 font-semibold">
+          <img src="/logo-wood.svg" alt="Essex Family Research logo" width="32" height="32" />
+          <span class="hidden sm:inline">Essex Family Research</span>
+        </a>
+        <ul class="ml-auto flex items-center gap-5">
+          {nav.map((item) => <li><a class="text-ink-soft hover:text-ink" href={item.href}>{item.label}</a></li>)}
+        </ul>
+      </nav>
+    </header>
+    <main><slot /></main>
+    <footer class="border-t border-black/5 bg-paper-soft">
+      <div class="mx-auto flex max-w-6xl items-center gap-3 px-5 py-10 text-sm text-ink-soft">
+        <img src="/logo-wood.svg" alt="" width="28" height="28" />
+        <p>Essex Family Research — preview build, not yet public.</p>
+      </div>
+    </footer>
+  </body>
+</html>

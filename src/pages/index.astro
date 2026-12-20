@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro'
+---
+<Base title="Essex Family Research — History, sharpened by research.">
+  <section class="mx-auto max-w-6xl px-5 py-24 text-center">
+    <p class="text-sm font-semibold tracking-wide text-burgundy">ESSEX FAMILY RESEARCH</p>
+    <h1 class="mt-4 text-5xl font-semibold tracking-tight sm:text-6xl">History, sharpened by research.</h1>
+    <p class="mx-auto mt-5 max-w-2xl text-lg text-ink-soft">Preview foundation is in place. Homepage sections arrive in Wave 2.</p>
+    <form class="mx-auto mt-8 flex max-w-xl gap-2" action="https://essexfr.org/search" method="get" role="search">
+      <label class="sr-only" for="q">Search surname, parish, or place</label>
+      <input id="q" name="q" type="search" required minlength="2" placeholder="Surname, parish, or place" class="w-full rounded-full border border-black/10 px-5 py-3" />
+      <button class="rounded-full bg-burgundy px-6 py-3 font-medium text-white hover:bg-burgundy-dark" type="submit">Search</button>
+    </form>
+  </section>
+</Base>
