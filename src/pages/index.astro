@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro'
 import AnimTitle from '../components/AnimTitle.astro'
+import Breadcrumb from '../components/Breadcrumb.astro'
 import { homepageData as d, heroPieces } from '../data/homepage'
 
 // Mockup card order: Maps, Wills, Maps.
@@ -25,7 +26,8 @@ const avatarColors = ['#8b071c', '#1d1d1f', '#6e6e73']
   ogImage="https://public-media.essexfr.org/media/staging/astro-public/home/og.jpg"
   ogImageAlt="Historic Essex parish map"
 >
-  <section class="hero reveal in">
+  <section class="hero hero-with-breadcrumb reveal in">
+    <div class="breadcrumb-bar"><Breadcrumb items={[{ label: 'Home' }]} /></div>
     <div class="kicker">Essex Family Research</div>
     <AnimTitle as="h1" variant="sides" text={"History, sharpened\nby research."} />
     <p class="sub">Parish maps, wills and stories from centuries of Essex life. Yours to explore.</p>

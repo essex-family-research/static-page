@@ -556,3 +556,80 @@ test.describe('coarse pointer (touch) term behaviour', () => {
     expect(page.url()).toContain('/learning/explore-nonconformity-in-essex/')
   })
 })
+
+test('breadcrumb: left-aligned chevron trail, no duplicate eyebrow, modest gap (Michael 2026-12-20)', async ({ page }) => {
+  for (const [path, trail] of [
+    ['/', ['Home']],
+    ['/learning/', ['Home', 'Learning']],
+    ['/learning/catholic-history/', ['Home', 'Learning', 'Library of Nonconformity']],
+    ['/mysteries/', ['Home', 'Mysteries']],
+  ] as const) {
+    await page.goto(path)
+    const nav = page.locator('nav[aria-label="Breadcrumb"]')
+    await expect(nav).toHaveCount(1)
+    const text = (await nav.innerText()).replace(/\s+/g, ' ').trim()
+    expect(text).toBe(trail.join(' › '))
+    expect(text).not.toContain('/')
+    await expect(nav.locator('[aria-current="page"]')).toHaveText(trail[trail.length - 1])
+    const box = await nav.boundingBox()
+    const h1 = await page.locator('h1').first().boundingBox()
+    expect(box && h1).toBeTruthy()
+    // left-aligned to the content column (not centred): starts in the left
+    // half of the viewport and its text-align computes to left/start
+    const vw = page.viewportSize()!.width
+    expect(box!.x).toBeLessThan(vw / 2)
+    const align = await nav.evaluate((el) => getComputedStyle(el).textAlign)
+    expect(['left', 'start']).toContain(align)
+    // modest gap to the Article Header/title, never the old huge spacing
+    const gap = h1!.y - (box!.y + box!.height)
+    expect(gap).toBeGreaterThan(0)
+    expect(gap).toBeLessThan(90)
+    // no horizontal overflow from the trail
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+    expect(overflow).toBeLessThanOrEqual(0)
+  }
+  // article: duplicate 'Learning · category' eyebrow is gone
+  await page.goto('/learning/catholic-history/')
+  await expect(page.locator('.article-head .kicker')).toHaveCount(0)
+  // learning index: duplicate Learning kicker gone
+  await page.goto('/learning/')
+  await expect(page.locator('.page-hero .kicker')).toHaveCount(0)
+})
+
+test('popover completeness: every figure has details popover; church-attendance terms underlined', async ({ page }) => {
+  await page.goto('/learning/church-attendance-and-its-social-network/')
+  const figs = page.locator('[data-hist-fig]')
+  const count = await figs.count()
+  expect(count).toBeGreaterThan(0)
+  for (let i = 0; i < count; i++) {
+    await expect(figs.nth(i).locator('.fig-details')).toHaveCount(1)
+    await expect(figs.nth(i).locator('.fig-details-source')).toHaveCount(1)
+  }
+  for (const term of ['Castle Hedingham', 'Coggeshall', 'Colchester', 'Maldon'])
+    await expect(page.locator('.term-link', { hasText: term }).first()).toBeAttached()
+})
+
+test('article spacing: compact References-like rhythm between subtitles (Michael 2026-12-20)', async ({ page }) => {
+  await page.goto('/learning/catholic-history/')
+  const gaps = await page.evaluate(() => {
+    const gap = (a: Element, b: Element) =>
+      Math.round(b.getBoundingClientRect().top - a.getBoundingClientRect().bottom)
+    const ps = [...document.querySelectorAll('.article-body > p')]
+    const h2s = [...document.querySelectorAll('.article-body > h2.article-h2')]
+    const pp: number[] = []
+    ps.forEach((el) => { const n = el.nextElementSibling; if (n?.tagName === 'P') pp.push(gap(el, n)) })
+    const pH2 = h2s.map((h) => {
+      const prev = h.closest('section')?.previousElementSibling?.querySelector('.article-body')
+      const last = prev ? [...prev.children].at(-1) : null
+      return last ? gap(last, h) : null
+    }).filter((x): x is number => x !== null)
+    const h2P = h2s.map((h) => (h.nextElementSibling ? gap(h, h.nextElementSibling) : null))
+      .filter((x): x is number => x !== null)
+    return { pp, pH2, h2P }
+  })
+  expect(gaps.pp.length).toBeGreaterThan(0)
+  for (const g of gaps.pp) expect(g).toBeLessThanOrEqual(20)
+  expect(gaps.pH2.length).toBeGreaterThan(0)
+  for (const g of gaps.pH2) { expect(g).toBeGreaterThan(24); expect(g).toBeLessThanOrEqual(64) }
+  for (const g of gaps.h2P) expect(g).toBeLessThanOrEqual(26)
+})

@@ -2,6 +2,8 @@
 import Base from '../../layouts/Base.astro'
 import '../../styles/learning.css'
 import AnimTitle from '../../components/AnimTitle.astro'
+import Breadcrumb from '../../components/Breadcrumb.astro'
+import { shouldShowEyebrow } from '../../lib/breadcrumb'
 import mysteriesJson from '../../data/mysteries.json'
 
 // Content: mysteriesPageDefaults from the old site
@@ -19,8 +21,9 @@ const heroTitle = `${m.hero.titlePrefix}\n${m.hero.titleEmphasis}${m.hero.titleS
   ogImage={m.hero.image.src}
   ogImageAlt={m.hero.image.alt}
 >
-  <section class="page-hero reveal in">
-    <div class="kicker">{m.hero.eyebrow}</div>
+  <section class="page-hero page-hero-with-breadcrumb reveal in">
+    <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Mysteries' }]} />
+    {shouldShowEyebrow([{ label: 'Home' }, { label: 'Mysteries' }], m.hero.eyebrow) && <div class="kicker">{m.hero.eyebrow}</div>}
     <AnimTitle as="h1" variant="blur" text={heroTitle} />
     <p class="sub">{m.hero.body}</p>
     <div class="links"><a href={m.hero.ctaHref}>{m.hero.ctaLabel} ›</a></div>

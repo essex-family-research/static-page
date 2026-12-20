@@ -180,13 +180,13 @@ describe('first-occurrence term dedupe', () => {
       totals.claimed += counts.claimed
       totals.repeats += counts.repeats
     }
-    // Audit (2026-12-19) counted 206 term-links / 18 duplicate extras (e.g.
-    // dissenting-voices 6). The 18 repeats match exactly; the rendered count
-    // is 205 because the audit's 206th is a raw markdown link inside a
-    // references[].label on explore-nonconformity ("[John Wesley](…)") — that
-    // text renders as plain text in the References list (markdown stripped)
-    // and is never an Inline term.
-    expect(totals).toEqual({ previewLinks: 205, claimed: 187, repeats: 18 })
+    // Popover completeness (Michael 2026-12-20): href normalization
+    // (trailing slash / #fragment / absolute essexfr.org) plus text-keyed
+    // term entries mean every article link now resolves to a popover, and
+    // church-attendance gained 7 place/term links (Castle Hedingham,
+    // Coggeshall, Colchester, Maldon, Southend, Dukinfield, Congregational).
+    // 253 preview links, 205 first-occurrence underlines, 48 repeats plain.
+    expect(totals).toEqual({ previewLinks: 253, claimed: 205, repeats: 48 })
   })
 })
 

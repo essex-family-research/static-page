@@ -91,6 +91,35 @@ off-system styles.
   on mobile, horizontal rows with a small circular thumbnail before the
   title.
 
+- Breadcrumb (Michael 2026-12-20): EVERY page (homepage, Learning index,
+  article, Mysteries, future Blog index/post) keeps a LEFT-aligned
+  breadcrumb in the homepage sans-serif, neutral gray (#6e6e73, current
+  #424245), 13px quiet size that never competes with the title, subtle
+  chevron "›" separators (never "/"), `nav aria-label="Breadcrumb"` +
+  ol/li + aria-current="page", working links, wrap/truncate gracefully
+  with no horizontal overflow at any width, and only a modest gap to the
+  Article Header/title. If the breadcrumb already contains the Article
+  Eyebrow word, the eyebrow is DROPPED (no duplication) — category info
+  lives in the trail instead. Shared `src/components/Breadcrumb.astro` +
+  `src/lib/breadcrumb.ts` dedupe helper; Blog must reuse both.
+- Popover completeness (Michael 2026-12-20): every underlined term must
+  resolve to a popover with category, title and a clear plain-language
+  explanation (term entries keyed by link text in
+  `src/data/learning/term-entries.json` override href-keyed previews when
+  several terms share one destination); every article/blog image must
+  render the title-only overlay + IMAGE DETAILS popover with title,
+  description and Source. Missing information is researched from
+  authoritative sources and filled in — never invented; unverifiable
+  provenance keeps honest wording. Unit tests enforce both.
+
+- Article body spacing (Michael 2026-12-20): paragraphs under different
+  subtitles must not sit far apart — the compact References rhythm is the
+  standard. Article sections do NOT stack `--section-pad` between subtitle
+  blocks (that produced ~242px paragraph→subtitle gaps on desktop);
+  target paragraph→paragraph ~16px, paragraph→subtitle ~48–56px,
+  subtitle→paragraph ~14px, responsive at all widths, no double-margin
+  stacking. Line-height inside paragraphs is unchanged. Blog reuses this.
+
 ## QA gate
 - Self-review rendered pages (desktop, tablet, mobile) for balance,
   proportion and readability like a professional designer before

@@ -34,19 +34,19 @@ section.alt{background:#f5f5f7}
 .toc a{color:var(--ink);text-decoration:none}
 .toc a:hover{color:var(--red);text-decoration:underline}
 .article-body{font-size:17.5px;line-height:1.72;color:#26262a}
-.article-body p{margin:0 0 1.15em}
+.article-body p{margin:0 0 16px}
 .article-body p.lede{font-size:20px;line-height:1.6;color:#1d1d1f}
 .article-body p.law{background:var(--tile);border-left:4px solid var(--red);border-radius:0 12px 12px 0;padding:16px 20px;font-size:16px}
 .article-body a,.toc a{color:var(--blue)}
-.article-h2{font-size:clamp(24px,4vw,34px);text-align:left;margin:1.6em 0 .55em;scroll-margin-top:76px}
-.article-h3{font-size:clamp(19px,3vw,23px);margin:1.4em 0 .5em;scroll-margin-top:76px}
+.article-h2{font-size:clamp(24px,4vw,34px);text-align:left;margin:34px 0 14px;scroll-margin-top:76px}
+.article-h3{font-size:clamp(19px,3vw,23px);margin:26px 0 10px;scroll-margin-top:76px}
 sup.cite{font-size:.72em}
 sup.cite a{text-decoration:none}
 /* Historical image figure — matched to the old HistoricalImageBlockView
    (Michael corrected 2026-12-19): rounded-[10px] frame on #f4f2ee, bottom
    gradient overlay with the centred white serif TITLE ONLY (description and
    source live only in the popover), white details popover below. */
-.fig{position:relative;margin:24px 0;width:100%}
+.fig{position:relative;margin:20px 0;width:100%}
 .fig-wrap{position:relative}
 .fig-trigger{position:relative;display:block;line-height:0;font-size:0;width:100%;padding:0;border:0;background:none;cursor:pointer;border-radius:10px;text-align:center}
 .fig-trigger:focus-visible{outline:2px solid #991a2f;outline-offset:4px}
@@ -69,7 +69,7 @@ sup.cite a{text-decoration:none}
 .fig-details-license a{text-decoration:underline}
 .fig-left{float:left;width:min(340px,46%);margin:6px 26px 18px 0}
 .fig-right{float:right;width:min(340px,46%);margin:6px 0 18px 26px}
-.fig-pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:30px 0}
+.fig-pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0}
 .fig-pair .fig{margin:0}
 .fig-pair .fig-frame img{aspect-ratio:4/5;object-fit:cover}
 .wide-pair{max-width:1080px;margin:44px auto 0;text-align:left}
@@ -85,13 +85,13 @@ sup.cite a{text-decoration:none}
 .lightbox-close:focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.lightbox-close{transition:none}}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.bio-list{display:grid;gap:14px;margin:28px 0;clear:both}
+.bio-list{display:grid;gap:14px;margin:22px 0;clear:both}
 .bio{display:flex;gap:20px;background:#fff;border:1px solid rgba(29,29,31,.08);border-radius:16px;padding:20px}
 .bio img{width:150px;height:190px;object-fit:cover;border-radius:12px;flex:none;background:var(--tile)}
 .bio h3{margin:2px 0 8px;font-size:19px}
 .bio-dates{color:var(--gray);font-weight:400;font-size:15px}
 .bio p{font-size:15.5px;line-height:1.62;margin:0}
-.table-fig,.pie-fig{margin:32px 0;clear:both}
+.table-fig,.pie-fig{margin:24px 0;clear:both}
 .table-caption{font-weight:700;font-size:16px;margin-bottom:12px}
 .table-caption span{font-weight:400;color:var(--gray)}
 .table-scroll{overflow-x:auto;border:1px solid rgba(29,29,31,.1);border-radius:14px;background:#fff}
@@ -192,9 +192,10 @@ figcaption a,.fig-source a{text-decoration:underline;text-underline-offset:2px}
 /* --- Readability audit + design-system pass --- */
 .article{max-width:none;margin:0;padding:0}
 .article-column{max-width:800px;margin:0 auto;padding:0 24px}
-.article-head{background:linear-gradient(180deg,#fff 0%,#fdf8f4 70%,#fbf1ec 100%);padding:72px 0 var(--section-pad);text-align:center}
+.article-head{background:linear-gradient(180deg,#fff 0%,#fdf8f4 70%,#fbf1ec 100%);padding:30px 0 38px;text-align:center}
 .article-head .fig{text-align:left}
-.article-section{padding:var(--section-pad) 0;text-align:left}
+.article-section{padding:20px 0;text-align:left}
+.article-section.related{padding:56px 0}
 .article-section.band-white{background:#fff}
 .article-section.band-alt{background:var(--tile)}
 .article-section .article-h2:first-child{margin-top:0}
@@ -238,7 +239,7 @@ sup.cite a:hover{color:#5c1218}
    padding (margin-top below) so body→hairline stays ~40–56px on desktop, and
    the following section takes .after-references to tighten hairline→kicker
    and drop its own top divider. Always white, regardless of band alternation. */
-.references-section{clear:both;background:#fff;text-align:left;border-top:var(--divider);border-bottom:var(--divider);margin-top:calc(clamp(18px,2vw,24px) - var(--section-pad));padding:clamp(30px,3.2vw,42px) 0 clamp(28px,2.8vw,38px)}
+.references-section{clear:both;background:#fff;text-align:left;border-top:var(--divider);border-bottom:var(--divider);margin-top:10px;padding:clamp(30px,3.2vw,42px) 0 clamp(28px,2.8vw,38px)}
 .references-title{font-family:var(--serif);font-weight:700;font-size:30px;line-height:1.2;color:var(--title);text-align:left;margin:0}
 .reference-note{color:var(--gray);font-size:14px;line-height:1.55;margin:12px 0 0}
 .editorial-notes{margin-top:18px;clear:both}
@@ -265,7 +266,7 @@ sup.cite a:hover{color:#5c1218}
 @media(max-width:760px){
   .article-column{padding:0 20px}
   .article-body{font-size:17.5px}
-  .article-head{padding-top:48px}
+  .article-head{padding-top:22px}
   /* Mobile related: horizontal rows, small circular thumbnail before title */
   .related-track{flex-direction:column;transform:none!important}
   .related-card{display:none;flex:none;flex-direction:row;align-items:center;gap:14px;padding:14px 16px}

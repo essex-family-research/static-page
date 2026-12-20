@@ -4,6 +4,7 @@
 // assembled from catalog material — see its sourceNote).
 import articlesJson from './learning/articles.json'
 import contextLinksJson from './learning/context-links.json'
+import termEntriesJson from './learning/term-entries.json'
 
 export interface CatalogImage {
   src?: string
@@ -244,8 +245,29 @@ export function popoverThumb(src?: string): string | undefined {
 }
 
 /** Curated popover preview for a link, mirroring the old resolveCatalogContextLink. */
-export function contextPreview(href: string): ContextLink | undefined {
-  const internal = articles.find((a) => `/learning/${a.slug}/` === href)
+/** Term entries keyed by normalized link text: several distinct terms can
+ *  share one destination href (e.g. the National Archives nonconformists
+ *  guide), so text lookup wins over the href-keyed curated map. */
+export const termEntries = termEntriesJson as unknown as Record<string, ContextLink>
+export function normalizeHref(href: string): string {
+  return href
+    .replace(/^https?:\/\/(www\.)?essexfr\.org/i, '')
+    .replace(/^http:/i, 'https:')
+    .replace(/#.*$/, '')
+    .replace(/\/+$/, '')
+}
+export function contextPreview(href: string, text?: string): ContextLink | undefined {
+  const clean = normalizeHref(href)
+  if (text) {
+    const byText = termEntries[normalizeTermLabel(text)]
+    if (byText) {
+      // Keep the curated thumbnail/credit from the href entry when the
+      // text entry (clearer explanation) has no image of its own.
+      const hrefEntry = contextLinks[href] ?? contextLinks[clean] ?? contextLinks[`${clean}/`]
+      return byText.image || !hrefEntry?.image ? byText : { ...byText, image: hrefEntry.image }
+    }
+  }
+  const internal = articles.find((a) => `/learning/${a.slug}` === clean)
   if (internal) {
     const img = cardImage(internal)
     return {
@@ -256,7 +278,7 @@ export function contextPreview(href: string): ContextLink | undefined {
       ctaLabel: 'Read the article',
     }
   }
-  return contextLinks[href]
+  return contextLinks[href] ?? contextLinks[clean] ?? contextLinks[`${clean}/`]
 }
 
 // --- First-occurrence term tracking (one popover underline per entity/article) ---

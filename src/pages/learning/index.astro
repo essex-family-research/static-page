@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro'
 import '../../styles/learning.css'
 import AnimTitle from '../../components/AnimTitle.astro'
+import Breadcrumb from '../../components/Breadcrumb.astro'
 import { sections, articlePath, cardImage, articleReadingMinutes } from '../../data/learning'
 const hero = cardImage(sections[0].articles[0])
 ---
@@ -14,8 +15,8 @@ const hero = cardImage(sections[0].articles[0])
   ogImageWidth={hero?.width}
   ogImageHeight={hero?.height}
 >
-  <section class="page-hero reveal in">
-    <div class="kicker">Learning</div>
+  <section class="page-hero page-hero-with-breadcrumb reveal in">
+    <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Learning' }]} />
     <AnimTitle as="h1" variant="sides" text={"Guides that turn records\ninto understanding."} />
     <p class="sub">The Library of Nonconformity, research strategies, and the surname histories behind the Essex Wood and Wiffen families.</p>
   </section>

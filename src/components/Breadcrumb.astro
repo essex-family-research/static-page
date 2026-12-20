@@ -1,0 +1,22 @@
+---
+import type { BreadcrumbItem } from '../lib/breadcrumb'
+// Shared breadcrumb (Michael 2026-12-20): left-aligned on every page,
+// homepage sans-serif, neutral gray, subtle chevron separators, quiet
+// enough never to compete with the article title.
+const { items, class: cls = '' } = Astro.props as { items: BreadcrumbItem[]; class?: string }
+---
+<nav aria-label="Breadcrumb" class={`breadcrumb ${cls}`}>
+  <ol>
+    {items.map((item, i) => {
+      const last = i === items.length - 1
+      return (
+        <li>
+          {i > 0 && <span class="breadcrumb-sep" aria-hidden="true">›</span>}
+          {item.href && !last
+            ? <a href={item.href}>{item.label}</a>
+            : <span aria-current={last ? 'page' : undefined} class={last ? 'breadcrumb-current' : undefined}>{item.label}</span>}
+        </li>
+      )
+    })}
+  </ol>
+</nav>

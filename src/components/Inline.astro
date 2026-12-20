@@ -45,7 +45,7 @@ const citationFor = (id: string) => citations.find((c) => c.id === id)
       </sup>
     )
   }
-  const preview = contextPreview(s.href)
+  const preview = contextPreview(s.href, s.text)
   const external = s.external ? { target: '_blank', rel: 'noopener noreferrer' as const } : {}
   // terms="off": plain article link, no popover, no first-occurrence claim.
   if (terms === 'off') return <a href={s.href} class="article-link" {...external}>{s.text}</a>

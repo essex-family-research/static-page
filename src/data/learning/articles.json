@@ -249,7 +249,9 @@
    "title": "King Henry VIII",
    "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/acts-of-parliament-henry-viii-480.webp 480w, https://public-media.essexfr.org/media/staging/astro-public/learning/acts-of-parliament-henry-viii-960.webp 960w",
    "width": 960,
-   "height": 715
+   "height": 715,
+   "context": "Henry VIII (1491–1547), king of England from 1509 to 1547, whose reign included the break with Rome and the Dissolution of the Monasteries.",
+   "sourceLabel": "Supplied image · rights not verified"
   },
   "blocks": [
    {
@@ -280,7 +282,9 @@
       "title": "King Henry VIII",
       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/king-henry-viii-720.webp 720w",
       "width": 720,
-      "height": 862
+      "height": 862,
+      "context": "Henry VIII (1491–1547), king of England from 1509 to 1547, whose reign included the break with Rome and the Dissolution of the Monasteries.",
+      "sourceLabel": "Supplied image · rights not verified"
      },
      {
       "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/queen-elizabeth-i-720.webp",
@@ -288,7 +292,9 @@
       "title": "Queen Elizabeth I",
       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/queen-elizabeth-i-720.webp 720w",
       "width": 720,
-      "height": 1064
+      "height": 1064,
+      "context": "Elizabeth I (1533–1603), queen of England and Ireland from 1558 to 1603, who restored a Protestant Church of England through the Elizabethan religious settlement.",
+      "sourceLabel": "Supplied image · rights not verified"
      }
     ]
    },
@@ -323,7 +329,9 @@
       "title": "George Fox",
       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/george-fox-631.webp 631w",
       "width": 631,
-      "height": 799
+      "height": 799,
+      "context": "George Fox (1624–1691) was an English Dissenter and a founder of the Religious Society of Friends, commonly called Quakers. No portrait of Fox is authenticated as painted from life.",
+      "sourceLabel": "Supplied image · rights not verified"
      },
      {
       "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/bonnie-prince-charlie-720.webp",
@@ -331,7 +339,9 @@
       "title": "Bonnie Prince Charlie",
       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/bonnie-prince-charlie-720.webp 720w",
       "width": 720,
-      "height": 881
+      "height": 881,
+      "context": "Prince Charles Edward Stuart (1720–1788), grandson of James II and known as Bonnie Prince Charlie or the Young Pretender, led the Jacobite rising of 1745.",
+      "sourceLabel": "Supplied image · rights not verified"
      }
     ]
    },
@@ -418,7 +428,8 @@
      "context": "The King James Version, first published in 1611, became the authorised English Bible of the Church of England.",
      "presentation": "portrait",
      "layout": "left",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-history-kjv-bible-720.webp 432w"
+     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-history-kjv-bible-720.webp 432w",
+     "sourceLabel": "Supplied image · rights not verified"
     }
    },
    {
@@ -443,7 +454,8 @@
      "title": "Defence of Dunkeld, 1689",
      "context": "The Jacobite uprisings mixed Catholicism with the politics of the monarchy and added a new religious dimension to political conflict.",
      "layout": "right",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-history-dunkeld-720.webp 720w"
+     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-history-dunkeld-720.webp 720w",
+     "sourceLabel": "Supplied image · rights not verified"
     }
    },
    {
@@ -466,7 +478,8 @@
      "title": "Historical wedding scene",
      "context": "A historical wedding scene, used as an illustration of the marriage customs discussed in this section.",
      "layout": "left",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-history-wedding-720.webp 634w"
+     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-history-wedding-720.webp 634w",
+     "sourceLabel": "Supplied image · rights not verified"
     }
    },
    {
@@ -489,7 +502,8 @@
      "title": "The National Archives — entrance",
      "context": "The National Archives at Kew holds research guides for Catholics and Nonconformists.",
      "layout": "right",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-history-national-archives-720.webp 720w"
+     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-history-national-archives-720.webp 720w",
+     "sourceLabel": "Supplied image · rights not verified"
     }
    },
    {
@@ -597,7 +611,8 @@
    "alt": "St Peter's Church, South Weald.",
    "title": "St Peter's, South Weald",
    "context": "St Peter's, South Weald, one of the parishes whose Catholic families are traced in this article.",
-   "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-parishes-south-weald-church-480.webp 480w, https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-parishes-south-weald-church-960.webp 960w"
+   "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-parishes-south-weald-church-480.webp 480w, https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-parishes-south-weald-church-960.webp 960w",
+   "sourceLabel": "Supplied image · rights not verified"
   },
   "blocks": [
    {
@@ -621,7 +636,8 @@
      "title": "Brentwood in the early 1900s",
      "context": "A view of Brentwood in the early twentieth century.",
      "layout": "left",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-parishes-brentwood-early-720.webp 720w"
+     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-parishes-brentwood-early-720.webp 720w",
+     "sourceLabel": "Supplied image · rights not verified"
     }
    },
    {
@@ -661,7 +677,8 @@
      "title": "Brentwood Cathedral",
      "context": "After the Emancipation Act of 1829, Catholics built a cathedral in Brentwood.",
      "layout": "right",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-parishes-brentwood-cathedral-500.webp 500w"
+     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-parishes-brentwood-cathedral-500.webp 500w",
+     "sourceLabel": "Supplied image · rights not verified"
     }
    },
    {
@@ -699,7 +716,8 @@
      "alt": "Engraving of Weald Hall.",
      "title": "Weald Hall engraving",
      "context": "Weald Hall stood as a prominent estate near Brentwood.",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-parishes-weald-hall-600.webp 528w"
+     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-parishes-weald-hall-600.webp 528w",
+     "sourceLabel": "Supplied image · rights not verified"
     }
    },
    {
@@ -727,7 +745,8 @@
      "title": "Pilgrim Hall",
      "context": "In 1814 Emanuel Dias Santos bought Pilgrims Hall and began to say Mass there.",
      "layout": "left",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-parishes-pilgrim-hall-600.webp 600w"
+     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-parishes-pilgrim-hall-600.webp 600w",
+     "sourceLabel": "Supplied image · rights not verified"
     }
    },
    {
@@ -763,7 +782,8 @@
      "title": "Harwich engraving",
      "context": "Essex ports received Papists arriving from the Continent and quietly helped others escape English law.",
      "layout": "right",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-parishes-harwich-600.webp 600w"
+     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-parishes-harwich-600.webp 600w",
+     "sourceLabel": "Supplied image · rights not verified"
     }
    },
    {
@@ -799,7 +819,8 @@
      "title": "Sir Edward Petre",
      "context": "Father Edward Petre entered the Society of Jesus in 1671 and later became confessor to King James II.",
      "layout": "left",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-parishes-sir-edward-petre-539.webp 539w"
+     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-parishes-sir-edward-petre-539.webp 539w",
+     "sourceLabel": "Supplied image · rights not verified"
     }
    },
    {
@@ -835,7 +856,8 @@
      "title": "Sir Edward Waldegrave effigy",
      "context": "Sir Edward Waldegrave of Navestock was imprisoned in the Tower of London for recusancy in 1551.",
      "layout": "right",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-parishes-waldegrave-effigy-720.webp 720w"
+     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-parishes-waldegrave-effigy-720.webp 720w",
+     "sourceLabel": "Supplied image · rights not verified"
     }
    },
    {
@@ -913,7 +935,8 @@
      "title": "William Byrd — portrait",
      "context": "William Byrd moved to Stondon Massey in 1594 to enjoy the patronage of Lord Petre and composed worship music for the Catholics of Essex.",
      "layout": "right",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-parishes-william-byrd-720.webp 720w"
+     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-parishes-william-byrd-720.webp 720w",
+     "sourceLabel": "Supplied image · rights not verified"
     }
    },
    {
@@ -1009,7 +1032,8 @@
    "alt": "A country estate beside water, used as the article illustration.",
    "title": "The Petre estate",
    "context": "An illustrative image supplied with the article. Its original identity and reuse rights are unverified.",
-   "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/petre-hero-estate-480.webp 480w, https://public-media.essexfr.org/media/staging/astro-public/learning/petre-hero-estate-960.webp 845w"
+   "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/petre-hero-estate-480.webp 480w, https://public-media.essexfr.org/media/staging/astro-public/learning/petre-hero-estate-960.webp 845w",
+   "sourceLabel": "Supplied image · rights not verified"
   },
   "blocks": [
    {
@@ -1042,7 +1066,8 @@
      "title": "Ingatestone Hall",
      "context": "An 1818 sketch of Ingatestone Hall, attributed in the mockup to T. Barber. Original attribution and rights are unverified.",
      "layout": "left",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/petre-ingatestone-hall-720.webp 720w"
+     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/petre-ingatestone-hall-720.webp 720w",
+     "sourceLabel": "Supplied image · rights not verified"
     }
    },
    {
@@ -1111,7 +1136,8 @@
        "context": "Sir William Petre was Secretary of State for Henry VIII, Queen Mary, and Elizabeth I.",
        "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/petre-sir-william-400.webp 400w",
        "width": 400,
-       "height": 400
+       "height": 400,
+       "sourceLabel": "Supplied image · rights not verified"
       },
       "name": "Sir William Petre K.G.",
       "dates": "1505–1571",
@@ -1125,7 +1151,8 @@
        "context": "John was a talented musician and patron of William Byrd.",
        "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/petre-01-john-400.webp 400w",
        "width": 400,
-       "height": 400
+       "height": 400,
+       "sourceLabel": "Supplied image · rights not verified"
       },
       "name": "John, 1st Baron Petre",
       "dates": "1549–1613",
@@ -1139,7 +1166,8 @@
        "context": "William was educated at Oxford and Middle Temple, becoming a barrister.",
        "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/petre-02-william-398.webp 398w",
        "width": 398,
-       "height": 400
+       "height": 400,
+       "sourceLabel": "Supplied image · rights not verified"
       },
       "name": "William, 2nd Baron Petre",
       "dates": "1573–1637",
@@ -1153,7 +1181,8 @@
        "context": "Robert enjoyed his title for approximately one year.",
        "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/petre-03-robert-397.webp 397w",
        "width": 397,
-       "height": 400
+       "height": 400,
+       "sourceLabel": "Supplied image · rights not verified"
       },
       "name": "Robert, 3rd Baron Petre",
       "dates": "1599–1638",
@@ -1167,7 +1196,8 @@
        "context": "William was imprisoned in the Tower of London for five years following the Popish Plot accusations.",
        "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/petre-04-william-378.webp 378w",
        "width": 378,
-       "height": 382
+       "height": 382,
+       "sourceLabel": "Supplied image · rights not verified"
       },
       "name": "William, 4th Baron Petre",
       "dates": "1627–1683",
@@ -1181,7 +1211,8 @@
        "context": "John was Baron for a mere 17 days.",
        "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/petre-05-shield-364.webp 364w",
        "width": 364,
-       "height": 367
+       "height": 367,
+       "sourceLabel": "Supplied image · rights not verified"
       },
       "name": "John, 5th Baron Petre",
       "dates": "1629–1684",
@@ -1195,7 +1226,8 @@
        "context": "Thomas was appointed Lord Lieutenant of Essex after James II became king.",
        "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/petre-06-thomas-376.webp 376w",
        "width": 376,
-       "height": 377
+       "height": 377,
+       "sourceLabel": "Supplied image · rights not verified"
       },
       "name": "Thomas, 6th Baron Petre",
       "dates": "1633–1706",
@@ -1209,7 +1241,8 @@
        "context": "Robert died of smallpox at age 24; his wife was six months pregnant with Robert James.",
        "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/petre-07-robert-400.webp 400w",
        "width": 400,
-       "height": 400
+       "height": 400,
+       "sourceLabel": "Supplied image · rights not verified"
       },
       "name": "Robert, 7th Baron Petre",
       "dates": "1689–1713",
@@ -1223,7 +1256,8 @@
        "context": "Robert served his dinner guests pineapple grown in Thorndon’s hothouses.",
        "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/petre-08-pineapple-400.webp 400w",
        "width": 400,
-       "height": 400
+       "height": 400,
+       "sourceLabel": "Supplied image · rights not verified"
       },
       "name": "Robert James, 8th Baron Petre",
       "dates": "1713–1742",
@@ -1237,7 +1271,8 @@
        "context": "Robert is remembered for his philanthropy and his work for Catholic emancipation.",
        "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/petre-09-robert-361.webp 361w",
        "width": 361,
-       "height": 375
+       "height": 375,
+       "sourceLabel": "Supplied image · rights not verified"
       },
       "name": "Robert, 9th Baron Petre",
       "dates": "1742–1801",
@@ -1251,7 +1286,8 @@
        "context": "Robert held his ancestral title for only eight years.",
        "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/petre-10-robert-edward-384.webp 384w",
        "width": 384,
-       "height": 400
+       "height": 400,
+       "sourceLabel": "Supplied image · rights not verified"
       },
       "name": "Robert Edward, 10th Baron Petre",
       "dates": "1763–1809",
@@ -1265,7 +1301,8 @@
        "context": "William was the first Baron Petre since 1678 to take his seat in the House of Lords.",
        "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/petre-11-william-389.webp 389w",
        "width": 389,
-       "height": 400
+       "height": 400,
+       "sourceLabel": "Supplied image · rights not verified"
       },
       "name": "William, 11th Baron Petre",
       "dates": "1793–1850",
@@ -2529,7 +2566,7 @@
    },
    {
     "type": "paragraph",
-    "text": "The illustration depicts the Congregational Church of Southend and was published by J. T. Wood of the Strand about 1865. Wood operated a printing and engraving business in London. According to Laurence Worms of ASA Rare Books, he produced views of London landmarks that were sold as souvenirs or \"conversation cards.\" J. T. Wood married Sarah Edginton of St Pancras on 7 April 1833 and became best known for his perforated lace-paper cards and Valentine cards. His estate was valued at just under £74,000 when he died in 1879."
+    "text": "The illustration depicts the [Congregational](https://www.britannica.com/topic/Christianity/Church-polity) Church of [Southend](https://www.britannica.com/place/southend-on-sea) and was published by J. T. Wood of the Strand about 1865. Wood operated a printing and engraving business in London. According to Laurence Worms of ASA Rare Books, he produced views of London landmarks that were sold as souvenirs or \"conversation cards.\" J. T. Wood married Sarah Edginton of St Pancras on 7 April 1833 and became best known for his perforated lace-paper cards and Valentine cards. His estate was valued at just under £74,000 when he died in 1879."
    },
    {
     "type": "heading",
@@ -2561,7 +2598,7 @@
    },
    {
     "type": "paragraph",
-    "text": "The picture shows the interior of Old Chapel, Dukinfield, Greater Manchester, built about 1840. [Pulpits](https://historicengland.org.uk/images-books/publications/chapels-of-england/) and galleries are characteristic features of [Nonconformist](https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/nonconformists/) architecture and reflect the importance placed upon preaching and congregational participation. [^5]"
+    "text": "The picture shows the interior of Old Chapel, [Dukinfield](https://historicengland.org.uk/listing/the-list/list-entry/1068077), Greater Manchester, built about 1840. [Pulpits](https://historicengland.org.uk/images-books/publications/chapels-of-england/) and galleries are characteristic features of [Nonconformist](https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/nonconformists/) architecture and reflect the importance placed upon preaching and congregational participation. [^5]"
    },
    {
     "type": "heading",
@@ -2611,7 +2648,7 @@
    },
    {
     "type": "paragraph",
-    "text": "[Sir Thomas Fowell Buxton](https://sahistoryhub.history.sa.gov.au/people/sir-thomas-fowell-buxton/), 1st Baronet Buxton of Belfield and Runton (1786–1845), illustrates the influence of these networks. Born in Castle Hedingham, Buxton became a partner in the brewery of Truman, Hanbury and Buxton in 1811. His mother was a [Quaker](https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/nonconformists/), and he married [Hannah Gurney](https://sahistoryhub.history.sa.gov.au/people/sir-thomas-fowell-buxton/), whose family was among the most prominent [Quaker](https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/nonconformists/) families in England. The support of his extended family enabled his campaigns for prison reform, the reduction of capital punishment, and the abolition of slavery. Although less celebrated today than William Wilberforce, Buxton was one of England's most courageous abolitionists. [^6]"
+    "text": "[Sir Thomas Fowell Buxton](https://sahistoryhub.history.sa.gov.au/people/sir-thomas-fowell-buxton/), 1st Baronet Buxton of Belfield and Runton (1786–1845), illustrates the influence of these networks. Born in [Castle Hedingham](https://historicengland.org.uk/listing/the-list/list-entry/1122959), Buxton became a partner in the brewery of Truman, Hanbury and Buxton in 1811. His mother was a [Quaker](https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/nonconformists/), and he married [Hannah Gurney](https://sahistoryhub.history.sa.gov.au/people/sir-thomas-fowell-buxton/), whose family was among the most prominent [Quaker](https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/nonconformists/) families in England. The support of his extended family enabled his campaigns for prison reform, the reduction of capital punishment, and the abolition of slavery. Although less celebrated today than William Wilberforce, Buxton was one of England's most courageous abolitionists. [^6]"
    },
    {
     "type": "heading",
@@ -2643,11 +2680,11 @@
    },
    {
     "type": "paragraph",
-    "text": "In 1646, John Owen became vicar of St Peter ad Vincula in Coggeshall. He later served as chaplain to Oliver Cromwell, emerged as one of England's leading theologians, and became Chancellor of Oxford University."
+    "text": "In 1646, John Owen became vicar of St Peter ad Vincula in [Coggeshall](https://www.nationaltrust.org.uk/visit/essex-bedfordshire-hertfordshire/paycockes-house-and-garden/the-history-of-the-paycocke-family). He later served as chaplain to Oliver Cromwell, emerged as one of England's leading theologians, and became Chancellor of Oxford University."
    },
    {
     "type": "paragraph",
-    "text": "Many Pilgrims and emigrants who settled New England came from Essex. Christopher Jones, captain of the Mayflower, hailed from Harwich. George Washington's grandfather served as a minister in Maldon. Members of the Spurgeon family became influential Baptist ministers whose [pulpits](https://historicengland.org.uk/images-books/publications/chapels-of-england/) included Kelvedon, Stambourne, Tollesbury, and Colchester."
+    "text": "Many Pilgrims and emigrants who settled New England came from Essex. Christopher Jones, captain of the Mayflower, hailed from Harwich. George Washington's grandfather served as a minister in [Maldon](https://en.wikipedia.org/wiki/Maldon). Members of the Spurgeon family became influential Baptist ministers whose [pulpits](https://historicengland.org.uk/images-books/publications/chapels-of-england/) included Kelvedon, Stambourne, Tollesbury, and [Colchester](https://www.britannica.com/place/Colchester-England)."
    },
    {
     "type": "paragraph",
@@ -3310,7 +3347,8 @@
        "sourceLabel": "Wikimedia Commons",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Wood.jpg",
        "license": "Public domain",
-       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-john-wood-architect-720.webp 720w"
+       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-john-wood-architect-720.webp 720w",
+       "context": "John Wood the Elder (1704–1754), known as Wood of Bath, was a Palladian architect and town planner who shaped Georgian Bath, designing Queen Square, Prior Park and The Circus."
       },
       "name": "John Wood, the Elder",
       "dates": "1704–1754",
@@ -3328,7 +3366,8 @@
        "sourceLabel": "Wikimedia Commons",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alexander_Wood_b.1817.jpg",
        "license": "Public domain",
-       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-alexander-wood-720.webp 720w"
+       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-alexander-wood-720.webp 720w",
+       "context": "Alexander Wood (1817–1884) was a Scottish physician in Edinburgh who pioneered hypodermic injection in 1853, using a hollow-needle syringe to give measured doses under the skin."
       },
       "name": "Alexander Wood",
       "dates": "1817–1884",
@@ -3346,7 +3385,8 @@
        "sourceLabel": "Wikimedia Commons",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Henry-wood-Histed-1906.jpg",
        "license": "Public domain",
-       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-henry-wood-720.webp 720w"
+       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-henry-wood-720.webp 720w",
+       "context": "Sir Henry Wood (1869–1944) was an English conductor who founded London's Promenade Concerts, the Proms, in 1895 and led them for nearly fifty years."
       },
       "name": "Sir Henry Joseph Wood",
       "dates": "1869–1944",
@@ -3361,7 +3401,8 @@
        "title": "Albert Wood",
        "creator": "Unknown photographer",
        "sourceLabel": "Supplied article",
-       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-albert-wood-720.webp 720w"
+       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-albert-wood-720.webp 720w",
+       "context": "The identification of this Albert Wood portrait is not yet verified, so no biographical claim is made for it here."
       },
       "name": "Albert Beaumont Wood",
       "dates": "1890–1964",
@@ -3376,7 +3417,8 @@
        "title": "Survey of Banff by John Wood",
        "creator": "John Wood (surveyor)",
        "sourceLabel": "John Wood’s survey of Banff",
-       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-banff-map-960.webp 576w"
+       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-banff-map-960.webp 576w",
+       "context": "This 1823 plan of Banff, surveyed by Edinburgh mapmaker John Wood, comes from his Town Atlas of Scotland, the first systematic survey of Scotland's towns."
       },
       "name": "John Wood",
       "dates": "ca. 1780–1847",
@@ -3395,7 +3437,8 @@
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grave_of_Captain_John_Wood_in_Highgate_Cemetery.jpg",
        "license": "CC BY-SA 4.0",
        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-captain-john-wood-grave-720.webp 558w"
+       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-captain-john-wood-grave-720.webp 558w",
+       "context": "The Highgate Cemetery grave of Captain John Wood (1811/12–1871), a Scottish naval officer and explorer who surveyed the Indus and sought the source of the River Oxus."
       },
       "name": "Captain John Wood",
       "dates": "1812–1871",
@@ -3413,7 +3456,8 @@
        "sourceLabel": "Wikimedia Commons",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Marshalsea_prison,_London,_18th_century_(3).jpg",
        "license": "Public domain",
-       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-marshalsea-prison-300.webp 300w"
+       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-marshalsea-prison-300.webp 300w",
+       "context": "The Marshalsea was a Southwark prison, mainly for debtors, that stood south of the Thames for centuries; Charles Dickens later made it famous in Little Dorrit."
       },
       "name": "Thomas Wood",
       "dates": "1499–1582",
@@ -3428,7 +3472,8 @@
        "title": "Thomas Wood of Billericay",
        "creator": "Unknown artist",
        "sourceLabel": "Cater Museum, Billericay",
-       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-thomas-wood-billericay-720.webp 720w"
+       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-thomas-wood-billericay-720.webp 720w",
+       "context": "Thomas Wood (1719–1783) was a Billericay miller famed as the 'Abstemious Miller' after losing great weight on a strict sea-biscuit pudding diet; his portrait is at the Cater Museum."
       },
       "name": "Thomas Wood of Billericay",
       "dates": "1719–1783",
@@ -3446,7 +3491,8 @@
        "sourceLabel": "Wikimedia Commons",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sir_Evelyn_Wood.jpg",
        "license": "Public domain",
-       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-evelyn-wood-720.webp 720w"
+       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-evelyn-wood-720.webp 720w",
+       "context": "Field Marshal Sir Evelyn Wood (1838–1919), born in Essex, served in the Royal Navy and Army, won the Victoria Cross in India in 1858, and rose to Southern Command."
       },
       "name": "Field Marshal Sir Henry Evelyn Wood",
       "dates": "1838–1919",
@@ -3464,7 +3510,8 @@
        "sourceLabel": "Wikimedia Commons",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Robert_Williams_Wood.png",
        "license": "Public domain",
-       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-robert-wood-720.webp 720w"
+       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-robert-wood-720.webp 720w",
+       "context": "Robert Williams Wood (1868–1955) was an American physicist at Johns Hopkins known for optics and spectroscopy and for early infrared and ultraviolet photography."
       },
       "name": "Robert Williams Wood",
       "dates": "1868–1955",
@@ -3479,7 +3526,8 @@
        "title": "Audley End House",
        "creator": "Unknown photographer",
        "sourceLabel": "Supplied article",
-       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-audley-end-720.webp 558w"
+       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-audley-end-720.webp 558w",
+       "context": "Audley End House, near Saffron Walden in Essex, is a great Jacobean country house built about 1605–1614 for Thomas Howard, 1st Earl of Suffolk, on the site of Walden Abbey."
       },
       "name": "Richard Woods",
       "dates": "ca. 1714–1793",
@@ -4879,7 +4927,8 @@
        "creator": "Smithsonian Institution",
        "sourceLabel": "Wikipedia",
        "sourceUrl": "https://en.wikipedia.org/wiki/Alma_Joslyn_Whiffen-Barksdale",
-       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-alma-whiffen-720.webp 720w"
+       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-alma-whiffen-720.webp 720w",
+       "context": "Alma Whiffen Barksdale (1916–1981) was an American mycologist who discovered the antifungal cycloheximide and later studied aquatic fungi at the New York Botanical Garden."
       },
       "name": "Alma Joslyn Whiffen-Barksdale",
       "dates": "1916–1981",
@@ -4896,7 +4945,8 @@
        "creator": "David Whiffen funeral handout",
        "sourceLabel": "NMR-DG obituary",
        "sourceUrl": "http://www.nmrdg.org.uk/History_of_the_NMR-DG/Obituaries_files/David%20Whiffen.pdf",
-       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-david-whiffen-720.webp 720w"
+       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-david-whiffen-720.webp 720w",
+       "context": "David Hardy Whiffen (1922–2002) was an English physical chemist and spectroscopist, a pioneer of infrared and electron spin resonance work and a Fellow of the Royal Society."
       },
       "name": "David Whiffen",
       "dates": "1922–2002",
@@ -4913,7 +4963,8 @@
        "creator": "Valerie Wiffen, Facebook, 2017",
        "sourceLabel": "Valerie Wiffen on Facebook",
        "sourceUrl": "https://www.facebook.com/valeriewiffenpaint/",
-       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-valerie-wiffen-720.webp 720w"
+       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-valerie-wiffen-720.webp 720w",
+       "context": "Valerie Wiffen (born 1943) is a London-based portrait artist trained at the Royal College of Art, where she won the Drawing Prize; her sitters include the Duke of Edinburgh."
       },
       "name": "Valerie Wiffen",
       "dates": "born 1943",
@@ -4930,7 +4981,8 @@
        "creator": "Family photograph",
        "sourceLabel": "Northwest Amazons (1915)",
        "sourceUrl": "http://biblio.wdfiles.com/local--files/whiffen-1915-amazons/whiffen_1915_amazons.pdf",
-       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-thomas-whiffen-1902-720.webp 720w"
+       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-thomas-whiffen-1902-720.webp 720w",
+       "context": "Captain Thomas Whiffen of the 14th Hussars travelled in the upper Amazon in 1908–1909 and described the peoples he met in The North-West Amazons (1915)."
       },
       "name": "Captain Thomas William Whiffen",
       "dates": "1878–1922",
@@ -4947,7 +4999,8 @@
        "creator": "Unknown artist",
        "sourceLabel": "Wikipedia",
        "sourceUrl": "https://en.wikipedia.org/wiki/Benjamin_Barron_Wiffen",
-       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-benjamin-wiffen-720.webp 558w"
+       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-benjamin-wiffen-720.webp 558w",
+       "context": "Benjamin Barron Wiffen (1794–1867) was an English Quaker businessman and abolitionist who campaigned in Spain and helped recover writings of early Spanish Protestant reformers."
       },
       "name": "Benjamin Barron Wiffen",
       "dates": "1794–1867",
@@ -4964,7 +5017,8 @@
        "creator": "Photograph found by Linda Applegate Brown",
        "sourceLabel": "Wikipedia",
        "sourceUrl": "https://en.wikipedia.org/wiki/Blanche_Whiffen",
-       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-blanche-whiffen-720.webp 720w"
+       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-blanche-whiffen-720.webp 720w",
+       "context": "Blanche Whiffen (1845–1936), stage name Mrs Thomas Whiffen, was a London-born actress and singer who became a Broadway favourite and played Buttercup in America's first H.M.S. Pinafore."
       },
       "name": "Blanche Galton Whiffen",
       "dates": "1845–1936",
@@ -4981,7 +5035,8 @@
        "creator": "Mark Parry, Artisan Architecture",
        "sourceLabel": "Artisan Architecture",
        "sourceUrl": "http://artisanarchitecture.com/the-whiffen-house/",
-       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-house-phoenix-720.webp 720w"
+       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-house-phoenix-720.webp 720w",
+       "context": "The Whiffen House in Phoenix, Arizona, was designed in 1963 by Calvin Straub for architectural historian Marcus Whiffen; the modernist house was demolished in 2009."
       },
       "name": "Marcus Whiffen",
       "dates": "1916–2002",
@@ -4998,7 +5053,8 @@
        "creator": "George Hayter",
        "sourceLabel": "Wikipedia",
        "sourceUrl": "https://en.wikipedia.org/wiki/Jeremiah_Holmes_Wiffen",
-       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-jeremiah-wiffen-720.webp 720w"
+       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-jeremiah-wiffen-720.webp 720w",
+       "context": "Jeremiah Holmes Wiffen (1792–1836) was a Quaker poet from Woburn and librarian at Woburn Abbey, best known for translating Tasso's Jerusalem Delivered into English verse."
       },
       "name": "Jeremiah Holmes Wiffen",
       "dates": "1792–1836",

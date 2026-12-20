@@ -299,11 +299,6 @@
    "credit": "Wikimedia Commons"
   }
  },
- "https://en.wikipedia.org/wiki/John_Owen_(theologian": {
-  "eyebrow": "Historical person",
-  "title": "John Owen",
-  "description": "English Puritan theologian and preacher (1616–1683)."
- },
  "https://en.wikipedia.org/wiki/John_Wesley": {
   "eyebrow": "Historical person",
   "title": "John Wesley",
@@ -1223,5 +1218,10 @@
   "eyebrow": "Historical person",
   "title": "Sir Thomas Fowell Buxton",
   "description": "British reformer associated with abolition and prison reform; his wife Hannah Gurney came from a prominent Quaker family."
+ },
+ "https://en.wikipedia.org/wiki/John_Owen_(theologian)": {
+  "eyebrow": "Historical person",
+  "title": "John Owen",
+  "description": "English Puritan theologian and preacher (1616–1683)."
  }
 }
