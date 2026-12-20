@@ -2,15 +2,25 @@
 import type { CatalogImage } from '../data/learning'
 // Ported from the old site's HistoricalImageBlockView
 // (src/blocks/BlogComponents/Component.tsx in genealogy-website-v1.0):
-// bottom-centred gradient overlay with white serif title (plus description
-// and source link per Michael's feedback), "Image details" popover on
-// hover/focus, click opens a lightbox. Behaviour is wired by the shared
-// script in Base.astro (data-hist-fig delegation).
+// bottom-centred gradient overlay with the white serif TITLE ONLY — the
+// description and source line live only in the "Image details" popover
+// (Michael corrected 2026-12-19). Popover on hover/focus/touch, click opens
+// a lightbox. Behaviour is wired by the shared script in Base.astro
+// (data-hist-fig delegation).
 const { image, eager = false } = Astro.props as { image: CatalogImage; eager?: boolean }
 const title = image.title?.trim() || image.alt
+// Popover description: caption and context both belong in the popover now
+// that the overlay is title-only; identical texts collapse to one paragraph
+// so nothing is duplicated, differing texts both show (nothing is lost).
 const description = image.caption || image.context
+const normText = (t?: string) => t?.trim().toLowerCase().replace(/\s+/g, ' ')
+const extraContext =
+  image.caption && image.context && normText(image.context) !== normText(image.caption)
+    ? image.context
+    : undefined
+// No empty popover shell: the title alone is not a detail.
 const hasDetails = Boolean(
-  image.title || image.context || image.sourceLabel || image.creator || image.dateLabel || image.license,
+  description || image.sourceLabel || image.creator || image.dateLabel || image.license,
 )
 const id = 'fig-' + [...(image.src ?? title)].reduce((h, c) => ((h * 31 + c.charCodeAt(0)) >>> 0), 7).toString(36)
 const cls = [
@@ -57,21 +67,13 @@ const licenseUrl = safeUrl(image.licenseUrl)
     </button>
     <span class="fig-overlay" aria-hidden="false">
       <span class="fig-overlay-title">{title}</span>
-      {description && <span class="fig-overlay-desc">{description}</span>}
-      {image.sourceLabel && (
-        <span class="fig-overlay-source">
-          Source:{' '}
-          {sourceUrl
-            ? <a href={sourceUrl} target="_blank" rel="noopener noreferrer">{image.sourceLabel}</a>
-            : image.sourceLabel}
-        </span>
-      )}
     </span>
     {hasDetails && (
       <div class="fig-details" id={id} role="dialog" aria-labelledby={`${id}-title`} hidden>
         <p class="fig-details-eyebrow">Image details</p>
         <p class="fig-details-title" id={`${id}-title`}>{title}</p>
-        {image.context && <p class="fig-details-context">{image.context}</p>}
+        {description && <p class="fig-details-context">{description}</p>}
+        {extraContext && description && <p class="fig-details-context">{extraContext}</p>}
         {(image.dateLabel || image.creator) && (
           <p class="fig-details-meta">{[image.dateLabel, image.creator].filter(Boolean).join(' · ')}</p>
         )}

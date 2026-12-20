@@ -76,25 +76,47 @@ const nav = [
 
     <script is:inline>
       // Historical image figures (old HistoricalImageBlockView behaviour):
-      // hover/focus shows the "Image details" popover (500ms grace on leave,
-      // Escape / outside pointerdown closes), click opens the lightbox
-      // (Escape/backdrop closes, focus trapped on close, restored after).
+      // hover/focus shows the "Image details" popover (500ms grace on leave so
+      // the pointer can reach the popover, Escape / outside pointerdown
+      // closes — Escape returns focus to the trigger when focus is inside the
+      // popover), click opens the lightbox (Escape/backdrop closes, focus
+      // trapped on close, restored after). On coarse pointers the first tap
+      // opens the popover only and a further tap opens the lightbox. While
+      // open the popover is clamped inside the viewport (8px margins).
       ;(() => {
         const figures = document.querySelectorAll('[data-hist-fig]')
         if (!figures.length) return
+        const MARGIN = 8
+        const coarsePointer = () => matchMedia('(hover: none)').matches
         let lightbox = null
         let lastTrigger = null
         let suppressFocusOpen = false
+        const detailsOf = (fig) => fig.querySelector('.fig-details')
+        const resetDetailsPosition = (d) => { d.style.transform = ''; d.style.left = '' }
+        // Keep the popover inside the viewport: centred under the figure when
+        // it fits, nudged via its transform otherwise (>= MARGIN each side).
+        const positionDetails = (fig) => {
+          const d = detailsOf(fig)
+          if (!d || d.hidden) return
+          resetDetailsPosition(d)
+          const rect = d.getBoundingClientRect()
+          const vw = document.documentElement.clientWidth
+          let dx = 0
+          if (rect.left < MARGIN) dx = MARGIN - rect.left
+          else if (rect.right > vw - MARGIN) dx = (vw - MARGIN) - rect.right
+          if (dx) d.style.transform = 'translateX(calc(-50% + ' + dx + 'px))'
+        }
         const closeDetails = (fig) => {
-          const d = fig.querySelector('.fig-details')
-          if (d) d.hidden = true
+          const d = detailsOf(fig)
+          if (d) { d.hidden = true; resetDetailsPosition(d) }
           fig.querySelector('.fig-trigger')?.setAttribute('aria-expanded', 'false')
         }
         const openDetails = (fig) => {
-          const d = fig.querySelector('.fig-details')
+          const d = detailsOf(fig)
           if (!d) return
           d.hidden = false
           fig.querySelector('.fig-trigger')?.setAttribute('aria-expanded', 'true')
+          positionDetails(fig)
         }
         const ensureLightbox = () => {
           if (lightbox) return lightbox
@@ -136,7 +158,20 @@ const nav = [
             if (e.key === 'Tab') { e.preventDefault(); lightbox.querySelector('.lightbox-close').focus() }
             return
           }
-          if (e.key === 'Escape') figures.forEach(closeDetails)
+          if (e.key === 'Escape') {
+            figures.forEach((fig) => {
+              const d = detailsOf(fig)
+              if (!d || d.hidden) return
+              const focusWasInside = d.contains(document.activeElement)
+              closeDetails(fig)
+              if (focusWasInside) {
+                // Return focus to the trigger without reopening it (same
+                // suppression the lightbox close uses above).
+                suppressFocusOpen = true
+                fig.querySelector('.fig-trigger')?.focus()
+              }
+            })
+          }
         })
         document.addEventListener('pointerdown', (e) => {
           figures.forEach((fig) => { if (!fig.contains(e.target)) closeDetails(fig) })
@@ -144,6 +179,8 @@ const nav = [
         figures.forEach((fig) => {
           const trigger = fig.querySelector('.fig-trigger')
           let timer = null
+          let pressPointerType = null
+          let openAtPointerDown = false
           const cancel = () => { if (timer) { clearTimeout(timer); timer = null } }
           const schedule = () => {
             cancel()
@@ -160,9 +197,28 @@ const nav = [
             if (suppressFocusOpen) { suppressFocusOpen = false; return }
             openDetails(fig)
           })
+          // Remember how this activation started: the pointer type of the
+          // press, and whether the popover was already open when it began.
+          trigger?.addEventListener('pointerdown', (e) => {
+            pressPointerType = e.pointerType || 'mouse'
+            openAtPointerDown = Boolean(detailsOf(fig) && !detailsOf(fig).hidden)
+          })
           trigger?.addEventListener('click', () => {
+            const pressType = pressPointerType
+            pressPointerType = null
+            // Coarse pointers (touch): the first tap opens the popover without
+            // the lightbox, a tap while it is open opens the lightbox. Mouse
+            // clicks and keyboard activation open the lightbox directly.
+            const tap = pressType != null && pressType !== 'mouse' && coarsePointer()
+            if (tap && !openAtPointerDown) { openDetails(fig); return }
             openDetails(fig)
             if (trigger.dataset.lightboxSrc) openLightbox(trigger)
+          })
+        })
+        window.addEventListener('resize', () => {
+          figures.forEach((fig) => {
+            const d = detailsOf(fig)
+            if (d && !d.hidden) positionDetails(fig)
           })
         })
       })()

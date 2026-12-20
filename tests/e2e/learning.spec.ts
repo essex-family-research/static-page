@@ -109,12 +109,18 @@ test('accessibility: no serious/critical axe violations on learning + mysteries'
   }
 })
 
-test('historical image: bottom overlay, details popover, lightbox (old component)', async ({ page }) => {
+test('historical image: title-only overlay, details popover, lightbox (old component)', async ({ page }) => {
   await page.goto('/learning/catholic-history/')
   const fig = page.locator('[data-hist-fig]').first()
   const overlay = fig.locator('.fig-overlay')
+  const details = fig.locator('.fig-details')
   await expect(overlay).toBeAttached()
   await expect(fig.locator('.fig-overlay-title')).toContainText('Ingatestone Hall')
+  // the overlay carries the title ONLY — no description, no source
+  await expect(overlay).not.toContainText('centre of Catholic life')
+  await expect(overlay).not.toContainText('Source')
+  await expect(fig.locator('.fig-overlay-desc')).toHaveCount(0)
+  await expect(fig.locator('.fig-overlay-source')).toHaveCount(0)
   // overlay sits at the bottom of the image, centred white serif on gradient
   const figBox = await fig.locator('.fig-frame').boundingBox()
   const ovBox = await overlay.boundingBox()
@@ -127,11 +133,14 @@ test('historical image: bottom overlay, details popover, lightbox (old component
   expect(ovStyle.color).toBe('rgb(255, 255, 255)')
   expect(ovStyle.align).toBe('center')
   expect(ovStyle.font.toLowerCase()).toMatch(/georgia|serif/)
-  // hover shows the Image details popover
+  // popover hidden before hover; hover shows eyebrow, title, description, source
+  await expect(details).toBeHidden()
   await fig.hover()
-  const details = fig.locator('.fig-details')
   await expect(details).toBeVisible()
   await expect(details.locator('.fig-details-eyebrow')).toHaveText('Image details')
+  await expect(details.locator('.fig-details-title')).toContainText('Ingatestone Hall')
+  await expect(details.locator('.fig-details-context')).toContainText('centre of Catholic life')
+  await expect(details.locator('.fig-details-source')).toContainText('Source')
   await expect(fig.locator('.fig-trigger')).toHaveAttribute('aria-expanded', 'true')
   // click opens lightbox, Escape closes and restores focus
   await fig.locator('.fig-trigger').click()
@@ -147,6 +156,95 @@ test('historical image: bottom overlay, details popover, lightbox (old component
   await expect(details).toBeVisible()
   await page.keyboard.press('Escape')
   await expect(details).toBeHidden()
+})
+
+test('image details popover: burgundy source link; Escape returns focus without reopen', async ({ page }) => {
+  await page.goto('/learning/catholic-history/')
+  // the figure that credits a linked source (John S. Turner / Geograph)
+  const fig = page.locator('[data-hist-fig]:has(.fig-details-source a)').first()
+  await expect(fig).toHaveCount(1)
+  const trigger = fig.locator('.fig-trigger')
+  const details = fig.locator('.fig-details')
+  await fig.hover()
+  await expect(details).toBeVisible()
+  await expect(details.locator('.fig-details-eyebrow')).toHaveText('Image details')
+  await expect(details.locator('.fig-details-title')).toContainText('Ingatestone Hall')
+  await expect(details.locator('.fig-details-context')).not.toBeEmpty()
+  const link = details.locator('.fig-details-source a')
+  await expect(link).toBeVisible()
+  await expect(link).toHaveAttribute('href', /^https:\/\/commons\.wikimedia\.org\//)
+  // Michael's reference: burgundy italic underlined source link
+  const linkStyle = await link.evaluate((el) => {
+    const cs = getComputedStyle(el)
+    return { color: cs.color, style: cs.fontStyle, deco: cs.textDecorationLine }
+  })
+  expect(linkStyle.color).toBe('rgb(153, 26, 47)')
+  expect(linkStyle.style).toBe('italic')
+  expect(linkStyle.deco).toContain('underline')
+  // keyboard: focus inside the popover, Escape closes and returns focus to
+  // the trigger without reopening the popover
+  await trigger.focus()
+  await expect(details).toBeVisible()
+  await link.focus()
+  await page.keyboard.press('Escape')
+  await expect(details).toBeHidden()
+  await expect(trigger).toBeFocused()
+  await expect(details).toBeHidden()
+})
+
+test.describe('coarse pointer (touch) figure behaviour', () => {
+  test.use({ hasTouch: true })
+  test('first tap opens popover without lightbox; outside tap closes; second tap opens lightbox', async ({ page, hasTouch }) => {
+    test.skip(!hasTouch || (page.viewportSize()?.width ?? 1280) > 760, 'phone touch viewport only')
+    await page.goto('/learning/catholic-history/')
+    const fig = page.locator('[data-hist-fig]').first()
+    const trigger = fig.locator('.fig-trigger')
+    const details = fig.locator('.fig-details')
+    const lightbox = page.locator('[data-testid="image-lightbox"]')
+    await expect(details).toBeHidden()
+    await trigger.scrollIntoViewIfNeeded()
+    const box = (await trigger.boundingBox())!
+    const cx = box.x + box.width / 2
+    const cy = box.y + box.height / 2
+    // first tap: popover opens, lightbox does not
+    await page.touchscreen.tap(cx, cy)
+    await expect(details).toBeVisible()
+    await expect(lightbox).toBeHidden()
+    // tapping outside closes the popover (left gutter, clear of every figure)
+    await page.touchscreen.tap(5, Math.floor(page.viewportSize()!.height * 0.6))
+    await expect(details).toBeHidden()
+    // tapping the trigger again reopens just the popover...
+    await page.touchscreen.tap(cx, cy)
+    await expect(details).toBeVisible()
+    await expect(lightbox).toBeHidden()
+    // ...and a further tap while it is open opens the lightbox
+    await page.touchscreen.tap(cx, cy)
+    await expect(lightbox).toBeVisible()
+  })
+})
+
+test('image details popover stays within the viewport at every figure', async ({ page }) => {
+  await page.goto('/learning/catholic-history/')
+  const vw = page.viewportSize()!.width
+  const figs = page.locator('[data-hist-fig]')
+  const count = await figs.count()
+  expect(count).toBeGreaterThanOrEqual(5)
+  for (let i = 0; i < count; i++) {
+    const fig = figs.nth(i)
+    const details = fig.locator('.fig-details')
+    if ((await details.count()) === 0) continue
+    await fig.scrollIntoViewIfNeeded()
+    await fig.hover()
+    await expect(details).toBeVisible()
+    const box = (await details.boundingBox())!
+    expect(box.x).toBeGreaterThanOrEqual(0)
+    expect(box.x + box.width).toBeLessThanOrEqual(vw + 1)
+    // the clamp keeps an 8px viewport margin (1px tolerance for subpixels)
+    expect(box.x).toBeGreaterThanOrEqual(7)
+    expect(box.x + box.width).toBeLessThanOrEqual(vw - 7)
+    await page.keyboard.press('Escape')
+    await expect(details).toBeHidden()
+  }
 })
 
 test('every article has a hero; sources numbered; related slideshow of 3', async ({ page }) => {

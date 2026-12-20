@@ -33,9 +33,14 @@ off-system styles.
 ## Article rules (Learning/Blog)
 - Text column 760–820px (65–75 characters per line), serif body.
 - Every article has a hero image.
-- Image component matches the old HistoricalImageBlockView: bottom-centred
-  gradient overlay with white serif title, description and source link;
-  "Image details" popover on hover/focus; click opens lightbox.
+- Image component matches the old HistoricalImageBlockView (Michael
+  corrected 2026-12-19): bottom-centred gradient overlay with the white
+  serif title ONLY — the description and "Source: <name>" link belong to
+  the white "Image details" popover (hover/focus/tap) and nowhere else;
+  click opens lightbox.
+- Blog article images MUST reuse this exact shared ArticleFigure component
+  and behaviour (same overlay, popover, lightbox) — no separate blog image
+  component.
 - Underlined (dotted burgundy) terms and citation markers show a popover
   on hover/focus/tap.
 - Citations & references: one left-aligned, numbered "Sources &
