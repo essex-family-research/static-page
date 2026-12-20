@@ -11,15 +11,15 @@ Atomic tasks with dependencies, suitable model, and acceptance criteria. Muse co
 ## Wave 1 — Astro foundation (deps: H1, H3)
 
 - [x] H4. (repo essex-family-research/static-page; Worker static-page-preview deployed to preview.essexfr.org behind Cloudflare Access app "EssexFR Static Preview", triple-noindex verified 2026-12-19) Create Astro + Tailwind project with Cloudflare adapter, preview deployment with triple `noindex`, canonical to production. Deps: H1. Model: DeepSeek. Accept: preview URL behind Cloudflare Access serves a placeholder page with noindex meta/header/robots verified by curl.
-- [~] H5. (tokens + menubar/footer layout in scaffold; visual check vs mockup pending Wave 2 sections) Port design tokens (color, type, spacing) and base layout: menubar + footer with unchanged logo, section separation system. Deps: H3, H4. Model: DeepSeek. Accept: visual check vs mockup at desktop/mobile; logo only in header/footer.
+- [x] H5. Port design tokens (color, type, spacing) and base layout: menubar + footer with unchanged logo, section separation system. Deps: H3, H4. Model: DeepSeek. Accept: visual check vs mockup at desktop/mobile; logo only in header/footer.
 - [x] H6. (16 objects uploaded to essex-media under media/staging/astro-public/ — WebP 480/960/1280 variants, brand, OG — public URLs verified 200; JPEG fallback variants pending Wave 2 image component) Upload homepage images to R2 per manifest; wire image component with alt, dimensions, lazy loading, error fallback. Deps: H3, H4. Model: MiMo. Accept: all manifest images load from R2; broken-image fallback verified.
 
 ## Wave 2 — Homepage sections (deps: Wave 1; H7–H10 parallelizable)
 
-- [ ] H7. Hero: headline, copy, links, search form to existing route, rotating image frame (config-driven list, fixed aspect, captions/indicators, reduced-motion static, pause on hover/hidden tab). Deps: H5, H6. Model: DeepSeek. Accept: mockup comparison; reduced-motion and no-JS checks pass; no layout shift.
-- [ ] H8. Static sections: four tiles, Blog section shell, About, Call to Action, Contact. Deps: H5, H6. Model: Gemma. Accept: links correct; section separation visible; responsive.
-- [ ] H9. Title motion system: distinct per-character entrance per large title, black text, replay on viewport entry, never hides content without JS, disabled under reduced motion. Deps: H5. Model: DeepSeek. Accept: each title visibly distinct; no-JS and reduced-motion render fully visible titles.
-- [ ] H10. Dynamic section components (most-viewed, Map/Will of the Week, popular topic, active members) against contract fixtures, including empty/hidden states. Deps: H2, H5. Model: DeepSeek. Accept: renders full, empty, and stale fixtures correctly.
+- [x] H7. Hero: headline, copy, links, search form to existing route, rotating image frame (config-driven list, fixed aspect, captions/indicators, reduced-motion static, pause on hover/hidden tab). Deps: H5, H6. Model: DeepSeek. Accept: mockup comparison; reduced-motion and no-JS checks pass; no layout shift.
+- [x] H8. Static sections: four tiles, Blog section shell, About, Call to Action, Contact. Deps: H5, H6. Model: Gemma. Accept: links correct; section separation visible; responsive.
+- [x] H9. Title motion system: distinct per-character entrance per large title, black text, replay on viewport entry, never hides content without JS, disabled under reduced motion. Deps: H5. Model: DeepSeek. Accept: each title visibly distinct; no-JS and reduced-motion render fully visible titles.
+- [x] H10. Dynamic section components (most-viewed, Map/Will of the Week, popular topic, active members) against contract fixtures, including empty/hidden states. Deps: H2, H5. Model: DeepSeek. Accept: renders full, empty, and stale fixtures correctly.
 
 ## Wave 3 — Hetzner aggregate API (deps: H2; parallel with Wave 2)
 
