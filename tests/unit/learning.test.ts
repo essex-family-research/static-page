@@ -85,6 +85,29 @@ describe('learning catalog data', () => {
     expect(item.topics).toContain('Research Strategies')
     expect(item.topics).toContain('Places')
   })
+  it('six Research Strategies articles: magazine figure layout (Michael 2026-12-20)', () => {
+    const slugs = [
+      'stories-of-wood-families-before-1852', 'trades-land-and-economics',
+      'land-records', 'places-of-worship-in-essex',
+      'why-public-houses-matter-to-family-historians',
+      'phillimore-atlas-and-the-borders-of-essex',
+    ]
+    for (const slug of slugs) {
+      const a = articles.find((x) => x.slug === slug)!
+      // no clustered images: no figure/figurePair adjacent to another figure block
+      for (let i = 0; i + 1 < a.blocks.length; i++) {
+        const pair = [a.blocks[i].type, a.blocks[i + 1].type]
+        expect(pair.every((t) => t === 'figure' || t === 'figurePair'), slug).toBe(false)
+      }
+      expect(a.blocks.some((b) => b.type === 'figurePair'), slug).toBe(false)
+      // in-body figures alternate left/right starting left, none full-width
+      const layouts = a.blocks
+        .filter((b) => b.type === 'figure')
+        .map((b) => (b.type === 'figure' ? b.image.layout : undefined))
+      expect(layouts.length, slug).toBeGreaterThan(0)
+      expect(layouts, slug).toEqual(layouts.map((_, i) => (i % 2 === 0 ? 'left' : 'right')))
+    }
+  })
   it('inline parser handles links, citations, strong and italic', () => {
     const segs = parseInline('A [link](/learning/x/) and **bold** _it_ [^1] end')
     expect(segs.map((s) => s.type)).toEqual(['text', 'link', 'text', 'strong', 'text', 'italic', 'text', 'citation', 'text'])

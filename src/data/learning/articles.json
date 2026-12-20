@@ -2865,10 +2865,6 @@
     "text": "Farming"
    },
    {
-    "type": "paragraph",
-    "text": "On 17 December 1707 a very high tide broke the Thames bank at Dagenham. The [Dagenham Breach](https://en.wikipedia.org/wiki/Dagenham_Breach) flooded more than 1,000 acres of marsh farmland, and the repair, directed by Captain John Perry, was not completed until about 1719–20, at a cost of over £40,000.[^3][^4] Despite this setback, the eighteenth century proved a prosperous age for much of Essex farming."
-   },
-   {
     "type": "figure",
     "image": {
      "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/stories-dagenham-breach-plan-335.webp",
@@ -2890,6 +2886,10 @@
    },
    {
     "type": "paragraph",
+    "text": "On 17 December 1707 a very high tide broke the Thames bank at Dagenham. The [Dagenham Breach](https://en.wikipedia.org/wiki/Dagenham_Breach) flooded more than 1,000 acres of marsh farmland, and the repair, directed by Captain John Perry, was not completed until about 1719–20, at a cost of over £40,000.[^3][^4] Despite this setback, the eighteenth century proved a prosperous age for much of Essex farming."
+   },
+   {
+    "type": "paragraph",
     "text": "Wilcuma describes Essex farmers as well ahead of many other counties in drainage and [crop rotation](https://en.wikipedia.org/wiki/Crop_rotation).[^3] New crops spread near the capital: market gardens grew potatoes commercially at West Ham before 1740, the gardens spreading north and east as far as Rainham, and by 1796 some 420 acres of West Ham parish were under potatoes.[^3][^5]"
    },
    {
@@ -2901,10 +2901,6 @@
     "id": "weaving",
     "level": 3,
     "text": "Weaving"
-   },
-   {
-    "type": "paragraph",
-    "text": "While agriculture prospered, weaving went into a long decline. Woollen cloth had been one of Essex’s most important industries in the seventeenth century, employing thousands of families, and Braintree and Bocking formed the county’s second cloth-making centre in 1700; nearly 600 weavers there struck in 1758.[^3] The competition that undermined [cottage weaving](https://en.wikipedia.org/wiki/Handloom) came chiefly from the new mills in the north of England, not from mechanisation inside Essex itself.[^3][^7]"
    },
    {
     "type": "figure",
@@ -2928,6 +2924,10 @@
    },
    {
     "type": "paragraph",
+    "text": "While agriculture prospered, weaving went into a long decline. Woollen cloth had been one of Essex’s most important industries in the seventeenth century, employing thousands of families, and Braintree and Bocking formed the county’s second cloth-making centre in 1700; nearly 600 weavers there struck in 1758.[^3] The competition that undermined [cottage weaving](https://en.wikipedia.org/wiki/Handloom) came chiefly from the new mills in the north of England, not from mechanisation inside Essex itself.[^3][^7]"
+   },
+   {
+    "type": "paragraph",
     "text": "By about 1800 the old woollen trade had effectively ended in the cloth towns, and silk manufacture — later associated above all with the Courtauld family in north Essex — filled part of the gap.[^7] For a Wood family described as weavers, the date matters: a seventeenth-century weaver, an eighteenth-century handloom worker and a nineteenth-century silk worker lived in very different economies."
    },
    {
@@ -2935,10 +2935,6 @@
     "id": "blacksmiths",
     "level": 3,
     "text": "Smiths"
-   },
-   {
-    "type": "paragraph",
-    "text": "The village [blacksmith](https://en.wikipedia.org/wiki/Blacksmith) was essential to rural life, producing and repairing ploughs, harrows, horseshoes, wagon fittings and countless other items needed by farmers and merchants; a [farrier](https://en.wikipedia.org/wiki/Farrier) specialised in shoeing horses, though in a small village one man might do both kinds of work.[^8]"
    },
    {
     "type": "figure",
@@ -2955,9 +2951,13 @@
      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Interior_of_a_Forge_(SM_306).png",
      "license": "Creative Commons Public Domain Mark 1.0",
      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-     "layout": "full",
+     "layout": "left",
      "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/stories-forge-interior-720.webp 720w"
     }
+   },
+   {
+    "type": "paragraph",
+    "text": "The village [blacksmith](https://en.wikipedia.org/wiki/Blacksmith) was essential to rural life, producing and repairing ploughs, harrows, horseshoes, wagon fittings and countless other items needed by farmers and merchants; a [farrier](https://en.wikipedia.org/wiki/Farrier) specialised in shoeing horses, though in a small village one man might do both kinds of work.[^8]"
    },
    {
     "type": "paragraph",
@@ -3506,10 +3506,6 @@
     "text": "Weaving the Essex cloths"
    },
    {
-    "type": "paragraph",
-    "text": "While agriculture dominated, weaving was one of Essex’s most important industries during the seventeenth century. [Flemish refugees](https://en.wikipedia.org/wiki/Dutch_Quarter,_Colchester) fleeing religious persecution in the Netherlands introduced the manufacture of [bays and says](https://en.wikipedia.org/wiki/Bay_%28cloth%29) — bays a coarse woollen cloth with a long pile, says a lighter, serge-like cloth — in the mid-sixteenth century.[^7][^9]"
-   },
-   {
     "type": "figure",
     "image": {
      "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/trades-dutch-quarter-colchester-720.webp",
@@ -3524,9 +3520,13 @@
      "sourceUrl": "https://commons.wikimedia.org/wiki/File:AJM_Colchester_Dutch_Quarter_houses_01.jpg",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-     "layout": "full",
+     "layout": "left",
      "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/trades-dutch-quarter-colchester-720.webp 720w"
     }
+   },
+   {
+    "type": "paragraph",
+    "text": "While agriculture dominated, weaving was one of Essex’s most important industries during the seventeenth century. [Flemish refugees](https://en.wikipedia.org/wiki/Dutch_Quarter,_Colchester) fleeing religious persecution in the Netherlands introduced the manufacture of [bays and says](https://en.wikipedia.org/wiki/Bay_%28cloth%29) — bays a coarse woollen cloth with a long pile, says a lighter, serge-like cloth — in the mid-sixteenth century.[^7][^9]"
    },
    {
     "type": "paragraph",
@@ -3784,14 +3784,6 @@
     "text": "The Tithe Commutation Act 1836"
    },
    {
-    "type": "paragraph",
-    "text": "Before 1836, [tithes](https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/tithes) — notionally a tenth of produce — supported the parish church and clergy, but by then many were owned by lay impropriators, and great and small tithes often went to different owners.[^1][^2][^4] The legal norm was a tenth in kind, but custom ([modus decimandi](https://apps-geog.port.ac.uk/ords/web.html?p=tithes), a customary fixed payment), agreed compositions, exemptions and merged tithes meant the amount actually paid could differ from a literal tenth.[^4][^1] Separately, inhabitants and occupiers paid the [poor rate](https://statutes.org.uk/site/the-statutes/seventeenth-century/1601-43-elizabeth-c-2-act-for-the-relief-of-the-poor/) under the Poor Relief Act 1601, levied by churchwardens and overseers for poor relief, work and apprenticeships — a different levy from tithe, but its rate books are another name-rich parish source.[^6]"
-   },
-   {
-    "type": "paragraph",
-    "text": "The Tithe Commutation Act 1836 converted tithes in kind into [tithe rentcharge](https://www.legislation.gov.uk/ukpga/Will4/6-7/71/contents).[^3][^1] The parish total rested on the average annual tithe value over the seven years to Christmas 1835, converted into fixed quantities of wheat, barley and oats — a third each at septennial average prices — and then apportioned plot by plot; the money payable each year fluctuated with rolling seven-year corn prices.[^5][^1] Agreement came first where the parties concurred; otherwise the Tithe Commissioners made an award.[^1] A tenant who paid the rentcharge could deduct it from rent under section 80 of the Act.[^3]"
-   },
-   {
     "type": "figure",
     "image": {
      "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/dengie-crops-720.webp",
@@ -3805,10 +3797,18 @@
      "sourceLabel": "Geograph Britain and Ireland / Wikimedia Commons",
      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dengie_Crops_-_geograph.org.uk_-_2854672.jpg",
      "license": "CC BY-SA 2.0",
-     "layout": "full",
+     "layout": "left",
      "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/dengie-crops-720.webp 720w",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
     }
+   },
+   {
+    "type": "paragraph",
+    "text": "Before 1836, [tithes](https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/tithes) — notionally a tenth of produce — supported the parish church and clergy, but by then many were owned by lay impropriators, and great and small tithes often went to different owners.[^1][^2][^4] The legal norm was a tenth in kind, but custom ([modus decimandi](https://apps-geog.port.ac.uk/ords/web.html?p=tithes), a customary fixed payment), agreed compositions, exemptions and merged tithes meant the amount actually paid could differ from a literal tenth.[^4][^1] Separately, inhabitants and occupiers paid the [poor rate](https://statutes.org.uk/site/the-statutes/seventeenth-century/1601-43-elizabeth-c-2-act-for-the-relief-of-the-poor/) under the Poor Relief Act 1601, levied by churchwardens and overseers for poor relief, work and apprenticeships — a different levy from tithe, but its rate books are another name-rich parish source.[^6]"
+   },
+   {
+    "type": "paragraph",
+    "text": "The Tithe Commutation Act 1836 converted tithes in kind into [tithe rentcharge](https://www.legislation.gov.uk/ukpga/Will4/6-7/71/contents).[^3][^1] The parish total rested on the average annual tithe value over the seven years to Christmas 1835, converted into fixed quantities of wheat, barley and oats — a third each at septennial average prices — and then apportioned plot by plot; the money payable each year fluctuated with rolling seven-year corn prices.[^5][^1] Agreement came first where the parties concurred; otherwise the Tithe Commissioners made an award.[^1] A tenant who paid the rentcharge could deduct it from rent under section 80 of the Act.[^3]"
    },
    {
     "type": "paragraph",
@@ -3819,10 +3819,6 @@
     "id": "reading-a-tithe-map",
     "level": 2,
     "text": "Reading a tithe map and apportionment"
-   },
-   {
-    "type": "paragraph",
-    "text": "Tithe maps show numbered plots and may show roads, waterways, buildings and boundaries, though scale and accuracy vary; the accompanying [apportionment](https://www.essexarchivesonline.co.uk/getpage.aspx?id=35) names the owner and occupier and gives acreage, land use and rentcharge for each plot, often with field names.[^1][^2] In some parishes they may show where an ancestor was living and who their neighbours were — where the house plot is numbered and its occupier named.[^1] Do not promise yourself an exact house in every parish: only land liable to tithes was depicted and numbered, so some homes and residents never appear.[^1]"
    },
    {
     "type": "figure",
@@ -3838,9 +3834,13 @@
      "sourceLabel": "Wikimedia Commons",
      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Westbury_Wiltshire_tithe_map,_1842_(part).jpg",
      "license": "Public domain",
-     "layout": "full",
+     "layout": "right",
      "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/westbury-wiltshire-tithe-map-1842-720.webp 720w"
     }
+   },
+   {
+    "type": "paragraph",
+    "text": "Tithe maps show numbered plots and may show roads, waterways, buildings and boundaries, though scale and accuracy vary; the accompanying [apportionment](https://www.essexarchivesonline.co.uk/getpage.aspx?id=35) names the owner and occupier and gives acreage, land use and rentcharge for each plot, often with field names.[^1][^2] In some parishes they may show where an ancestor was living and who their neighbours were — where the house plot is numbered and its occupier named.[^1] Do not promise yourself an exact house in every parish: only land liable to tithes was depicted and numbered, so some homes and residents never appear.[^1]"
    },
    {
     "type": "paragraph",
@@ -3851,14 +3851,6 @@
     "id": "hundreds-of-essex",
     "level": 2,
     "text": "The Hundreds of Essex"
-   },
-   {
-    "type": "paragraph",
-    "text": "A [Hundred](https://www.genuki.org.uk/big/eng/ESS/hundreds) was an ancient administrative division of a shire, sitting between parish and county, with its own court.[^7][^8] Hundreds are Anglo-Saxon in origin — the term is first recorded in the 10th-century laws of Edmund I — and in Essex the Domesday hundreds correspond closely to those used in later centuries; the tradition that Alfred created them is not proven.[^8][^7] Essex had nineteen Hundreds, and GENUKI and the Royal Commission inventory list which parishes belonged to each.[^9][^10]"
-   },
-   {
-    "type": "paragraph",
-    "text": "One traditional explanation of the name is an area supporting a hundred families; another is a hundred hides of land. Neither is proven — the _Oxford English Dictionary_ calls the origin 'exceedingly obscure'.[^7][^8] The name itself is the number word _hundred_ (Old English _hund_ + _-red_, 'reckoning'); its officer, the _hundredes ealdor_ ('elder of the hundred'), took his title from the district, not the other way round.[^7][^16]"
    },
    {
     "type": "figure",
@@ -3874,10 +3866,18 @@
      "sourceLabel": "Geograph Britain and Ireland / Wikimedia Commons",
      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Essex_Countryside_-_geograph.org.uk_-_2176521.jpg",
      "license": "CC BY-SA 2.0",
-     "layout": "full",
+     "layout": "left",
      "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/essex-countryside-720.webp 720w",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
     }
+   },
+   {
+    "type": "paragraph",
+    "text": "A [Hundred](https://www.genuki.org.uk/big/eng/ESS/hundreds) was an ancient administrative division of a shire, sitting between parish and county, with its own court.[^7][^8] Hundreds are Anglo-Saxon in origin — the term is first recorded in the 10th-century laws of Edmund I — and in Essex the Domesday hundreds correspond closely to those used in later centuries; the tradition that Alfred created them is not proven.[^8][^7] Essex had nineteen Hundreds, and GENUKI and the Royal Commission inventory list which parishes belonged to each.[^9][^10]"
+   },
+   {
+    "type": "paragraph",
+    "text": "One traditional explanation of the name is an area supporting a hundred families; another is a hundred hides of land. Neither is proven — the _Oxford English Dictionary_ calls the origin 'exceedingly obscure'.[^7][^8] The name itself is the number word _hundred_ (Old English _hund_ + _-red_, 'reckoning'); its officer, the _hundredes ealdor_ ('elder of the hundred'), took his title from the district, not the other way round.[^7][^16]"
    },
    {
     "type": "paragraph",
@@ -4271,7 +4271,7 @@
      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bradwell_on_Sea,_The_c7th_Saxon_Chapel_of_St._Peter_on_the_Wall_-_geograph.org.uk_-_7330482.jpg",
      "license": "CC BY-SA 2.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-     "layout": "full",
+     "layout": "left",
      "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-st-peter-on-the-wall-720.webp 720w"
     }
    },
@@ -4300,7 +4300,7 @@
      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Copford,_St._Michael_and_All_Angels_Church,_The_early_c12th_apse_and_its_wall_paintings_1_-_geograph.org.uk_-_5881454.jpg",
      "license": "CC BY-SA 2.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-     "layout": "full",
+     "layout": "right",
      "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-copford-apse-720.webp 720w"
     }
    },
@@ -4329,7 +4329,7 @@
      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cistercian_Tilty_Abbey_-_remains_of_east_wall_of_the_range.jpg",
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-     "layout": "full",
+     "layout": "left",
      "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-tilty-abbey-720.webp 720w"
     }
    },
@@ -4368,41 +4368,23 @@
     "text": "St Giles, Mountnessing"
    },
    {
-    "type": "figurePair",
-    "images": [
-     {
-      "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-st-giles-mountnessing-640.webp",
-      "width": 640,
-      "height": 424,
-      "alt": "St Giles Church, Mountnessing, with its timber belfry",
-      "title": "St Giles, Mountnessing",
-      "caption": "St Giles, Mountnessing, a parish church whose history is intertwined with the surrounding manors.",
-      "context": "Manorial records are an important trail for families connected with this church and its estates.",
-      "creator": "Glyn Baker",
-      "sourceLabel": "Wikimedia Commons — Glyn Baker, CC BY-SA 2.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:St_Giles_Mountnessing_-_geograph.org.uk_-_4465208.jpg",
-      "license": "CC BY-SA 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-      "layout": "full",
-      "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-st-giles-mountnessing-640.webp 640w"
-     },
-     {
-      "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-st-nicholas-ingrave-720.webp",
-      "width": 720,
-      "height": 477,
-      "alt": "St Nicholas Church, Ingrave, built in the 18th century",
-      "title": "St Nicholas, Ingrave",
-      "caption": "St Nicholas, Ingrave, built in 1734 and consecrated in 1736 after Ingrave and West Horndon parishes were united.",
-      "context": "Financed by the Catholic Petre family, the church kept fittings, including an early-16th-century font, from its medieval predecessors.",
-      "creator": "John Salmon",
-      "sourceLabel": "Wikimedia Commons — John Salmon, CC BY-SA 2.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:St_Nicholas,_Ingrave_-_geograph.org.uk_-_2657873.jpg",
-      "license": "CC BY-SA 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-      "layout": "full",
-      "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-st-nicholas-ingrave-720.webp 720w"
-     }
-    ]
+    "type": "figure",
+    "image": {
+     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-st-giles-mountnessing-640.webp",
+     "width": 640,
+     "height": 424,
+     "alt": "St Giles Church, Mountnessing, with its timber belfry",
+     "title": "St Giles, Mountnessing",
+     "caption": "St Giles, Mountnessing, a parish church whose history is intertwined with the surrounding manors.",
+     "context": "Manorial records are an important trail for families connected with this church and its estates.",
+     "creator": "Glyn Baker",
+     "sourceLabel": "Wikimedia Commons — Glyn Baker, CC BY-SA 2.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:St_Giles_Mountnessing_-_geograph.org.uk_-_4465208.jpg",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "layout": "right",
+     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-st-giles-mountnessing-640.webp 640w"
+    }
    },
    {
     "type": "paragraph",
@@ -4413,6 +4395,25 @@
     "id": "st-nicholas-ingrave",
     "level": 3,
     "text": "St Nicholas, Ingrave"
+   },
+   {
+    "type": "figure",
+    "image": {
+     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-st-nicholas-ingrave-720.webp",
+     "width": 720,
+     "height": 477,
+     "alt": "St Nicholas Church, Ingrave, built in the 18th century",
+     "title": "St Nicholas, Ingrave",
+     "caption": "St Nicholas, Ingrave, built in 1734 and consecrated in 1736 after Ingrave and West Horndon parishes were united.",
+     "context": "Financed by the Catholic Petre family, the church kept fittings, including an early-16th-century font, from its medieval predecessors.",
+     "creator": "John Salmon",
+     "sourceLabel": "Wikimedia Commons — John Salmon, CC BY-SA 2.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:St_Nicholas,_Ingrave_-_geograph.org.uk_-_2657873.jpg",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "layout": "left",
+     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-st-nicholas-ingrave-720.webp 720w"
+    }
    },
    {
     "type": "paragraph",
@@ -4439,7 +4440,7 @@
      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Church,_Thorndon_Park_-_geograph.org.uk_-_1209910.jpg",
      "license": "CC BY-SA 2.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-     "layout": "full",
+     "layout": "right",
      "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-petre-chapel-thorndon-425.webp 425w",
      "presentation": "portrait"
     }
@@ -4455,41 +4456,23 @@
     "text": "Little Waltham: from licence to chapel"
    },
    {
-    "type": "figurePair",
-    "images": [
-     {
-      "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-little-waltham-urc-640.webp",
-      "width": 640,
-      "height": 480,
-      "alt": "Little Waltham United Reformed Church",
-      "title": "Little Waltham United Reformed Church",
-      "caption": "Little Waltham’s chapel, built in the summer of 1803 for £800 and opened on 15 September that year.",
-      "context": "Formerly Congregational, its donor families’ surnames are a ready-made clue to the congregation’s local networks.",
-      "creator": "Robin Webster",
-      "sourceLabel": "Wikimedia Commons — Robin Webster, CC BY-SA 2.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Little_Waltham_United_Reformed_Church_-_geograph.org.uk_-_3295353.jpg",
-      "license": "CC BY-SA 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-      "layout": "full",
-      "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-little-waltham-urc-640.webp 640w"
-     },
-     {
-      "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-maldon-friends-meeting-house-720.webp",
-      "width": 720,
-      "height": 540,
-      "alt": "The red-brick Friends Meeting House at Maldon",
-      "title": "Maldon Friends Meeting House",
-      "caption": "Maldon Friends Meeting House on Butt Lane, built in 1820–21 for £1,233.",
-      "context": "It replaced the Friends’ first purpose-built meeting house of 1707, bought with a £4 plot in 1706.",
-      "creator": "Mike Faherty",
-      "sourceLabel": "Wikimedia Commons — Mike Faherty, CC BY-SA 2.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maldon,_meeting_house_-_geograph.org.uk_-_1863672.jpg",
-      "license": "CC BY-SA 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-      "layout": "full",
-      "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-maldon-friends-meeting-house-720.webp 720w"
-     }
-    ]
+    "type": "figure",
+    "image": {
+     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-little-waltham-urc-640.webp",
+     "width": 640,
+     "height": 480,
+     "alt": "Little Waltham United Reformed Church",
+     "title": "Little Waltham United Reformed Church",
+     "caption": "Little Waltham’s chapel, built in the summer of 1803 for £800 and opened on 15 September that year.",
+     "context": "Formerly Congregational, its donor families’ surnames are a ready-made clue to the congregation’s local networks.",
+     "creator": "Robin Webster",
+     "sourceLabel": "Wikimedia Commons — Robin Webster, CC BY-SA 2.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Little_Waltham_United_Reformed_Church_-_geograph.org.uk_-_3295353.jpg",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "layout": "left",
+     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-little-waltham-urc-640.webp 640w"
+    }
    },
    {
     "type": "paragraph",
@@ -4502,6 +4485,24 @@
     "text": "Eld Lane, Colchester: where the young Spurgeon worshipped"
    },
    {
+    "type": "figure",
+    "image": {
+     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-eld-lane-colchester-720.webp",
+     "width": 720,
+     "height": 435,
+     "alt": "Colchester Baptist Church on Eld Lane, a stucco-fronted chapel seen straight on",
+     "title": "Colchester Baptist Church, Eld Lane",
+     "caption": "The present Eld Lane chapel in Colchester, built in 1834 on a site the Baptist congregation acquired in 1711. The young Charles Spurgeon worshipped here in January 1850; he was baptised that May in the River Lark at Isleham, not at Eld Lane.",
+     "creator": "ECetc Church Photos",
+     "sourceLabel": "Wikimedia Commons — ECetc Church Photos, CC BY 4.0 (cropped and resized)",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Colchester_Baptist_Church.jpg",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "layout": "right",
+     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-eld-lane-colchester-480.webp 480w, https://public-media.essexfr.org/media/staging/astro-public/learning/worship-eld-lane-colchester-720.webp 720w"
+    }
+   },
+   {
     "type": "paragraph",
     "text": "Colchester’s Baptist congregation traces its origins to a meeting house registered in 1690, acquired its Eld Lane site in 1711, and built the present chapel in 1834.[^26][^27] In January 1850 the young [Charles Spurgeon](https://chspurgeon.com/articles/ch-spurgeons-baptism-remembered), newly converted at the Artillery Street Primitive Methodist chapel, worshipped at Eld Lane that month; he was **baptised as a believer on 3 May 1850 in the River Lark at Isleham**, not at Eld Lane.[^27][^28] The distinction matters: a famous name attached to a building is a clue to check, not a fact to repeat."
    },
@@ -4510,6 +4511,25 @@
     "id": "maldon-friends",
     "level": 3,
     "text": "Maldon Friends Meeting House"
+   },
+   {
+    "type": "figure",
+    "image": {
+     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-maldon-friends-meeting-house-720.webp",
+     "width": 720,
+     "height": 540,
+     "alt": "The red-brick Friends Meeting House at Maldon",
+     "title": "Maldon Friends Meeting House",
+     "caption": "Maldon Friends Meeting House on Butt Lane, built in 1820–21 for £1,233.",
+     "context": "It replaced the Friends’ first purpose-built meeting house of 1707, bought with a £4 plot in 1706.",
+     "creator": "Mike Faherty",
+     "sourceLabel": "Wikimedia Commons — Mike Faherty, CC BY-SA 2.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maldon,_meeting_house_-_geograph.org.uk_-_1863672.jpg",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "layout": "left",
+     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-maldon-friends-meeting-house-720.webp 720w"
+    }
    },
    {
     "type": "paragraph",
@@ -4601,7 +4621,7 @@
     "Unresolved family research: the claim that families connected to the Wood line were congregants at Little Waltham is attributed and flagged in the text; no Wood surname appears in the church history’s donor list, so a marriage or register source is needed.",
     "Unresolved: St Giles, Mountnessing manorial and Thoby Priory links, and any recusancy or Nonconformity connections of its estates, are presented as family/local research until Victoria County History, Leach (2018) or archive references are supplied.",
     "Qualified in the text: Laurence Washington’s later living at Little Braxted is tradition with thin evidence; Spurgeon’s exact January 1850 evening at Eld Lane is dated differently by sources, so only the month is stated; Bocking’s meeting house is dated by its 1707 erection, with no earlier origin claimed.",
-    "Images: no photograph embedded in the original draft is used, because rights were not proven (including the Benjamin Wood photographs and a Historic England Archive image). Every image here is a licence-proven Wikimedia Commons file, credited in its details. No licence-proven image of Eld Lane was found, so that case study is unillustrated."
+    "Images: no photograph embedded in the original draft is used, because rights were not proven (including the Benjamin Wood photographs and a Historic England Archive image). Every image here is a licence-proven Wikimedia Commons file, credited in its details. The Eld Lane case study is illustrated with a CC BY 4.0 Wikimedia Commons photograph by ECetc Church Photos, cropped and resized."
    ]
   },
   "references": [
@@ -5187,43 +5207,6 @@
     "text": "Nearly every county has a public house claiming to be its oldest inn. Excluding claims based solely on the [Domesday Book](https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/domesday-book) — the 1086 survey rarely names inns — several Essex candidates emerge, bearing in mind that any search for the oldest pub can be systematic but never entirely exhaustive.[^29] The key is to separate three different dates: **building date ≠ inn date ≠ licence date**."
    },
    {
-    "type": "figurePair",
-    "images": [
-     {
-      "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/pubs-blue-boar-maldon-720.webp",
-      "width": 720,
-      "height": 540,
-      "alt": "The Blue Boar Hotel in Maldon",
-      "title": "The Blue Boar Hotel, Maldon",
-      "caption": "The Blue Boar, Maldon — late-14th-century fabric, converted into an inn in the 1530s.",
-      "context": "John Church converted the complex and took the de Vere badge for its sign.",
-      "creator": "Derek Voller",
-      "sourceLabel": "Wikimedia Commons — Derek Voller, CC BY-SA 2.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Blue_Boar_Hotel,_Maldon,_Essex_-_geograph.org.uk_-_2355476.jpg",
-      "license": "CC BY-SA 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-      "layout": "full",
-      "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/pubs-blue-boar-maldon-720.webp 720w"
-     },
-     {
-      "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/pubs-chapel-inn-coggeshall-640.webp",
-      "width": 640,
-      "height": 480,
-      "alt": "The Chapel Inn at Coggeshall",
-      "title": "The Chapel Inn, Coggeshall",
-      "caption": "The Chapel Inn, Coggeshall, a late-14th-century house; its claimed early licence has not been traced.",
-      "context": "The date 1256 belongs to Coggeshall’s market and chapel, not to a drinking house.",
-      "creator": "Robin Webster",
-      "sourceLabel": "Wikimedia Commons — Robin Webster, CC BY-SA 2.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Chapel_Inn,_Coggeshall_-_geograph.org.uk_-_4362833.jpg",
-      "license": "CC BY-SA 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-      "layout": "full",
-      "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/pubs-chapel-inn-coggeshall-640.webp 640w"
-     }
-    ]
-   },
-   {
     "type": "table",
     "table": {
      "caption": "Three oldest-pub candidates: what the dates actually prove",
@@ -5267,8 +5250,46 @@
     }
    },
    {
+    "type": "figure",
+    "image": {
+     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/pubs-blue-boar-maldon-720.webp",
+     "width": 720,
+     "height": 540,
+     "alt": "The Blue Boar Hotel in Maldon",
+     "title": "The Blue Boar Hotel, Maldon",
+     "caption": "The Blue Boar, Maldon — late-14th-century fabric, converted into an inn in the 1530s.",
+     "context": "John Church converted the complex and took the de Vere badge for its sign.",
+     "creator": "Derek Voller",
+     "sourceLabel": "Wikimedia Commons — Derek Voller, CC BY-SA 2.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Blue_Boar_Hotel,_Maldon,_Essex_-_geograph.org.uk_-_2355476.jpg",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "layout": "left",
+     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/pubs-blue-boar-maldon-720.webp 720w"
+    }
+   },
+   {
     "type": "paragraph",
     "text": "Promotional material claims a construction date of 1408 for the Woolpack at [Coggeshall](https://coggeshallmuseum.org/woolpack-inn/), but its timber frame is 15th-century, it was a merchant’s house and then, from 1665, ejected minister Thomas Lowrey’s home and Nonconformist meeting place, and it became a licensed inn only in 1708.[^6][^7][^8][^14] The Chapel Inn in the same town claims a licence of 1554, but no licence record has been traced; 1256 belongs to the market and its chapel, and the building itself is a late-14th-century house.[^9][^10] The Blue Boar at [Maldon](https://midessexquakers.org.uk/meeting-house-history/) has late-14th-century fabric, but it became an inn only in the 1530s, when John Church converted the complex and took the de Vere badge for its sign.[^11][^12][^13] On present evidence there is **no absolute winner** — only different kinds of old."
+   },
+   {
+    "type": "figure",
+    "image": {
+     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/pubs-chapel-inn-coggeshall-640.webp",
+     "width": 640,
+     "height": 480,
+     "alt": "The Chapel Inn at Coggeshall",
+     "title": "The Chapel Inn, Coggeshall",
+     "caption": "The Chapel Inn, Coggeshall, a late-14th-century house; its claimed early licence has not been traced.",
+     "context": "The date 1256 belongs to Coggeshall’s market and chapel, not to a drinking house.",
+     "creator": "Robin Webster",
+     "sourceLabel": "Wikimedia Commons — Robin Webster, CC BY-SA 2.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Chapel_Inn,_Coggeshall_-_geograph.org.uk_-_4362833.jpg",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "layout": "right",
+     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/pubs-chapel-inn-coggeshall-640.webp 640w"
+    }
    },
    {
     "type": "paragraph",
@@ -5352,7 +5373,7 @@
      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_George_and_Dragon,_Mountnessing_-_geograph.org.uk_-_418419.jpg",
      "license": "CC BY-SA 2.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-     "layout": "full",
+     "layout": "left",
      "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/pubs-george-and-dragon-mountnessing-640.webp 640w"
     }
    },
@@ -5385,7 +5406,7 @@
      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%27The_Griffin%27_inn,_at_the_heart_of_Danbury_village_-_geograph.org.uk_-_732673.jpg",
      "license": "CC BY-SA 2.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-     "layout": "full",
+     "layout": "right",
      "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/pubs-griffin-danbury-640.webp 640w"
     }
    },
@@ -5418,7 +5439,7 @@
      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Chequers_Inn,_Roxwell_-_geograph.org.uk_-_4610350.jpg",
      "license": "CC BY-SA 2.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-     "layout": "full",
+     "layout": "left",
      "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/pubs-chequers-roxwell-720.webp 720w"
     }
    },
@@ -5943,10 +5964,6 @@
     "text": "A map of Essex before 1832"
    },
    {
-    "type": "paragraph",
-    "text": "That pre-1832 date is the point. Before civil registration began in 1837, the [parish registers](https://www.essexrecordoffice.co.uk/research/essex-archives-online/) of baptisms, marriages and burials are the backbone of family history, and the Atlas tells you, parish by parish, where the original registers and their copies were held, with registration-district and census information alongside.[^1][^2] The publisher describes a detailed topographical map and a parish map for each county, followed by details of the registers and indexes available for each parish and where they can be located.[^2] Treat whereabouts as a starting point: the index reflects deposits as at 2003, so confirm the current holder before travelling.[^1]"
-   },
-   {
     "type": "figure",
     "image": {
      "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/speed-essex-1610-720.webp",
@@ -5960,9 +5977,13 @@
      "sourceLabel": "Wikimedia Commons",
      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Speed_-_Map_of_Essex_-_1610_-_001.jpg",
      "license": "Public domain",
-     "layout": "full",
+     "layout": "left",
      "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/speed-essex-1610-720.webp 720w"
     }
+   },
+   {
+    "type": "paragraph",
+    "text": "That pre-1832 date is the point. Before civil registration began in 1837, the [parish registers](https://www.essexrecordoffice.co.uk/research/essex-archives-online/) of baptisms, marriages and burials are the backbone of family history, and the Atlas tells you, parish by parish, where the original registers and their copies were held, with registration-district and census information alongside.[^1][^2] The publisher describes a detailed topographical map and a parish map for each county, followed by details of the registers and indexes available for each parish and where they can be located.[^2] Treat whereabouts as a starting point: the index reflects deposits as at 2003, so confirm the current holder before travelling.[^1]"
    },
    {
     "type": "paragraph",
@@ -6022,10 +6043,6 @@
     }
    },
    {
-    "type": "paragraph",
-    "text": "The historic county was larger than today's administrative county — it included the five east London boroughs transferred in 1965, three parishes now in Cambridgeshire, and (for council purposes) Southend-on-Sea and Thurrock.[^14] A postal address can also mislead: places long addressed as 'Essex' were not necessarily in the historic county.[^6] When a census, directory or envelope says 'Essex', ask which Essex the writer meant."
-   },
-   {
     "type": "figure",
     "image": {
      "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/essex-uk-locator-map-2010-720.webp",
@@ -6039,11 +6056,14 @@
      "sourceLabel": "Wikimedia Commons",
      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Essex_UK_locator_map_2010.svg",
      "license": "CC BY-SA 3.0",
-     "layout": "full",
+     "layout": "right",
      "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/essex-uk-locator-map-2010-720.webp 720w",
-     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-     "presentation": "portrait"
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
     }
+   },
+   {
+    "type": "paragraph",
+    "text": "The historic county was larger than today's administrative county — it included the five east London boroughs transferred in 1965, three parishes now in Cambridgeshire, and (for council purposes) Southend-on-Sea and Thurrock.[^14] A postal address can also mislead: places long addressed as 'Essex' were not necessarily in the historic county.[^6] When a census, directory or envelope says 'Essex', ask which Essex the writer meant."
    },
    {
     "type": "heading",
@@ -6070,10 +6090,6 @@
     "text": "Where the records are now"
    },
    {
-    "type": "paragraph",
-    "text": "Parish registers usually stayed with the diocesan or county archive, but other records follow their own courts and authorities — wills, nonconformist registers and civil registration must be sought elsewhere.[^18] For the former-Essex boroughs, images of the deposited registers for all five — Barking and Dagenham, Havering, Newham, Redbridge and Waltham Forest — are available through Essex Archives Online, which holds 590,000 images of Church of England parish registers from Essex and north-east London.[^14][^15] But originals are split: Chingford, Leyton, Leytonstone and Walthamstow are held by Waltham Forest Archives, and Barking's 1558–1812 baptism and burial registers at Valence House; some later registers remain with parishes, so check the parish list.[^14][^16][^17]"
-   },
-   {
     "type": "figure",
     "image": {
      "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/essex-record-office-chelmsford-720.webp",
@@ -6087,10 +6103,14 @@
      "sourceLabel": "Geograph Britain and Ireland / Wikimedia Commons",
      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Essex_Record_Office,_Chelmsford_-_geograph.org.uk_-_5672499.jpg",
      "license": "CC BY-SA 2.0",
-     "layout": "full",
+     "layout": "left",
      "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/essex-record-office-chelmsford-720.webp 720w",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
     }
+   },
+   {
+    "type": "paragraph",
+    "text": "Parish registers usually stayed with the diocesan or county archive, but other records follow their own courts and authorities — wills, nonconformist registers and civil registration must be sought elsewhere.[^18] For the former-Essex boroughs, images of the deposited registers for all five — Barking and Dagenham, Havering, Newham, Redbridge and Waltham Forest — are available through Essex Archives Online, which holds 590,000 images of Church of England parish registers from Essex and north-east London.[^14][^15] But originals are split: Chingford, Leyton, Leytonstone and Walthamstow are held by Waltham Forest Archives, and Barking's 1558–1812 baptism and burial registers at Valence House; some later registers remain with parishes, so check the parish list.[^14][^16][^17]"
    },
    {
     "type": "paragraph",

@@ -662,3 +662,39 @@ test('Research Strategies labels: Places + About Ancestors cards and article hea
     expect(overflow, slug).toBeLessThanOrEqual(1)
   }
 })
+
+test('magazine layout: 6 Research Strategies articles alternate floated figures beside text', async ({ page }) => {
+  const slugs = [
+    'stories-of-wood-families-before-1852', 'trades-land-and-economics',
+    'land-records', 'places-of-worship-in-essex',
+    'why-public-houses-matter-to-family-historians',
+    'phillimore-atlas-and-the-borders-of-essex',
+  ]
+  for (const slug of slugs) {
+    await page.goto(`/learning/${slug}/`)
+    const data = await page.evaluate(() => {
+      const column = document.querySelector('.article-body')!.getBoundingClientRect()
+      const figs = [...document.querySelectorAll('.article-body .fig')].map((f) => {
+        const r = f.getBoundingClientRect()
+        return {
+          cls: f.className,
+          widthRatio: r.width / column.width,
+          float: getComputedStyle(f).float,
+        }
+      })
+      return { figs, viewport: window.innerWidth }
+    })
+    expect(data.figs.length, slug).toBeGreaterThan(0)
+    data.figs.forEach((f, i) => {
+      expect(f.cls, `${slug} fig ${i}`).toContain(i % 2 === 0 ? 'fig-left' : 'fig-right')
+      expect(f.cls, `${slug} fig ${i}`).not.toContain('fig-full')
+      if (data.viewport > 760) {
+        expect(f.float, `${slug} fig ${i}`).toBe(i % 2 === 0 ? 'left' : 'right')
+        expect(f.widthRatio, `${slug} fig ${i}`).toBeLessThan(0.55)
+        expect(f.widthRatio, `${slug} fig ${i}`).toBeGreaterThan(0.25)
+      } else {
+        expect(f.float, `${slug} fig ${i}`).toBe('none')
+      }
+    })
+  }
+})

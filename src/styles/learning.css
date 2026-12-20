@@ -69,8 +69,23 @@ sup.cite a{text-decoration:none}
 .fig-details-source a{font-weight:600;font-style:italic;color:#991a2f;text-decoration:underline;text-underline-offset:2px}
 .fig-details-license{margin:4px 0 0;font-size:12px;color:#514b40}
 .fig-details-license a{text-decoration:underline}
-.fig-left{float:left;width:min(340px,46%);margin:6px 26px 18px 0}
-.fig-right{float:right;width:min(340px,46%);margin:6px 0 18px 26px}
+/* Magazine layout (Michael 2026-12-20): in-body figures float beside the
+   paragraph they illustrate, alternating left/right, never clustered.
+   Landscape ~45% of the 752px column; portrait narrower so a tall image
+   does not tower over its paragraph. Headings clear floats; each article
+   section contains its floats. */
+.fig-left{float:left;width:min(340px,46%);margin:6px 28px 18px 0}
+.fig-right{float:right;width:min(340px,46%);margin:6px 0 18px 28px}
+.fig-left.fig-portrait,.fig-right.fig-portrait{width:min(270px,37%)}
+.fig-portrait .fig-wrap{width:fit-content;margin:0 auto}
+.fig-left.fig-portrait .fig-frame img,.fig-right.fig-portrait .fig-frame img{max-height:380px}
+.fig-left .fig-overlay-title,.fig-right .fig-overlay-title{font-size:15px;white-space:normal;line-height:1.25;text-wrap:balance}
+.article-h2,.article-h3{clear:both}
+.article-body::after{content:"";display:block;clear:both}
+@media(min-width:761px) and (max-width:1100px){
+  .fig-left,.fig-right{width:42%}
+  .fig-left.fig-portrait,.fig-right.fig-portrait{width:34%}
+}
 .fig-pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0}
 .fig-pair .fig{margin:0}
 .fig-pair .fig-frame img{aspect-ratio:4/5;object-fit:cover}
@@ -94,7 +109,8 @@ sup.cite a{text-decoration:none}
 .bio-dates{color:var(--gray);font-weight:400;font-size:15px}
 .bio p{font-size:15.5px;line-height:1.62;margin:0}
 .table-fig,.pie-fig{margin:24px 0;clear:both}
-.table-caption{font-weight:700;font-size:16px;margin-bottom:12px}
+/* display:block defeats Tailwind's .table-caption utility (display:table-caption), which squeezed captions to ~100px */
+.table-caption{display:block;width:100%;font-weight:700;font-size:16px;margin-bottom:12px}
 .table-caption span{font-weight:400;color:var(--gray)}
 .table-scroll{overflow-x:auto;border:1px solid rgba(29,29,31,.1);border-radius:14px;background:#fff}
 .table-scroll:focus-visible{outline:2px solid var(--red);outline-offset:2px}
@@ -169,7 +185,8 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
   .article-head h1{font-size:clamp(29px,8.4vw,36px);line-height:1.14}
   .article-body{font-size:16.5px}
   .article-body p.lede{font-size:18px}
-  .fig-left,.fig-right{float:none;width:min(420px,100%);margin:24px auto}
+  .fig-left,.fig-right,.fig-left.fig-portrait,.fig-right.fig-portrait{float:none;width:min(420px,100%);margin:24px auto}
+  .fig-portrait .fig-frame img{max-height:420px}
   .fig-pair{grid-template-columns:1fr 1fr;gap:12px}
   .wide-pair{grid-template-columns:1fr}
   .bio{flex-direction:column;gap:14px;padding:18px}
