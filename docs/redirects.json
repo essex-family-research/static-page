@@ -1,0 +1,114 @@
+{
+ "version": 1,
+ "note": "Cutover redirect map for Learning articles. NOT applied to production. Apply as 301s on essexfr.org when the Astro pages replace the old Learning sections (parallel/copy-first migration).",
+ "generatedFrom": "src/data/learning/articles.json (oldPath per article)",
+ "redirects": [
+  {
+   "from": "/learning-library-of-nonconformity/explore-nonconformity-in-essex",
+   "to": "/learning/explore-nonconformity-in-essex/",
+   "status": 301,
+   "title": "Explore Nonconformity in Essex"
+  },
+  {
+   "from": "/posts/acts-of-parliament",
+   "to": "/learning/acts-of-parliament/",
+   "status": 301,
+   "title": "Acts of Parliament"
+  },
+  {
+   "from": "/learning-library-of-nonconformity/catholic-history",
+   "to": "/learning/catholic-history/",
+   "status": 301,
+   "title": "Catholic History in Essex"
+  },
+  {
+   "from": "/learning-library-of-nonconformity/catholic-parishes",
+   "to": "/learning/catholic-parishes/",
+   "status": 301,
+   "title": "Catholic Parishes of Essex"
+  },
+  {
+   "from": "/learning-library-of-nonconformity/petre-family",
+   "to": "/learning/petre-family/",
+   "status": 301,
+   "title": "Petre Family"
+  },
+  {
+   "from": "/learning-library-of-nonconformity/protestant-tradition",
+   "to": "/learning/protestant-tradition/",
+   "status": 301,
+   "title": "Protestant Tradition in Essex"
+  },
+  {
+   "from": "/learning-library-of-nonconformity/protestant-parishes",
+   "to": "/learning/protestant-parishes/",
+   "status": 301,
+   "title": "Protestant Parishes of Essex"
+  },
+  {
+   "from": "/learning-research-strategies/dissenting-voices",
+   "to": "/learning/dissenting-voices/",
+   "status": 301,
+   "title": "Dissenting Voices"
+  },
+  {
+   "from": "/learning-research-strategies/church-attendance-and-its-social-network",
+   "to": "/learning/church-attendance-and-its-social-network/",
+   "status": 301,
+   "title": "Church Attendance and Its Social Network"
+  },
+  {
+   "from": "/learning-surnames/geography-of-the-wood-surname",
+   "to": "/learning/geography-of-the-wood-surname/",
+   "status": 301,
+   "title": "Geography of the Wood Surname"
+  },
+  {
+   "from": "/learning-surnames/wood-honorable-mention",
+   "to": "/learning/wood-honorable-mention/",
+   "status": 301,
+   "title": "Wood Honorable Mention"
+  },
+  {
+   "from": "/learning-surnames/history-of-the-wood-name",
+   "to": "/learning/history-of-the-wood-name/",
+   "status": 301,
+   "title": "History of the Wood Name"
+  },
+  {
+   "from": "/learning-surnames/geography-of-the-wiffen-surname",
+   "to": "/learning/geography-of-the-wiffen-surname/",
+   "status": 301,
+   "title": "Geography of the Wiffen Surname"
+  },
+  {
+   "from": "/learning-surnames/history-of-the-wiffen-name",
+   "to": "/learning/history-of-the-wiffen-name/",
+   "status": 301,
+   "title": "History of the Wiffen Name"
+  },
+  {
+   "from": "/learning-surnames/honorable-mention",
+   "to": "/learning/honorable-mention/",
+   "status": 301,
+   "title": "Honorable Mention"
+  }
+ ],
+ "sectionRedirects": [
+  {
+   "from": "/learning-library-of-nonconformity",
+   "to": "/learning/",
+   "status": 301
+  },
+  {
+   "from": "/learning-research-strategies",
+   "to": "/learning/",
+   "status": 301
+  },
+  {
+   "from": "/learning-surnames",
+   "to": "/learning/",
+   "status": 301
+  }
+ ]
+}

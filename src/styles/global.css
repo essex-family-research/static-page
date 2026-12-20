@@ -135,3 +135,4 @@ section.dark-cta .sub{color:rgba(255,255,255,.88)}
   .hero-photo{display:block;width:15vw;right:-5vw;bottom:184px;border-radius:10px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.js .anim.in .ch{opacity:1}}
+

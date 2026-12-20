@@ -1,0 +1,44 @@
+---
+import type { CatalogImage } from '../data/learning'
+const { image, eager = false } = Astro.props as { image: CatalogImage; eager?: boolean }
+const cls = [
+  'fig',
+  image.layout === 'left' ? 'fig-left' : image.layout === 'right' ? 'fig-right' : 'fig-full',
+  image.presentation === 'portrait' ? 'fig-portrait' : '',
+].join(' ')
+const sizes = image.layout === 'left' || image.layout === 'right'
+  ? '(max-width: 760px) 62vw, 340px'
+  : '(max-width: 760px) 92vw, 760px'
+---
+<figure class={cls}>
+  {image.src && (
+    <img
+      src={image.src}
+      srcset={image.srcset}
+      sizes={sizes}
+      alt={image.alt}
+      width={image.width}
+      height={image.height}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+      style={image.objectPosition ? `object-position:${image.objectPosition}` : undefined}
+    />
+  )}
+  <figcaption>
+    <span class="fig-title">{image.title}</span>
+    {image.dateLabel && <span class="fig-date"> · {image.dateLabel}</span>}
+    {image.caption && <span class="fig-caption">{image.caption}</span>}
+    {image.context && <span class="fig-context">{image.context}</span>}
+    {(image.sourceLabel || image.creator || image.license) && (
+      <span class="fig-source">
+        {image.creator && <>{image.creator} · </>}
+        {image.sourceLabel && (image.sourceUrl
+          ? <a href={image.sourceUrl} target="_blank" rel="noopener noreferrer">{image.sourceLabel}</a>
+          : image.sourceLabel)}
+        {image.license && <> · {image.licenseUrl
+          ? <a href={image.licenseUrl} target="_blank" rel="noopener noreferrer">{image.license}</a>
+          : image.license}</>}
+      </span>
+    )}
+  </figcaption>
+</figure>

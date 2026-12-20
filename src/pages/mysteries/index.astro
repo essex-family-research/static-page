@@ -1,0 +1,167 @@
+---
+import Base from '../../layouts/Base.astro'
+import '../../styles/learning.css'
+import AnimTitle from '../../components/AnimTitle.astro'
+import mysteriesJson from '../../data/mysteries.json'
+
+// Content: mysteriesPageDefaults from the old site
+// (src/app/(frontend)/mysteries/_data.ts). The Payload CMS global that can
+// override these defaults is behind Cloudflare Access and was not exported;
+// _cms.ts normalization falls back to exactly these defaults.
+interface Photo { src: string; alt: string; credit: string; photoUrl: string }
+const m = mysteriesJson as any
+const heroTitle = `${m.hero.titlePrefix}\n${m.hero.titleEmphasis}${m.hero.titleSuffix}`
+---
+<Base
+  title="Mysteries — Essex Family Research"
+  description={m.hero.body}
+  canonical="https://essexfr.org/mysteries/"
+  ogImage={m.hero.image.src}
+  ogImageAlt={m.hero.image.alt}
+>
+  <section class="page-hero reveal in">
+    <div class="kicker">{m.hero.eyebrow}</div>
+    <AnimTitle as="h1" variant="blur" text={heroTitle} />
+    <p class="sub">{m.hero.body}</p>
+    <div class="links"><a href={m.hero.ctaHref}>{m.hero.ctaLabel} ›</a></div>
+    <figure class="wide-fig">
+      <img src={m.hero.image.src} alt={m.hero.image.alt} loading="eager" decoding="async" />
+      <figcaption>{m.hero.image.alt} · Photo: <a href={m.hero.image.photoUrl} target="_blank" rel="noopener noreferrer">{m.hero.image.credit}</a></figcaption>
+    </figure>
+    <p class="stat-line"><strong>{m.hero.statValue}</strong> {m.hero.statLabel}</p>
+  </section>
+
+  <section class="reveal quote-band">
+    <blockquote>{m.introBand.quote}</blockquote>
+    <p class="sub">{m.introBand.body}</p>
+  </section>
+
+  <section class="reveal split-section">
+    <div class="split-text">
+      <div class="kicker">{m.evidenceMethod.eyebrow}</div>
+      <AnimTitle variant="rise" text={m.evidenceMethod.title} />
+      {m.evidenceMethod.paragraphs.map((p: string) => <p class="body-copy">{p}</p>)}
+      <ul class="chip-list">{m.evidenceMethod.evidenceTypes.map((t: string) => <li>{t}</li>)}</ul>
+    </div>
+    <figure class="split-fig">
+      <img src={m.evidenceMethod.image.src} alt={m.evidenceMethod.image.alt} loading="lazy" decoding="async" />
+      <figcaption>{m.evidenceMethod.imageCaption} · Photo: <a href={m.evidenceMethod.image.photoUrl} target="_blank" rel="noopener noreferrer">{m.evidenceMethod.image.credit}</a></figcaption>
+    </figure>
+  </section>
+
+  <section class="reveal alt">
+    <div class="kicker">{m.ringProject.eyebrow}</div>
+    <AnimTitle variant="sides" text={m.ringProject.title} />
+    <p class="sub">{m.ringProject.body}</p>
+    <div class="fig-pair wide-pair">
+      <figure class="fig fig-full">
+        <img src={m.ringProject.primaryImage.src} alt={m.ringProject.primaryImage.alt} loading="lazy" decoding="async" />
+        <figcaption><span class="fig-title">{m.ringProject.primaryCaption}</span>
+          <span class="fig-source">Photo: <a href={m.ringProject.primaryImage.photoUrl} target="_blank" rel="noopener noreferrer">{m.ringProject.primaryImage.credit}</a></span></figcaption>
+      </figure>
+      <figure class="fig fig-full">
+        <img src={m.ringProject.secondaryImage.src} alt={m.ringProject.secondaryImage.alt} loading="lazy" decoding="async" />
+        <figcaption><span class="fig-title">{m.ringProject.secondaryCaption}</span>
+          <span class="fig-source">Photo: <a href={m.ringProject.secondaryImage.photoUrl} target="_blank" rel="noopener noreferrer">{m.ringProject.secondaryImage.credit}</a></span></figcaption>
+      </figure>
+    </div>
+    <div class="cards">
+      {m.ringProject.reports.map((r: any) => (
+        <div class="card"><span class="tag">{r.number} ring</span><h4>{r.title}</h4><p>{r.body}</p></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="kicker">{m.coreDistricts.eyebrow}</div>
+    <AnimTitle variant="flip" text={m.coreDistricts.title} />
+    {m.coreDistricts.paragraphs.map((p: string) => <p class="sub body-sub">{p}</p>)}
+    <div class="district-grid">
+      {m.coreDistricts.districts.map((d: any) => (
+        <div class="district"><strong>{d.name}</strong><span>{d.note}</span></div>
+      ))}
+    </div>
+    <div class="stat-grid">
+      {m.coreDistricts.stats.map((s: any) => (
+        <div class="stat"><strong>{s.value}</strong><span>{s.desc}</span></div>
+      ))}
+    </div>
+    <div class="fig-pair wide-pair">
+      {[m.coreDistricts.primaryImage, m.coreDistricts.secondaryImage].map((img: Photo) => (
+        <figure class="fig fig-full">
+          <img src={img.src} alt={img.alt} loading="lazy" decoding="async" />
+          <figcaption><span class="fig-title">{img.alt}</span>
+            <span class="fig-source">Photo: <a href={img.photoUrl} target="_blank" rel="noopener noreferrer">{img.credit}</a></span></figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <section class="reveal alt">
+    <div class="kicker">{m.generations.eyebrow}</div>
+    <AnimTitle variant="rise" text={m.generations.title} />
+    <p class="sub">{m.generations.body}</p>
+    <div class="cards gen-cards">
+      {m.generations.items.map((g: any) => (
+        <div class="card gen-card">
+          <span class="tag">{g.label}</span>
+          <h4>{g.name}</h4>
+          <p class="gen-years">{g.years}</p>
+          <ul>{g.facts.map((f: string) => <li>{f}</li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="reveal" id="mysteries">
+    <div class="kicker">{m.openCases.eyebrow}</div>
+    <AnimTitle variant="blur" text={m.openCases.title} />
+    <p class="sub">{m.openCases.body}</p>
+    <div class="case-list">
+      {m.openCases.items.map((c: any) => (
+        <article class={`case ${c.wide ? 'case-wide' : ''}`}>
+          <img src={c.image.src} alt={c.image.alt} loading="lazy" decoding="async" />
+          <div class="case-body">
+            <span class="tag">{c.tag}</span>
+            <h3>{c.title}</h3>
+            <p>{c.body}</p>
+            <ul class="clues">{c.clues.map((clue: string) => <li>{clue}</li>)}</ul>
+            <p class="fig-source">Photo: <a href={c.image.photoUrl} target="_blank" rel="noopener noreferrer">{c.image.credit}</a></p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="reveal dark-cta">
+    <div class="kicker">{m.littleBlackBook.eyebrow}</div>
+    <AnimTitle variant="sides" text={m.littleBlackBook.title} />
+    {m.littleBlackBook.paragraphs.map((p: string) => <p class="sub body-sub">{p}</p>)}
+    <blockquote class="lbb-quote">
+      {m.littleBlackBook.quote}
+      <footer>— {m.littleBlackBook.author}, {m.littleBlackBook.authorRole}</footer>
+    </blockquote>
+    <div class="links"><a class="cta-btn" href="https://essexfr.org/contact">Contact us</a></div>
+  </section>
+
+  <section class="reveal">
+    <div class="kicker">{m.downloads.eyebrow}</div>
+    <AnimTitle variant="flip" text={m.downloads.title} />
+    <p class="sub">{m.downloads.body}</p>
+    <div class="cards">
+      {m.downloads.items.map((d: any) => (
+        <div class="card">
+          <span class="tag">{d.free ? 'Free' : 'Research Partner'}</span>
+          <h4>{d.title}</h4>
+          <p>{d.body}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="reveal alt">
+    <AnimTitle variant="rise" text={m.cta.title} />
+    <p class="sub">{m.cta.body}</p>
+    <div class="links"><a class="cta-btn" href={`https://essexfr.org${m.cta.href}`}>{m.cta.label}</a></div>
+  </section>
+</Base>

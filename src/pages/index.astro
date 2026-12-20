@@ -12,8 +12,8 @@ const mostViewed = [
 const tiles = [
   { id: 'maps', cls: 'tile dark reveal', title: 'Maps', variant: 'flip', text: 'Every parish. Every boundary. One living archive.', href: 'https://essexfr.org/maps', cta: 'Explore the maps ›' },
   { id: 'wills', cls: 'tile reveal', title: 'Wills', variant: 'rise', text: 'Last wishes, first clues. Read what they left behind.', href: 'https://essexfr.org/wills', cta: 'Read the wills ›' },
-  { id: 'learning', cls: 'tile reveal', title: 'Learning', variant: 'sides', text: 'Guides that turn records into understanding.', href: 'https://essexfr.org/#learning', cta: 'Start learning ›' },
-  { id: 'mysteries', cls: 'tile red reveal', title: 'Mysteries', variant: 'blur', text: 'Unsolved stories from the archive, waiting for a researcher.', href: 'https://essexfr.org/mysteries', cta: 'Open a case ›' },
+  { id: 'learning', cls: 'tile reveal', title: 'Learning', variant: 'sides', text: 'Guides that turn records into understanding.', href: '/learning/', cta: 'Start learning ›' },
+  { id: 'mysteries', cls: 'tile red reveal', title: 'Mysteries', variant: 'blur', text: 'Unsolved stories from the archive, waiting for a researcher.', href: '/mysteries/', cta: 'Open a case ›' },
 ]
 const topics = [d.popularBlogTopic, ...d.risingBlogTopics].filter(Boolean)
 const avatarColors = ['#8b071c', '#1d1d1f', '#6e6e73']
@@ -81,7 +81,7 @@ const avatarColors = ['#8b071c', '#1d1d1f', '#6e6e73']
     <div class="kicker">About</div>
     <AnimTitle variant="rise" text={"An archive built\nby researchers."} />
     <p class="sub">Essex Family Research brings together parish maps, wills, learning guides and unsolved mysteries, so every family story can be traced back to the records that prove it.</p>
-    <div class="links"><a href="https://essexfr.org/about">Our story ›</a><a href="https://essexfr.org/#learning">How to research ›</a></div>
+    <div class="links"><a href="https://essexfr.org/about">Our story ›</a><a href="/learning/">How to research ›</a></div>
   </section>
 
   {(d.mapOfWeek || d.willOfWeek) && (
@@ -159,18 +159,9 @@ const avatarColors = ['#8b071c', '#1d1d1f', '#6e6e73']
   </section>
 
   <script is:inline>
-    document.documentElement.classList.add('js')
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
-    // Mockup reveal-on-scroll: IntersectionObserver threshold .16
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: 0.16 })
-    document.querySelectorAll('.reveal').forEach((el) => io.observe(el))
-    // Mockup title animations: threshold .35, replay on entry; hero after 120ms
-    const tio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.remove('in'); void e.target.offsetWidth; e.target.classList.add('in') } }), { threshold: 0.35 })
-    document.querySelectorAll('.anim').forEach((el) => tio.observe(el))
-    requestAnimationFrame(() => setTimeout(() => document.querySelector('h1.anim')?.classList.add('in'), 120))
-    if (reduced) document.querySelectorAll('.reveal,.anim').forEach((el) => el.classList.add('in'))
-    // Live aggregate data with fixture snapshot fallback (Wave 3).
-    fetch('https://staging.essexfr.org/api/homepage-aggregate', { credentials: 'include' })
+    // Live aggregate data with fixture snapshot fallback (Wave 3),
+    // deferred to idle so it never competes with first paint.
+    const loadAggregate = () => fetch('https://staging.essexfr.org/api/homepage-aggregate', { credentials: 'include' })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
       .then((data) => {
         if (!data || data.schemaVersion !== 1) return
@@ -184,5 +175,6 @@ const avatarColors = ['#8b071c', '#1d1d1f', '#6e6e73']
         })
       })
       .catch(() => {})
+    addEventListener('load', () => setTimeout(loadAggregate, 3500))
   </script>
 </Base>

@@ -1,0 +1,117 @@
+---
+import Inline from './Inline.astro'
+import ArticleFigure from './ArticleFigure.astro'
+import type { CatalogBlock } from '../data/learning'
+const { blocks } = Astro.props as { blocks: CatalogBlock[] }
+const pieColors = ['#8b071c', '#c24b5e', '#e08a97', '#5f5f64', '#9a9aa0', '#c9c9ce', '#e3e3e8', '#f0d9dc', '#7a4a52', '#b98a92']
+function pieStyle(slices: { label: string; value: number; color?: string }[]) {
+  const total = slices.reduce((s, x) => s + x.value, 0) || 100
+  let acc = 0
+  const stops = slices.map((s, i) => {
+    const from = (acc / total) * 360
+    acc += s.value
+    const to = (acc / total) * 360
+    return `${s.color ?? pieColors[i % pieColors.length]} ${from.toFixed(1)}deg ${to.toFixed(1)}deg`
+  })
+  return `background:conic-gradient(${stops.join(',')})`
+}
+const slugify = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+---
+{blocks.map((b) => (
+  b.type === 'heading' ? (
+    b.level === 2
+      ? <h2 id={b.id ?? slugify(b.text)} class="article-h2">{b.text}</h2>
+      : <h3 id={b.id ?? slugify(b.text)} class="article-h3">{b.text}</h3>
+  )
+  : b.type === 'paragraph' ? (
+    <p class={b.variant === 'lede' ? 'lede' : b.variant === 'law' ? 'law' : undefined}><Inline text={b.text} /></p>
+  )
+  : b.type === 'figure' ? <ArticleFigure image={b.image} />
+  : b.type === 'figurePair' ? (
+    <div class="fig-pair">{b.images.map((img) => <ArticleFigure image={{ ...img, layout: 'full' }} />)}</div>
+  )
+  : b.type === 'bioList' ? (
+    <div class="bio-list">
+      {b.entries.map((e) => (
+        <article class="bio">
+          {e.image?.src && (
+            <img src={e.image.src} srcset={e.image.srcset} sizes="(max-width: 760px) 40vw, 200px"
+              alt={e.image.alt} width={e.image.width} height={e.image.height} loading="lazy" decoding="async" />
+          )}
+          <div>
+            <h3>{e.name}{e.dates && <span class="bio-dates"> · {e.dates}</span>}</h3>
+            <p><Inline text={e.text} /></p>
+            {e.image?.sourceLabel && (
+              <p class="fig-source">{e.image.sourceUrl
+                ? <a href={e.image.sourceUrl} target="_blank" rel="noopener noreferrer">{e.image.sourceLabel}</a>
+                : e.image.sourceLabel}</p>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  )
+  : b.type === 'table' ? (
+    <figure class="table-fig">
+      <figcaption class="table-caption">{b.table.caption}{b.table.note && <span> — {b.table.note}</span>}</figcaption>
+      <div class="table-scroll" tabindex="0" role="region" aria-label={b.table.caption}>
+        <table>
+          <thead><tr>{b.table.columns.map((c, i) => (
+            <th scope="col" class={c.align === 'right' || (i > 0 && c.align !== 'left') ? 'num' : undefined}>{c.label}</th>
+          ))}</tr></thead>
+          <tbody>{b.table.rows.map((row) => (
+            <tr>{row.map((cell, i) => i === 0
+              ? <th scope="row">{cell}</th>
+              : <td class={b.table.columns[i]?.align === 'left' ? undefined : 'num'}>{cell}</td>)}</tr>
+          ))}</tbody>
+        </table>
+      </div>
+      {(b.table.sourceLabel || b.table.sourceNote) && (
+        <p class="fig-source">
+          {b.table.sourceLabel && (b.table.sourceUrl
+            ? <a href={b.table.sourceUrl} target="_blank" rel="noopener noreferrer">{b.table.sourceLabel}</a>
+            : b.table.sourceLabel)}
+          {b.table.sourceNote && <> {b.table.sourceNote}</>}
+        </p>
+      )}
+    </figure>
+  )
+  : b.type === 'pieChart' ? (
+    <figure class="pie-fig">
+      <figcaption class="table-caption">{b.chart.title}{b.chart.note && <span> — {b.chart.note}</span>}</figcaption>
+      <div class="pie-wrap">
+        <div class="pie" style={pieStyle(b.chart.slices)} role="img"
+          aria-label={`${b.chart.title}: ${b.chart.slices.map((s) => `${s.label} ${s.value}%`).join(', ')}`}></div>
+        <ul class="pie-legend">
+          {b.chart.slices.map((s, i) => (
+            <li><span class="swatch" style={`background:${s.color ?? pieColors[i % pieColors.length]}`}></span>
+              {s.label} <strong>{s.value}%</strong></li>
+          ))}
+        </ul>
+      </div>
+      {b.chart.summary && <p class="pie-summary">{b.chart.summary}</p>}
+      {(b.chart.sourceLabel || b.chart.sourceNote) && (
+        <p class="fig-source">
+          {b.chart.sourceLabel && (b.chart.sourceUrl
+            ? <a href={b.chart.sourceUrl} target="_blank" rel="noopener noreferrer">{b.chart.sourceLabel}</a>
+            : b.chart.sourceLabel)}
+          {b.chart.sourceNote && <> {b.chart.sourceNote}</>}
+        </p>
+      )}
+    </figure>
+  )
+  : (
+    <div class="card-grid-block">
+      {b.title && <h2 class="article-h2">{b.title}</h2>}
+      {b.intro && <p><Inline text={b.intro} /></p>}
+      <div class="mini-cards">
+        {b.cards.map((c) => (
+          <div class="mini-card">
+            <h3>{c.href ? <a href={c.href}>{c.title}</a> : c.title}</h3>
+            <p><Inline text={c.text} /></p>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+))}

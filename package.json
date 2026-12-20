@@ -4,14 +4,15 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/build-manifest.mjs",
     "preview": "astro preview",
     "check": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "typecheck": "tsc --noEmit",
     "test:all": "pnpm test && pnpm check && pnpm test:e2e && pnpm test:lighthouse",
-    "test:lighthouse": "pnpm build && node scripts/lighthouse.mjs"
+    "test:lighthouse": "pnpm build && node scripts/lighthouse.mjs",
+    "manifest": "astro build && node scripts/build-manifest.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^15.0.0",

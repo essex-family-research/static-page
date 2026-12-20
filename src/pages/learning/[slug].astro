@@ -1,0 +1,123 @@
+---
+import Base from '../../layouts/Base.astro'
+import '../../styles/learning.css'
+import AnimTitle from '../../components/AnimTitle.astro'
+import ArticleFigure from '../../components/ArticleFigure.astro'
+import ArticleBlocks from '../../components/ArticleBlocks.astro'
+import Inline from '../../components/Inline.astro'
+import {
+  articles, articlePath, canonicalUrl, cardImage, articleReadingMinutes,
+  type CatalogArticle,
+} from '../../data/learning'
+
+export function getStaticPaths() {
+  return articles.map((a) => ({ params: { slug: a.slug }, props: { article: a } }))
+}
+const { article: a } = Astro.props as { article: CatalogArticle }
+const og = cardImage(a)
+const related = articles.filter((x) => x.categoryLabel === a.categoryLabel && x.slug !== a.slug).slice(0, 3)
+const headings = a.blocks.filter((b) => b.type === 'heading' && b.level === 2)
+---
+<Base
+  title={`${a.title} — Essex Family Research`}
+  description={a.description}
+  canonical={canonicalUrl(a.slug)}
+  ogImage={og?.src}
+  ogImageAlt={og?.alt}
+  ogImageWidth={og?.width}
+  ogImageHeight={og?.height}
+  ogType="article"
+>
+  <article class="article">
+    <header class="article-head reveal in">
+      <div class="kicker"><a href="/learning/">Learning</a> · {a.categoryLabel}</div>
+      <AnimTitle as="h1" variant="rise" text={a.heading ?? a.title} />
+      <p class="sub">{a.subtitle ?? a.description}</p>
+      <p class="article-meta">{articleReadingMinutes(a)} min read{a.publishedAt ? ` · ${a.publishedAt.slice(0, 10)}` : ''}</p>
+    </header>
+
+    {a.sourceNote && <p class="source-note" role="note">{a.sourceNote}</p>}
+    {a.heroImage?.src && <ArticleFigure image={{ ...a.heroImage, layout: 'full' }} eager />}
+
+    {headings.length > 2 && (
+      <nav class="toc" aria-label="In this article">
+        <span>In this article</span>
+        <ul>{headings.map((h) => h.type === 'heading' && (
+          <li><a href={`#${h.id ?? h.text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`}>{h.text}</a></li>
+        ))}</ul>
+      </nav>
+    )}
+
+    <div class="article-body">
+      <ArticleBlocks blocks={a.blocks} />
+    </div>
+
+    {a.editorialReview && (
+      <section class="editorial-review" id="editorial-review" aria-label={a.editorialReview.heading ?? 'Editorial review'}>
+        <h2 class="article-h2">{a.editorialReview.heading ?? 'Editorial review'}</h2>
+        <ul>{a.editorialReview.items.map((item) => <li><Inline text={item} /></li>)}</ul>
+      </section>
+    )}
+
+    {a.citations && a.citations.length > 0 && (
+      <section class="citations" aria-label="Citations">
+        <h2 class="article-h2">Citations</h2>
+        <ol>
+          {a.citations.map((c) => (
+            <li id={`citation-${c.id}`}>
+              <strong>[{c.id}] {c.title}</strong>
+              <p>{c.description}</p>
+              {c.url && !c.url.startsWith('#') && (
+                <p><a href={c.url} target="_blank" rel="noopener noreferrer">{c.sourceLabel ?? c.url}</a></p>
+              )}
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+
+    {a.references && a.references.length > 0 && (
+      <section class="references" aria-label="References">
+        <h2 class="article-h2">References</h2>
+        {a.referenceNote && <p class="reference-note">{a.referenceNote}</p>}
+        <ul>
+          {a.references.map((r, i) => (
+            <li id={`reference-${i + 1}`}>
+              {r.lead && <strong>{r.lead}: </strong>}
+              {r.url
+                ? <a href={r.url} target="_blank" rel="noopener noreferrer">{r.label}</a>
+                : r.label}
+              {r.note && <span> — {r.note}</span>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {related.length > 0 && (
+      <section class="related" aria-label="Related learning articles">
+        <div class="kicker">Keep learning</div>
+        <div class="learn-cards">
+          {related.map((r) => {
+            const img = cardImage(r)
+            return (
+              <article class="learn-card">
+                {img?.src && (
+                  <a class="learn-card-img" href={articlePath(r.slug)} tabindex="-1" aria-hidden="true">
+                    <img src={img.src} srcset={img.srcset} sizes="(max-width: 760px) 92vw, 340px"
+                      alt="" width={img.width} height={img.height} loading="lazy" decoding="async" />
+                  </a>
+                )}
+                <div class="learn-card-body">
+                  <span class="tag">{r.categoryLabel}</span>
+                  <h3><a href={articlePath(r.slug)}>{r.title}</a></h3>
+                  <p>{r.description}</p>
+                </div>
+              </article>
+            )
+          })}
+        </div>
+      </section>
+    )}
+  </article>
+</Base>

@@ -1,0 +1,337 @@
+{
+ "hero": {
+  "eyebrow": "Wood Family Genealogy",
+  "titlePrefix": "Questions Without",
+  "titleEmphasis": "Answers",
+  "titleSuffix": ", Not Yet",
+  "body": "When vital records are missing, the discipline of investigating circumstantial evidence and triangulating between unknown and proven relationships builds a fair-minded case. These are the open mysteries of the Wood family of Essex.",
+  "ctaLabel": "Explore the Mysteries",
+  "ctaHref": "#mysteries",
+  "statValue": "160+",
+  "statLabel": "Essex Parishes",
+  "image": {
+   "src": "https://s0.geograph.org.uk/geophotos/08/23/29/8232915_5e0330d8.jpg",
+   "alt": "Saltings and the remains of old boats and jetties upriver from Heybridge Basin, Essex",
+   "credit": "Robin Webster",
+   "photoUrl": "https://www.geograph.org.uk/photo/8232915"
+  }
+ },
+ "introBand": {
+  "quote": "Because members of the Wood families of Essex were Nonconformists, baptisms are missing. Many relationships must be established using clues that require assessment and testing.",
+  "body": "The Essex Record Office holds registers for more than 400 parishes. Of these, at least 160 contain clusters of Wood family records dated before 1800. Catholics, Quakers, and Independents all lived in this region, often without complete civil records. Each missing baptism is a mystery to solve."
+ },
+ "evidenceMethod": {
+  "eyebrow": "How We Work",
+  "title": "The Art of Circumstantial Evidence",
+  "paragraphs": [
+   "Traditional genealogy depends on birth certificates, baptism records, and marriage registers. But the Wood family of Essex were Nonconformists, Catholics, Quakers, and Independents, whose records were often never filed with the Church of England.",
+   "When a baptism doesn’t exist, we cross-reference tax rolls, wills, apprenticeship indentures, census entries, and even jury avoidance records to triangulate who belonged where in the family tree.",
+   "The goal is not certainty. It is the most probable scenario, supported by the widest body of surviving evidence."
+  ],
+  "evidenceTypes": [
+   "Parish Records",
+   "Wills & Probate",
+   "Census Records",
+   "Tax Rolls",
+   "Apprentice Indentures"
+  ],
+  "image": {
+   "src": "https://media.essexfr.org/St+Nicholas+Ingrave",
+   "alt": "St Nicholas, Ingrave, the brick parish church erected by Lord Petre, Essex",
+   "credit": "John Salmon",
+   "photoUrl": "https://www.geograph.org.uk/photo/2657853"
+  },
+  "imageCaption": "St Nicholas, Ingrave, erected by Lord Petre. Catholic families such as the Woods lived under his protection."
+ },
+ "ringProject": {
+  "eyebrow": "The Ring Project",
+  "title": "The Sphere of Lord Petre",
+  "body": "Between 1600 and 1800 the Petre family was the center of Catholicism in Essex. The Ring Project examines parishes in relation to their proximity and social ties to Thorndon Hall. Catholics, Quakers, and Independents were at times dinner guests of Lord Petre. This protection shaped where Wood families could safely live and work.",
+  "primaryImage": {
+   "src": "https://s0.geograph.org.uk/photos/58/94/589409_ccf12f22.jpg",
+   "alt": "Thorndon Hall, Brentwood, near Ingrave, built in 1776 for Lord Petre",
+   "credit": "John Winfield",
+   "photoUrl": "https://www.geograph.org.uk/photo/589409"
+  },
+  "primaryCaption": "Thorndon Hall, built 1776 for Lord Petre, near Ingrave.",
+  "secondaryImage": {
+   "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Map_of_Essex_1777_-_Chapman_and_Andre.jpg?width=1600",
+   "alt": "A Map of the County of Essex by John Chapman and Peter André, surveyed 1772 to 1774 and published 1777",
+   "credit": "Chapman & André, 1777",
+   "photoUrl": "https://commons.wikimedia.org/wiki/File:Map_of_Essex_1777_-_Chapman_and_Andre.jpg"
+  },
+  "secondaryCaption": "Chapman & André’s Map of Essex, surveyed 1772 to 1774, published 1777, the year William Wood was born.",
+  "reports": [
+   {
+    "number": "1st",
+    "title": "First Ring, Closest Parishes",
+    "body": "4,951 individuals in parishes including Brentwood, South Weald, Hutton, Great Burstead, East Horndon, Shenfield, and Childerditch. The Wood family of Hutton is documented here from 1630."
+   },
+   {
+    "number": "2nd",
+    "title": "Second Ring, Neighboring Parishes",
+    "body": "4,372 individuals in Bulphan, Doddinghurst, Mountnessing, Great Warley, Upminster, Keveldon Hatch, and Stondon Massey. William Wood's apprenticeship was in Mountnessing."
+   },
+   {
+    "number": "3rd",
+    "title": "Third Ring, Outer Parishes",
+    "body": "14,128 individuals in Ingatestone, Fryerning, Buttsbury, Orsett, Hornchurch, Romford, Stamford Rivers, and High Ongar. Important centers of Baptist and Congregationalist activity."
+   }
+  ]
+ },
+ "coreDistricts": {
+  "eyebrow": "Core Districts",
+  "title": "The Heart of Essex",
+  "paragraphs": [
+   "45% of Wood households residing in Essex before 1800 were concentrated in just four Registration Districts: Billericay, Chelmsford, Maldon, and Ongar. Their boundaries form a natural island in the center of the county.",
+   "Within these four districts, seventy-one parishes account for the majority of birth, death, marriage, property, and Will records relating to Wood families. However, these districts do not perfectly capture the full picture."
+  ],
+  "districts": [
+   {
+    "name": "Billericay",
+    "note": "South-west anchor"
+   },
+   {
+    "name": "Chelmsford",
+    "note": "County town center"
+   },
+   {
+    "name": "Maldon",
+    "note": "Coastal estuary east"
+   },
+   {
+    "name": "Ongar",
+    "note": "North-west quadrant"
+   }
+  ],
+  "stats": [
+   {
+    "value": "45%",
+    "desc": "of all Essex Wood households, pre-1800"
+   },
+   {
+    "value": "71",
+    "desc": "core parishes with Wood family records"
+   },
+   {
+    "value": "160+",
+    "desc": "parishes with some Wood records across Essex"
+   },
+   {
+    "value": "21",
+    "desc": "Registration Districts represented"
+   }
+  ],
+  "primaryImage": {
+   "src": "https://media.essexfr.org/arnoldsFarm",
+   "alt": "Arnold's Farm, Mountnessing, Essex, farmland near where William Wood served his apprenticeship",
+   "credit": "John Winfield",
+   "photoUrl": "https://www.geograph.org.uk/photo/59107"
+  },
+  "secondaryImage": {
+   "src": "https://s0.geograph.org.uk/geophotos/03/65/46/3654650_cdc27587.jpg",
+   "alt": "St Peter's church, South Weald, Essex",
+   "credit": "Julian P Guffogg",
+   "photoUrl": "https://www.geograph.org.uk/photo/3654650"
+  }
+ },
+ "generations": {
+  "eyebrow": "Reference Family Tree",
+  "title": "Four Generations of William Wood",
+  "body": "The family tree is complicated by the same given name repeating across four successive generations, making identification and proof more challenging. Each “William” is a distinct mystery to unravel.",
+  "items": [
+   {
+    "label": "Generation I",
+    "name": "William Wood",
+    "years": "Born 1777, Ingrave, Essex",
+    "facts": [
+     "Catholic christening, Thorndon Hall",
+     "Farmer, Blacksmith, Victualler",
+     "Married twice: Frances Wager, Lucy Robeson",
+     "Died 1844, St. Pancras, London",
+     "Buried Whitefield Tabernacle"
+    ]
+   },
+   {
+    "label": "Generation II",
+    "name": "William Wood",
+    "years": "Born 12 May 1811, Mountnessing",
+    "facts": [
+     "Master Butcher",
+     "Son of William (1777) and Lucy Robeson",
+     "Married Elizabeth Frances Gigney, 1836",
+     "Died 1883, Minster in Sheppey, Kent"
+    ]
+   },
+   {
+    "label": "Generation III",
+    "name": "William Wood",
+    "years": "Born 1 May 1837, Ostend, Burnham",
+    "facts": [
+     "Royal Navy, honorably discharged",
+     "Emigrated to North America",
+     "Kept the \"Little Black Book\" of family dates",
+     "Met Great Aunt Lucy Beadle, 1888"
+    ]
+   },
+   {
+    "label": "Generation IV",
+    "name": "William Wood Jr.",
+    "years": "Born 1863",
+    "facts": [
+     "Son of William (1837)",
+     "Wrote diary of family meetings",
+     "Received genealogy from Lucy Beadle",
+     "Last known link to the LBB in 1959"
+    ]
+   }
+  ]
+ },
+ "openCases": {
+  "eyebrow": "Open Cases",
+  "title": "The Unsolved Mysteries",
+  "body": "These are the questions that remain unanswered after years of research. Some have strong candidate solutions; others are completely open. All require collaborative investigation.",
+  "items": [
+   {
+    "tag": "Missing Artifact",
+    "title": "The Little Black Book",
+    "body": "William Wood (1837-1916) kept a \"Little Black Book\" recording birth and death dates of family members. Last known to be held by Ray and Molly Wood of Salt Lake City in December 1959. This single book may contain information about family members for whom no other records exist, including six of William (1777)'s eleven children who have no surviving birth records.",
+    "clues": [
+     "Last confirmed location: Salt Lake City, Utah, December 1959",
+     "Referenced in GEDCOM files inherited by descendant researchers",
+     "William Jr. (1863) received genealogy from Great Aunt Lucy Beadle in 1888, possibly transcribed into the LBB"
+    ],
+    "image": {
+     "src": "https://media.essexfr.org/Ranger+at+jetty+near+Heybridge+Basin",
+     "alt": "Moorings outside Heybridge Basin, Essex, managed by the Heybridge Basin Sailing Association",
+     "credit": "Robin Webster",
+     "photoUrl": "https://www.geograph.org.uk/photo/8232613"
+    },
+    "wide": true
+   },
+   {
+    "tag": "Identity Question",
+    "title": "Who Was Frances Elizabeth Wager?",
+    "body": "William Wood (1777) married Frances Wager in January 1800 at St. Giles Without Cripplegate, her name spelled \"Wiggar\" in the register. She died around 1803, leaving behind two young children. Her origins remain disputed.",
+    "clues": [
+     "Strong candidate: Elizabeth Wagier, christened 1777, Little Totham (ERO)",
+     "Burial candidate: Frances Wood, wife of William, buried 18 Jul 1803, Great Braxted"
+    ],
+    "image": {
+     "src": "https://media.essexfr.org/St+Nicholas+Ingrave",
+     "alt": "St Nicholas, Ingrave, the brick parish church erected by Lord Petre, Essex",
+     "credit": "John Salmon",
+     "photoUrl": "https://www.geograph.org.uk/photo/2657853"
+    }
+   },
+   {
+    "tag": "Identity Question",
+    "title": "Who Was Lucy Robeson?",
+    "body": "William's second wife, married 1804 at St. George the Martyr, Southwark, her name spelled \"Roberson\" in the register. Both parties were listed as widowed. Her maiden name and Catholic background are debated.",
+    "clues": [
+     "Best candidate: Lucy Wakeman of Ingrave, Catholic christened 1778",
+     "Newman Robson witnessed Barnaby Wood's Will, family connection suspected"
+    ],
+    "image": {
+     "src": "https://s0.geograph.org.uk/geophotos/03/65/46/3654650_cdc27587.jpg",
+     "alt": "St Peter's church, South Weald, Essex",
+     "credit": "Julian P Guffogg",
+     "photoUrl": "https://www.geograph.org.uk/photo/3654650"
+    }
+   },
+   {
+    "tag": "Missing Record",
+    "title": "The Missing Probate of 1844",
+    "body": "William Wood (1777) died on 30 October 1844 at 21 Cleveland Street, London. His Will was written in June 1836 and is fully transcribed. However, the Probate record, which would confirm how the estate was distributed, has never been found.",
+    "clues": [
+     "Will leaves property in Heybridge to daughters Frances and Eliza",
+     "Sons are conspicuously absent from the Will, possibly settled separately"
+    ],
+    "image": {
+     "src": "https://s0.geograph.org.uk/photos/58/94/589409_ccf12f22.jpg",
+     "alt": "Thorndon Hall, Brentwood, near Ingrave, built in 1776 for Lord Petre",
+     "credit": "John Winfield",
+     "photoUrl": "https://www.geograph.org.uk/photo/589409"
+    }
+   },
+   {
+    "tag": "Catholic Records",
+    "title": "The Rejected Birth Record of William 1777",
+    "body": "Some researchers incorrectly assert William Wood was christened in a London Anglican ceremony at St. Marylebone in 1777 (son of James Wood and Martha). The authentic record is his Catholic christening at Thorndon Hall Chapel, performed by Father William Lucas on 13 September 1777. The confusion continues in family trees worldwide.",
+    "clues": [
+     "Correct record: Essex Record Office, D/K 1/1, Thorndon Hall Catholic register",
+     "Rejected record: St. Marylebone, Westminster, a different family entirely"
+    ],
+    "image": {
+     "src": "https://media.essexfr.org/arnoldsFarm",
+     "alt": "Arnold's Farm, Mountnessing, Essex, farmland near where William Wood served his apprenticeship",
+     "credit": "John Winfield",
+     "photoUrl": "https://www.geograph.org.uk/photo/59107"
+    }
+   }
+  ]
+ },
+ "littleBlackBook": {
+  "eyebrow": "Most Wanted",
+  "title": "The Little Black Book of William Wood",
+  "paragraphs": [
+   "Of all the missing artifacts in the Wood family research, none is more coveted than the “Little Black Book”, a private record kept by William Wood (1837-1916) containing birth and death dates collected directly from family members who had first-hand knowledge.",
+   "The last confirmed location of this book was December 1959, held by Ray and Molly Wood of Salt Lake City. Since then, it has vanished from the research record.",
+   "If you are a descendant of the Wood family, or know someone who might have inherited documents from this branch, please contact us. A single page from this book could resolve years of uncertainty."
+  ],
+  "buttonLabel": "Contact route coming soon",
+  "buttonNote": "The intended contact destination is /contact, but that route does not currently exist.",
+  "quote": "William Wood Jr. (1863) writes in his diary that he met with his Great Aunt Lucy Beadle on 14 May 1888, and that she gave him genealogy. Lucy Beadle’s maiden name is Janes, and her mother’s maiden name is Lucy Wood, the sister of William (1811).",
+  "author": "Benjamin Wood",
+  "authorRole": "Author, Essex Research Notes, Vol. 1",
+  "image": {
+   "src": "https://media.essexfr.org/Ranger+at+jetty+near+Heybridge+Basin",
+   "alt": "Moorings outside Heybridge Basin, Essex, managed by the Heybridge Basin Sailing Association",
+   "credit": "Robin Webster",
+   "photoUrl": "https://www.geograph.org.uk/photo/8232613"
+  }
+ },
+ "downloads": {
+  "eyebrow": "Research Reports",
+  "title": "Download the Evidence",
+  "body": "Thumbnail reports are free and available to all. Deep Dive reports require a Research Partner account.",
+  "items": [
+   {
+    "title": "Direct Line: Thumbnail",
+    "body": "A one-page summary introducing the direct line of William Wood from 1777 to the present. Ideal starting point for new researchers.",
+    "free": true
+   },
+   {
+    "title": "William Wood (1777): First Look",
+    "body": "Overview of William's life: eight locations, two marriages, eleven children, and five occupations. Includes the Catholic christening record from Thorndon Hall.",
+    "free": true
+   },
+   {
+    "title": "Proving William (1777): Deep Dive",
+    "body": "Full analysis proving that the William Wood associated with eight locations is one individual: apprenticeship, Will, death certificate, Catholic registers, and more.",
+    "free": false
+   },
+   {
+    "title": "Children of William (1777)",
+    "body": "Introduction to all eleven children, their occupations, marriages, and life events across London, Essex, and Yorkshire. Six children lack birth records.",
+    "free": true
+   },
+   {
+    "title": "Susannah Wood: Deep Dive",
+    "body": "Detailed evidence file on Susannah Wood (1801-1866), eldest child of William (1777), who married mariner Michael Cook and settled in Gristhorpe, Yorkshire.",
+    "free": false
+   },
+   {
+    "title": "The Hutton Years (1650-1720)",
+    "body": "Traces the Wood family of Hutton from Joseph Wood and Ann Nash, who met in the White family household at Mountnessing, through six generations of Catholic farmers.",
+    "free": false
+   }
+  ]
+ },
+ "cta": {
+  "title": "Become a Research Partner",
+  "body": "Unlock Deep Dive reports, contribute findings, and help solve the mysteries of the Wood family of Essex.",
+  "label": "Register now",
+  "href": "/account"
+ }
+}

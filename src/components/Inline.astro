@@ -1,0 +1,12 @@
+---
+import { parseInline, type InlineSegment } from '../data/learning'
+const props = Astro.props as { text?: string; segments?: InlineSegment[] }
+const segments = props.segments ?? parseInline(props.text ?? '')
+---
+{segments.map((s) => (
+  s.type === 'text' ? s.text
+  : s.type === 'link' ? <a href={s.href} {...(s.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{s.text}</a>
+  : s.type === 'citation' ? <sup class="cite"><a href={`#citation-${s.id}`} aria-label={`Citation ${s.id}`}>[{s.id}]</a></sup>
+  : s.type === 'strong' ? <strong><Astro.self segments={s.segments} /></strong>
+  : <em><Astro.self segments={s.segments} /></em>
+))}
