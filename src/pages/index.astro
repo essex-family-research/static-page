@@ -32,7 +32,6 @@ const topics = [d.popularBlogTopic, ...d.risingBlogTopics].filter(Boolean)
         ))}
         <div class="hero-controls">
           {heroSlides.map((s, i) => <button class="hero-dot" data-dot aria-label={`Show slide ${i + 1}: ${s.caption}`} aria-current={i === 0 ? 'true' : 'false'}></button>)}
-          <button class="hero-pause" data-pause aria-label="Pause slideshow">Pause</button>
         </div>
       </div>
       <form class="mx-auto mt-10 flex max-w-xl gap-2" action="https://essexfr.org/search" method="get" role="search">
@@ -213,17 +212,15 @@ const topics = [d.popularBlogTopic, ...d.risingBlogTopics].filter(Boolean)
     if (hero) {
       const slides = [...hero.querySelectorAll('[data-slide]')]
       const dots = [...hero.querySelectorAll('[data-dot]')]
-      const pauseBtn = hero.querySelector('[data-pause]')
       let i = 0, timer = null, paused = reduced
       const show = (n) => { i = (n + slides.length) % slides.length; slides.forEach((s, k) => s.classList.toggle('active', k === i)); dots.forEach((d, k) => d.setAttribute('aria-current', k === i ? 'true' : 'false')) }
       const start = () => { if (!paused && !timer && slides.length > 1) timer = setInterval(() => show(i + 1), 4000) }
       const stop = () => { clearInterval(timer); timer = null }
       dots.forEach((d, k) => d.addEventListener('click', () => { show(k); stop(); start() }))
-      pauseBtn.textContent = paused ? 'Play' : 'Pause'
-      pauseBtn.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow')
-      pauseBtn.addEventListener('click', () => { paused = !paused; pauseBtn.textContent = paused ? 'Play' : 'Pause'; pauseBtn.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow'); paused ? stop() : start() })
       hero.addEventListener('mouseenter', stop)
       hero.addEventListener('mouseleave', start)
+      hero.addEventListener('focusin', stop)
+      hero.addEventListener('focusout', start)
       document.addEventListener('visibilitychange', () => document.hidden ? stop() : start())
       start()
     }
