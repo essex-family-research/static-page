@@ -1584,6 +1584,21 @@
    "watts",
    "essex"
   ],
+  "heroImage": {
+   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-eld-lane-colchester-720.webp",
+   "width": 720,
+   "height": 435,
+   "alt": "Colchester Baptist Church on Eld Lane, a stucco-fronted chapel seen straight on",
+   "title": "Colchester Baptist Church, Eld Lane",
+   "caption": "The present Eld Lane chapel in Colchester, built in 1834 on a site the Baptist congregation acquired in 1711. The young Charles Spurgeon worshipped here in January 1850; he was baptised that May in the River Lark at Isleham, not at Eld Lane.",
+   "creator": "ECetc Church Photos",
+   "sourceLabel": "Wikimedia Commons — ECetc Church Photos, CC BY 4.0 (cropped and resized)",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Colchester_Baptist_Church.jpg",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "layout": "full",
+   "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-eld-lane-colchester-480.webp 480w, https://public-media.essexfr.org/media/staging/astro-public/learning/worship-eld-lane-colchester-720.webp 720w"
+  },
   "blocks": [
    {
     "type": "heading",
