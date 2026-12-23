@@ -53,12 +53,13 @@ test('surname article renders table and pie chart', async ({ page }) => {
   await expect(page.locator('.pie-legend li').first()).toContainText('Essex')
 })
 
-test('mysteries page renders cases, generations and downloads', async ({ page }) => {
+test('mysteries page renders the approved v43 sections and downloads', async ({ page }) => {
   await page.goto('/mysteries/')
-  await expect(page.locator('h1')).toHaveAttribute('aria-label', 'Questions Without Answers, Not Yet')
-  await expect(page.locator('.case')).toHaveCount(5)
-  await expect(page.locator('.gen-card')).toHaveCount(4)
-  await expect(page.getByText('The Little Black Book').first()).toBeAttached()
+  await expect(page.locator('h1')).toHaveText('Mysteries')
+  await expect(page.locator('div.mysteries-page > section.m-sec')).toHaveCount(5)
+  await expect(page.locator('.report-block')).toHaveCount(6)
+  await expect(page.locator('table.dl .dl-btn').first())
+    .toHaveAttribute('href', 'https://woodsurnameofessex.com/download/direct-line/')
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://essexfr.org/mysteries/')
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /^https:\/\//)
 })

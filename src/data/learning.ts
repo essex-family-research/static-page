@@ -19,6 +19,8 @@ export interface CatalogImage {
   dateLabel?: string
   creator?: string
   sourceLabel?: string
+  /** source line prefix; defaults to "Source" (mockup v43 uses "Photo" too) */
+  sourcePrefix?: string
   sourceUrl?: string
   license?: string
   licenseUrl?: string

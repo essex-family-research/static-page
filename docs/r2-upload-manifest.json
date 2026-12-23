@@ -1,4 +1,82 @@
 {
   "version": 1,
-  "assets": []
+  "assets": [
+    {
+      "localPath": "r2-assets/astro-public/mysteries/greensted-st-andrew-church.webp",
+      "key": "astro-public/mysteries/greensted-st-andrew-church.webp",
+      "sha256": "a1160d774788df2c620e51c2d3a0d8d5641a483efc7f4851dd543349f2353f6e",
+      "bytes": 195494,
+      "sourceUrl": "https://commons.wikimedia.org/",
+      "licence": "CC BY-SA 4.0",
+      "attribution": "Acabashi, via Wikimedia Commons",
+      "notes": "Extracted from approved mockup v43 data URI (Core Parishes card; title/credit exactly \"Photo: St Andrew's, Greensted, Ongar — Acabashi, CC BY-SA 4.0, via Wikimedia Commons\"). Mockup v43 names Wikimedia Commons without a specific file URL, so sourceUrl is the Commons site root — no file URL invented.",
+      "mockupSha256": "5a903e2ef7bc0a414e887c37e03447c59f69907eba2c05af911025d78922fa32"
+    },
+    {
+      "localPath": "r2-assets/astro-public/mysteries/wm-wood-portrait.webp",
+      "key": "astro-public/mysteries/wm-wood-portrait.webp",
+      "sha256": "825d5a489ebfaf4e1ef3d1bd929254b1fb98a7cf597fc6422cbfd50203880ba0",
+      "bytes": 84622,
+      "sourceUrl": "https://woodsurnameofessex.com/",
+      "licence": "Not stated in approved mockup v43 (source: Wood Surname of Essex)",
+      "attribution": "Wood Surname of Essex",
+      "notes": "Extracted from approved mockup v43 data URI (Reference Family Tree portrait). Popover source line is \"Source: Wood Surname of Essex\"; the mockup states no licence anywhere for this image, so none is claimed — stated honestly instead of invented.",
+      "mockupSha256": "5a903e2ef7bc0a414e887c37e03447c59f69907eba2c05af911025d78922fa32"
+    },
+    {
+      "localPath": "r2-assets/astro-public/mysteries/census-1851-heybridge.webp",
+      "key": "astro-public/mysteries/census-1851-heybridge.webp",
+      "sha256": "22106ff12437950c7bc09e37904c5c8ef531db46e2cc2a00baf916e9f556b953",
+      "bytes": 19334,
+      "sourceUrl": "https://woodsurnameofessex.com/",
+      "licence": "Not stated in approved mockup v43 (source: 1851 census via Wood Surname of Essex)",
+      "attribution": "1851 census via Wood Surname of Essex",
+      "notes": "Extracted from approved mockup v43 data URI (First Looks figure, title \"1851 census, Heybridge\"). Popover source line is \"Source: 1851 census via Wood Surname of Essex\"; the mockup states no licence for this image — none invented.",
+      "mockupSha256": "5a903e2ef7bc0a414e887c37e03447c59f69907eba2c05af911025d78922fa32"
+    },
+    {
+      "localPath": "r2-assets/astro-public/mysteries/millar-family-group.webp",
+      "key": "astro-public/mysteries/millar-family-group.webp",
+      "sha256": "496a0e9d39fc12c08e955247b0bd78fb4b7f8579ca63e315411bb65511460eba",
+      "bytes": 17024,
+      "sourceUrl": "https://britishart.yale.edu/",
+      "licence": "Public domain (as stated in approved mockup v43)",
+      "attribution": "Yale Center for British Art",
+      "notes": "Extracted from approved mockup v43 data URI (Children of 1777 figure). Popover source line is \"Source: Yale Center for British Art, public domain\". Mockup v43 names the institution without a URL, so sourceUrl is the institution's official site https://britishart.yale.edu/ — no object URL invented.",
+      "mockupSha256": "5a903e2ef7bc0a414e887c37e03447c59f69907eba2c05af911025d78922fa32"
+    },
+    {
+      "localPath": "r2-assets/astro-public/mysteries/mountnessing-st-giles.webp",
+      "key": "astro-public/mysteries/mountnessing-st-giles.webp",
+      "sha256": "2cd591d0e780ca575aa81f2cd028c78bb84a16e5df8777019c7f5640ab1e8106",
+      "bytes": 17398,
+      "sourceUrl": "https://woodsurnameofessex.com/",
+      "licence": "Not stated in approved mockup v43 (no credit or licence stated for this thumbnail)",
+      "attribution": "Wood Surname of Essex (approved mockup v43; no individual credit stated)",
+      "notes": "Mountnessing Place-popover thumbnail, extracted from approved mockup v43 data URI. IMPORTANT: mockup v43 gives NO credit, source or licence for this image — it is the exact image Michael approved in mockup v43 and nothing has been invented for it. Its content is a rural view of Mountnessing with its church spire; the mockup states no title for it. The file name follows the task brief's suggested descriptive name.",
+      "mockupSha256": "5a903e2ef7bc0a414e887c37e03447c59f69907eba2c05af911025d78922fa32"
+    },
+    {
+      "localPath": "r2-assets/astro-public/mysteries/buttsbury-st-mary-church.webp",
+      "key": "astro-public/mysteries/buttsbury-st-mary-church.webp",
+      "sha256": "3b9f0be75df5c7e4671f2875dd6c38fce50f5ceacc0d1e9c9307e132537d5792",
+      "bytes": 74390,
+      "sourceUrl": "https://www.geograph.org.uk/",
+      "licence": "CC BY-SA 2.0",
+      "attribution": "Martin Tipper, via Geograph",
+      "notes": "Extracted from approved mockup v43 data URI (In-Laws figure). Popover source line is \"Photo: Martin Tipper, CC BY-SA 2.0, via Geograph\". Mockup v43 gives no specific Geograph photo URL, so sourceUrl is the Geograph site root — no photo URL invented.",
+      "mockupSha256": "5a903e2ef7bc0a414e887c37e03447c59f69907eba2c05af911025d78922fa32"
+    },
+    {
+      "localPath": "r2-assets/astro-public/mysteries/hutton-all-saints-church.webp",
+      "key": "astro-public/mysteries/hutton-all-saints-church.webp",
+      "sha256": "aa66b76f191173539310828195f4b0a4591b481839674308fff075f3971da4b0",
+      "bytes": 74204,
+      "sourceUrl": "https://www.geograph.org.uk/",
+      "licence": "CC BY-SA 2.0",
+      "attribution": "Robin Lucas, via Geograph",
+      "notes": "Extracted from approved mockup v43 data URI (Woods of Hutton figure). Popover source line is \"Photo: Robin Lucas, CC BY-SA 2.0, via Geograph\". Mockup v43 gives no specific Geograph photo URL, so sourceUrl is the Geograph site root — no photo URL invented.",
+      "mockupSha256": "5a903e2ef7bc0a414e887c37e03447c59f69907eba2c05af911025d78922fa32"
+    }
+  ]
 }

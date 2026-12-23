@@ -1,0 +1,22 @@
+---
+import type { Seg } from '../data/mysteries-page'
+// Renders mockup v43 paragraph segments: plain text runs plus first-occurrence
+// term/place popovers (dotted burgundy underline). Popover card behaviour is
+// the shared Base.astro term-popover script (hover/focus/touch, clamped to the
+// viewport, card below the term). Terms appear at their first occurrence only
+// — the data carries each term exactly once.
+const { segments } = Astro.props as { segments: Seg[] }
+---
+{segments.map((s) =>
+  typeof s === 'string' ? s : (
+    <span
+      class="term-link"
+      tabindex="0"
+      data-term-popover
+      data-pop-eyebrow={s.kicker}
+      data-pop-title={s.title}
+      data-pop-desc={s.desc}
+      data-pop-img={s.img}
+    >{s.term}</span>
+  ),
+)}

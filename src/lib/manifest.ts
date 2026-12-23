@@ -3,7 +3,12 @@
 // ingest Astro content without scraping HTML.
 import { createHash } from 'node:crypto'
 import { articles, articleToPlainText, articleExcerpt, canonicalUrl } from '../data/learning'
-import mysteriesJson from '../data/mysteries.json'
+import {
+  heroTitle, heroIntro, tocLinks, districtsHeading, chartTitle, districts,
+  districtsParagraph, parishToolsHeading, toolCards, referenceHeading,
+  referenceParagraphs, deepDive, reportsHeading, reportBlocks,
+  familyTree, greenstedCredit, type Seg,
+} from '../data/mysteries-page'
 
 export interface ManifestItem {
   sourceProject: 'static-page'
@@ -30,22 +35,38 @@ export interface ContentManifest {
 
 const hash = (text: string) => createHash('sha256').update(text).digest('hex')
 
-function mysteriesPlainText(m: any): string {
+const segText = (segs: Seg[]) => segs.map((s) => (typeof s === 'string' ? s : s.term)).join('')
+
+// Mysteries plain text — mockup v43 page content (src/data/mysteries-page.ts,
+// the page's real content source since the v43 redesign).
+function mysteriesPlainText(): string {
   const parts: string[] = [
-    `${m.hero.titlePrefix} ${m.hero.titleEmphasis}${m.hero.titleSuffix}`,
-    m.hero.body, m.introBand.quote, m.introBand.body,
-    m.evidenceMethod.title, ...m.evidenceMethod.paragraphs,
-    m.ringProject.title, m.ringProject.body,
-    ...m.ringProject.reports.map((r: any) => `${r.title}. ${r.body}`),
-    m.coreDistricts.title, ...m.coreDistricts.paragraphs,
-    ...m.coreDistricts.stats.map((s: any) => `${s.value} ${s.desc}`),
-    m.generations.title, m.generations.body,
-    ...m.generations.items.map((g: any) => `${g.label}: ${g.name}, ${g.years}. ${g.facts.join('; ')}`),
-    m.openCases.title, m.openCases.body,
-    ...m.openCases.items.map((c: any) => `${c.title}. ${c.body} Clues: ${c.clues.join('; ')}`),
-    m.littleBlackBook.title, ...m.littleBlackBook.paragraphs, m.littleBlackBook.quote,
-    m.downloads.title, m.downloads.body,
-    ...m.downloads.items.map((d: any) => `${d.title}. ${d.body}`),
+    heroTitle,
+    segText(heroIntro),
+    ...tocLinks.map((l) => l.label),
+    districtsHeading,
+    chartTitle,
+    districts.map((d) => `${d.name} ${d.value}`).join(', '),
+    segText(districtsParagraph),
+    parishToolsHeading,
+    ...toolCards.map((c) => `${c.title}. ${c.desc}`),
+    referenceHeading,
+    ...referenceParagraphs,
+    `${deepDive.kicker}. ${deepDive.text}`,
+    reportsHeading,
+    ...reportBlocks.map((r) =>
+      [
+        r.title,
+        segText(r.paragraphs),
+        `${r.includesLead} ${r.includesItems.join(', ')}. ${r.includesTail}`,
+        ...r.tableRows.map((t) => `${t.title}. ${t.categories}. ${t.updateDate}.`),
+      ].join(' '),
+    ),
+    [
+      familyTree.father.name, familyTree.father.detail, familyTree.mother.name,
+      ...familyTree.children.map((c) => c.name), familyTree.inLaw.name,
+    ].join(', '),
+    greenstedCredit,
   ]
   return parts.join('\n\n').replace(/\s+/g, ' ').trim()
 }
@@ -84,11 +105,11 @@ export function buildManifest(now = new Date()): ContentManifest {
       }
     }),
   ]
-  const mText = mysteriesPlainText(mysteriesJson as any)
+  const mText = mysteriesPlainText()
   items.push({
     sourceProject: 'static-page', sourceType: 'mysteries', sourceId: 'mysteries', slug: 'mysteries',
     canonicalUrl: 'https://essexfr.org/mysteries/',
-    title: 'Mysteries — Questions Without Answers, Not Yet',
+    title: 'Mysteries — Essex Family Research',
     excerpt: mText.slice(0, 320), plainText: mText,
     publishedAt: null, updatedAt: generatedAt, contentHash: hash(mText),
     status: 'published',
