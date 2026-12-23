@@ -50,7 +50,7 @@ export const emptyHomepageData: HomepageAggregate = {
   popularBlogTopic: null, risingBlogTopics: [], activeMembers: [],
 }
 
-const R2 = 'https://public-media.essexfr.org/media/staging/astro-public'
+const R2 = 'https://public-media.essexfr.org/media/astro-public'
 export const img = (name: string) => ({
   src: `${R2}/home/${name}-960.webp`,
   srcset: `${R2}/home/${name}-480.webp 480w, ${R2}/home/${name}-960.webp 960w, ${R2}/home/${name}-1280.webp 1280w`,

@@ -10,7 +10,7 @@
       "sha256Prefix": "64a797e6b130797d",
       "source": "public/logo-wood.svg",
       "width": 95,
-      "stagingUrl": "https://public-media.essexfr.org/media/staging/astro-public/brand/logo-wood.svg",
+      "stagingUrl": "https://public-media.essexfr.org/media/astro-public/brand/logo-wood.svg",
       "prodUrl": "https://public-media.essexfr.org/media/prod/astro-public/brand/logo-wood.svg"
     },
     {
@@ -22,7 +22,7 @@
       "sha256Prefix": "5c0c6c5aabef40e2",
       "source": "public/logo-wood-grain.png",
       "width": 390,
-      "stagingUrl": "https://public-media.essexfr.org/media/staging/astro-public/brand/logo-wood-grain.png",
+      "stagingUrl": "https://public-media.essexfr.org/media/astro-public/brand/logo-wood-grain.png",
       "prodUrl": "https://public-media.essexfr.org/media/prod/astro-public/brand/logo-wood-grain.png"
     },
     {
@@ -35,7 +35,7 @@
       "sha256Prefix": "cad0b32a0bc321c6",
       "source": "public/favicon.svg",
       "width": 95,
-      "stagingUrl": "https://public-media.essexfr.org/media/staging/astro-public/brand/favicon.svg",
+      "stagingUrl": "https://public-media.essexfr.org/media/astro-public/brand/favicon.svg",
       "prodUrl": "https://public-media.essexfr.org/media/prod/astro-public/brand/favicon.svg"
     },
     {
@@ -52,7 +52,7 @@
         1600
       ],
       "width": 5472,
-      "stagingUrl": "https://public-media.essexfr.org/media/staging/astro-public/home/maps-card.jpg",
+      "stagingUrl": "https://public-media.essexfr.org/media/astro-public/home/maps-card.jpg",
       "prodUrl": "https://public-media.essexfr.org/media/prod/astro-public/home/maps-card.jpg"
     },
     {
@@ -69,7 +69,7 @@
         1600
       ],
       "width": 4000,
-      "stagingUrl": "https://public-media.essexfr.org/media/staging/astro-public/home/library-card.jpg",
+      "stagingUrl": "https://public-media.essexfr.org/media/astro-public/home/library-card.jpg",
       "prodUrl": "https://public-media.essexfr.org/media/prod/astro-public/home/library-card.jpg"
     },
     {
@@ -86,7 +86,7 @@
         1600
       ],
       "width": 2865,
-      "stagingUrl": "https://public-media.essexfr.org/media/staging/astro-public/home/mysteries-card.jpg",
+      "stagingUrl": "https://public-media.essexfr.org/media/astro-public/home/mysteries-card.jpg",
       "prodUrl": "https://public-media.essexfr.org/media/prod/astro-public/home/mysteries-card.jpg"
     },
     {
@@ -103,7 +103,7 @@
         1600
       ],
       "width": 5616,
-      "stagingUrl": "https://public-media.essexfr.org/media/staging/astro-public/home/blog-card.jpg",
+      "stagingUrl": "https://public-media.essexfr.org/media/astro-public/home/blog-card.jpg",
       "prodUrl": "https://public-media.essexfr.org/media/prod/astro-public/home/blog-card.jpg"
     },
     {
@@ -115,7 +115,7 @@
       "sha256Prefix": "8b6112b6497f0fc6",
       "source": "public/website-template-OG.webp",
       "width": 1200,
-      "stagingUrl": "https://public-media.essexfr.org/media/staging/astro-public/home/og.webp",
+      "stagingUrl": "https://public-media.essexfr.org/media/astro-public/home/og.webp",
       "prodUrl": "https://public-media.essexfr.org/media/prod/astro-public/home/og.webp"
     }
   ],
@@ -137,7 +137,7 @@
       "staging": {
         "MEDIA_STORAGE_ENV": "staging",
         "R2_MEDIA_PREFIX": "media/staging/",
-        "keyPrefix": "media/staging/astro-public/"
+        "keyPrefix": "media/astro-public/"
       },
       "prod": {
         "MEDIA_STORAGE_ENV": "prod",
