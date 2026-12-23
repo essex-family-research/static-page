@@ -1,0 +1,82 @@
+# Deploy the Astro static site to the PREVIEW Worker only
+# (static-page-preview / preview.essexfr.org, behind Cloudflare Access).
+#
+# Trigger: push to main (i.e. Michael merges a PR) or manual Run workflow.
+# This workflow can never deploy production: it only runs wrangler with
+# wrangler.preview.jsonc, and the smoke test only checks preview.essexfr.org.
+#
+# Required repository secrets (Settings -> Secrets and variables -> Actions):
+#   CLOUDFLARE_API_TOKEN  - API token with "Workers Scripts: Edit" for the
+#                           account (create at dash.cloudflare.com ->
+#                           My Profile -> API Tokens). Do NOT use Global API Key.
+#   R2_ACCOUNT_ID         - already added for the R2 upload workflow;
+#                           reused here as the Cloudflare account ID.
+#
+# Verified against the repo 2026-12-22: scripts are `pnpm typecheck`,
+# `pnpm test` (vitest), `pnpm build`; config is wrangler.preview.jsonc
+# (name: static-page-preview, route preview.essexfr.org).
+name: Preview deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy-preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11.3.0
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck and unit tests
+        run: |
+          pnpm typecheck
+          pnpm test
+
+      - name: Build
+        run: pnpm build
+
+      - name: Deploy to preview Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Missing CLOUDFLARE_API_TOKEN or R2_ACCOUNT_ID secret."
+            exit 1
+          fi
+          pnpm dlx wrangler@4 deploy --config wrangler.preview.jsonc
+
+      - name: Smoke test preview (Access 302 or 200 both OK)
+        run: |
+          set -euo pipefail
+          code=$(curl -s -o /dev/null -w '%{http_code}' https://preview.essexfr.org/)
+          echo "preview.essexfr.org -> HTTP $code"
+          case "$code" in
+            200|302) echo "Preview is up (302 = Cloudflare Access, expected)." ;;
+            *) echo "::error::Unexpected status $code"; exit 1 ;;
+          esac
