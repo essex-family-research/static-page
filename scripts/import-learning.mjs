@@ -4,7 +4,7 @@
 //
 // Usage: node scripts/import-learning.mjs /path/to/genealogy-website-v1.0
 // Also writes resized WebP variants to /tmp/learning-images for R2 upload:
-//   media/staging/astro-public/learning/<name>-960.webp / -480.webp
+//   media/astro-public/learning/<name>-960.webp / -480.webp
 import { cpSync, mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { basename, join } from 'node:path'
 
@@ -12,7 +12,7 @@ const OLD = process.argv[2]
 if (!OLD) { console.error('usage: node scripts/import-learning.mjs <old-repo>'); process.exit(1) }
 const sharp = (await import(join(OLD, 'node_modules/sharp/dist/index.mjs'))).default
 
-const R2 = 'https://public-media.essexfr.org/media/staging/astro-public/learning'
+const R2 = 'https://public-media.essexfr.org/media/astro-public/learning'
 const IMG_OUT = '/tmp/learning-images'
 mkdirSync(IMG_OUT, { recursive: true })
 mkdirSync('src/data/learning', { recursive: true })

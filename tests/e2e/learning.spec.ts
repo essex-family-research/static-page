@@ -29,7 +29,7 @@ test('article renders body, figures, references and OG tags', async ({ page }) =
   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
     'content', 'https://essexfr.org/learning/catholic-history/')
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
-    'content', /public-media\.essexfr\.org\/media\/staging\/astro-public\/learning\/.+\.webp$/)
+    'content', /public-media\.essexfr\.org\/media\/astro-public\/learning\/.+\.webp$/)
   await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image')
   // internal cross-link rewritten
   await expect(page.locator('.article-body a[href="/learning/acts-of-parliament/"]').first()).toBeAttached()
@@ -660,7 +660,7 @@ test('Research Strategies labels: Places + About Ancestors cards and article hea
     await expect(page.locator('.references-title')).toHaveText('References')
     await expect(page.locator('.reference-entry').first()).toBeAttached()
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
-      'content', /public-media\.essexfr\.org\/media\/staging\/astro-public\/learning\/.+\.webp$/)
+      'content', /public-media\.essexfr\.org\/media\/astro-public\/learning\/.+\.webp$/)
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth)
     expect(overflow, slug).toBeLessThanOrEqual(1)

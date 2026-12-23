@@ -186,7 +186,7 @@ test('bento pillars: Maps full-width, pairs below, slideshows + dash indicators'
     await expect(cards.nth(i).locator('.pillar-dashes i')).toHaveCount(counts[i])
     await expect(cards.nth(i).locator('.pillar-media img.active')).toHaveCount(1)
     await expect(cards.nth(i).locator('.pillar-dashes i.active')).toHaveCount(1)
-    await expect(cards.nth(i).locator('.pillar-media img').first()).toHaveAttribute('src', /public-media\.essexfr\.org\/media\/staging\/astro-public\/home\//)
+    await expect(cards.nth(i).locator('.pillar-media img').first()).toHaveAttribute('src', /public-media\.essexfr\.org\/media\/astro-public\/home\//)
   }
   // Maps card spans the full grid; the others pair up below (single column on mobile)
   const grid = await page.locator('.pillar-grid').boundingBox()
@@ -415,7 +415,7 @@ test('R2 images load (family photo, pillar slideshows, featured sets)', async ({
   expect(n).toBe(21) // 11 pillar + 9 featured (3 sets × 3) + 1 family photo
   for (let i = 0; i < n; i++) {
     const src = await imgs.nth(i).getAttribute('src')
-    expect(src).toContain('public-media.essexfr.org/media/staging/astro-public/')
+    expect(src).toContain('public-media.essexfr.org/media/astro-public/')
   }
   await expect.poll(() =>
     imgs.first().evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true)

@@ -47,7 +47,7 @@ describe('hero floating cards (mockup collage)', () => {
     expect(heroPieces).toHaveLength(4)
     expect(heroPieces.map((x) => x.cls)).toEqual(['hero-map', 'hero-church', 'hero-will', 'hero-photo'])
     for (const x of heroPieces) {
-      expect(x.src).toMatch(/public-media\.essexfr\.org\/media\/staging\/astro-public\/home\/hero-\w+\.webp$/)
+      expect(x.src).toMatch(/public-media\.essexfr\.org\/media\/astro-public\/home\/hero-\w+\.webp$/)
       expect(x.alt.length).toBeGreaterThan(3)
     }
   })

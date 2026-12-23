@@ -18,7 +18,7 @@
    "essex"
   ],
   "heroImage": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/intro-maldon-meeting-house-960.webp",
+   "src": "https://public-media.essexfr.org/media/astro-public/learning/intro-maldon-meeting-house-960.webp",
    "width": 845,
    "height": 634,
    "alt": "Maldon Quaker Meeting House, a low rectangular brick building with a hipped roof and an enclosed gabled porch.",
@@ -27,7 +27,7 @@
    "sourceLabel": "Geograph",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maldon%2C_meeting_house_-_geograph.org.uk_-_1863672.jpg",
    "layout": "full",
-   "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/intro-maldon-meeting-house-480.webp 480w, https://public-media.essexfr.org/media/staging/astro-public/learning/intro-maldon-meeting-house-960.webp 845w"
+   "srcset": "https://public-media.essexfr.org/media/astro-public/learning/intro-maldon-meeting-house-480.webp 480w, https://public-media.essexfr.org/media/astro-public/learning/intro-maldon-meeting-house-960.webp 845w"
   },
   "blocks": [
    {
@@ -44,7 +44,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/intro-wesley-preaching-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/intro-wesley-preaching-720.webp",
      "width": 720,
      "height": 592,
      "alt": "John Wesley Preaching",
@@ -53,7 +53,7 @@
      "sourceLabel": "Wellcome Collection · CC BY 4.0",
      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Wesley_preaching_outside_a_church._Engraving._Wellcome_V0006868.jpg",
      "layout": "left",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/intro-wesley-preaching-720.webp 720w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/intro-wesley-preaching-720.webp 720w"
     }
    },
    {
@@ -99,7 +99,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/intro-thaxted-st-john-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/intro-thaxted-st-john-720.webp",
      "width": 720,
      "height": 480,
      "alt": "St John of Thaxted is built in the English Perpendicular style. Its spire reaches 181 feet, which is the highest in Essex. It has tall arched windows and entries.",
@@ -108,7 +108,7 @@
      "sourceLabel": "Wikimedia Commons",
      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Church_of_St_John_Thaxted%2C_Essex_England_-_from_southeast.jpg",
      "layout": "right",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/intro-thaxted-st-john-720.webp 720w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/intro-thaxted-st-john-720.webp 720w"
     }
    },
    {
@@ -128,7 +128,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/intro-petre-chapel-425.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/intro-petre-chapel-425.webp",
      "width": 425,
      "height": 640,
      "alt": "A Catholic chapel is a style called Decorated, which was a phase of Gothic architecture. A large window with a pointed arch atop an entry with a pointed arch encased by a shallow portico.",
@@ -137,7 +137,7 @@
      "sourceLabel": "Trevor Harris / Geograph · CC BY-SA 2.0",
      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Church%2C_Thorndon_Park_-_geograph.org.uk_-_1209910.jpg",
      "layout": "left",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/intro-petre-chapel-425.webp 425w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/intro-petre-chapel-425.webp 425w"
     }
    },
    {
@@ -157,7 +157,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/intro-maldon-meeting-house-960.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/intro-maldon-meeting-house-960.webp",
      "width": 845,
      "height": 634,
      "alt": "The Meeting House is 1.5 stories high, is shaped as a rectangular, and has a hip roof. The trim is white. The windows are tall with round tops. There are no windows on the front façade but bricks are recessed in the shape of windows. The entry is an enclosed porched with a gable roof.",
@@ -166,7 +166,7 @@
      "sourceLabel": "Geograph",
      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maldon%2C_meeting_house_-_geograph.org.uk_-_1863672.jpg",
      "layout": "right",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/intro-maldon-meeting-house-480.webp 480w, https://public-media.essexfr.org/media/staging/astro-public/learning/intro-maldon-meeting-house-960.webp 845w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/intro-maldon-meeting-house-480.webp 480w, https://public-media.essexfr.org/media/astro-public/learning/intro-maldon-meeting-house-960.webp 845w"
     }
    },
    {
@@ -248,10 +248,10 @@
   "oldPath": "/posts/acts-of-parliament",
   "sourceNote": "Editorial note: the full Acts of Parliament article currently lives in the Payload CMS and could not be exported for this preview. This page is assembled only from the existing catalog entry, passages quoted from the sibling Learning articles linked below, and the portraits already in the site archive. It will be replaced by the full CMS text before cutover.",
   "heroImage": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/acts-of-parliament-henry-viii-960.webp",
+   "src": "https://public-media.essexfr.org/media/astro-public/learning/acts-of-parliament-henry-viii-960.webp",
    "alt": "Portrait of King Henry VIII",
    "title": "King Henry VIII",
-   "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/acts-of-parliament-henry-viii-480.webp 480w, https://public-media.essexfr.org/media/staging/astro-public/learning/acts-of-parliament-henry-viii-960.webp 960w",
+   "srcset": "https://public-media.essexfr.org/media/astro-public/learning/acts-of-parliament-henry-viii-480.webp 480w, https://public-media.essexfr.org/media/astro-public/learning/acts-of-parliament-henry-viii-960.webp 960w",
    "width": 960,
    "height": 715,
    "context": "Henry VIII (1491–1547), king of England from 1509 to 1547, whose reign included the break with Rome and the Dissolution of the Monasteries.",
@@ -281,20 +281,20 @@
     "type": "figurePair",
     "images": [
      {
-      "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/king-henry-viii-720.webp",
+      "src": "https://public-media.essexfr.org/media/astro-public/learning/king-henry-viii-720.webp",
       "alt": "Portrait of King Henry VIII",
       "title": "King Henry VIII",
-      "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/king-henry-viii-720.webp 720w",
+      "srcset": "https://public-media.essexfr.org/media/astro-public/learning/king-henry-viii-720.webp 720w",
       "width": 720,
       "height": 862,
       "context": "Henry VIII (1491–1547), king of England from 1509 to 1547, whose reign included the break with Rome and the Dissolution of the Monasteries.",
       "sourceLabel": "Supplied image · rights not verified"
      },
      {
-      "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/queen-elizabeth-i-720.webp",
+      "src": "https://public-media.essexfr.org/media/astro-public/learning/queen-elizabeth-i-720.webp",
       "alt": "Portrait of Queen Elizabeth I",
       "title": "Queen Elizabeth I",
-      "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/queen-elizabeth-i-720.webp 720w",
+      "srcset": "https://public-media.essexfr.org/media/astro-public/learning/queen-elizabeth-i-720.webp 720w",
       "width": 720,
       "height": 1064,
       "context": "Elizabeth I (1533–1603), queen of England and Ireland from 1558 to 1603, who restored a Protestant Church of England through the Elizabethan religious settlement.",
@@ -328,20 +328,20 @@
     "type": "figurePair",
     "images": [
      {
-      "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/george-fox-631.webp",
+      "src": "https://public-media.essexfr.org/media/astro-public/learning/george-fox-631.webp",
       "alt": "Portrait of George Fox",
       "title": "George Fox",
-      "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/george-fox-631.webp 631w",
+      "srcset": "https://public-media.essexfr.org/media/astro-public/learning/george-fox-631.webp 631w",
       "width": 631,
       "height": 799,
       "context": "George Fox (1624–1691) was an English Dissenter and a founder of the Religious Society of Friends, commonly called Quakers. No portrait of Fox is authenticated as painted from life.",
       "sourceLabel": "Supplied image · rights not verified"
      },
      {
-      "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/bonnie-prince-charlie-720.webp",
+      "src": "https://public-media.essexfr.org/media/astro-public/learning/bonnie-prince-charlie-720.webp",
       "alt": "Portrait of Bonnie Prince Charlie",
       "title": "Bonnie Prince Charlie",
-      "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/bonnie-prince-charlie-720.webp 720w",
+      "srcset": "https://public-media.essexfr.org/media/astro-public/learning/bonnie-prince-charlie-720.webp 720w",
       "width": 720,
       "height": 881,
       "context": "Prince Charles Edward Stuart (1720–1788), grandson of James II and known as Bonnie Prince Charlie or the Young Pretender, led the Jacobite rising of 1745.",
@@ -404,7 +404,7 @@
    "essex"
   ],
   "heroImage": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-history-ingatestone-hall-hero-960.webp",
+   "src": "https://public-media.essexfr.org/media/astro-public/learning/catholic-history-ingatestone-hall-hero-960.webp",
    "alt": "Ingatestone Hall, a red-brick Tudor manor house in Essex, seen across its lawn under a blue sky.",
    "title": "Ingatestone Hall",
    "context": "Ingatestone Hall was built by Sir William Petre in the sixteenth century and became a centre of Catholic life in Essex.",
@@ -412,7 +412,7 @@
    "width": 960,
    "height": 480,
    "presentation": "standard",
-   "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-history-ingatestone-hall-hero-480.webp 480w, https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-history-ingatestone-hall-hero-960.webp 960w"
+   "srcset": "https://public-media.essexfr.org/media/astro-public/learning/catholic-history-ingatestone-hall-hero-480.webp 480w, https://public-media.essexfr.org/media/astro-public/learning/catholic-history-ingatestone-hall-hero-960.webp 960w"
   },
   "blocks": [
    {
@@ -424,7 +424,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-history-kjv-bible-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/catholic-history-kjv-bible-720.webp",
      "width": 432,
      "height": 648,
      "alt": "Cover of an edition of the King James Version of the Bible.",
@@ -432,7 +432,7 @@
      "context": "The King James Version, first published in 1611, became the authorised English Bible of the Church of England.",
      "presentation": "portrait",
      "layout": "left",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-history-kjv-bible-720.webp 432w",
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/catholic-history-kjv-bible-720.webp 432w",
      "sourceLabel": "Supplied image · rights not verified"
     }
    },
@@ -451,14 +451,14 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-history-dunkeld-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/catholic-history-dunkeld-720.webp",
      "width": 720,
      "height": 424,
      "alt": "Historical illustration of the fighting at Dunkeld in 1689.",
      "title": "Defence of Dunkeld, 1689",
      "context": "The Jacobite uprisings mixed Catholicism with the politics of the monarchy and added a new religious dimension to political conflict.",
      "layout": "right",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-history-dunkeld-720.webp 720w",
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/catholic-history-dunkeld-720.webp 720w",
      "sourceLabel": "Supplied image · rights not verified"
     }
    },
@@ -475,14 +475,14 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-history-wedding-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/catholic-history-wedding-720.webp",
      "width": 634,
      "height": 634,
      "alt": "Painting depicting a wedding ceremony in a historic interior.",
      "title": "Historical wedding scene",
      "context": "A historical wedding scene, used as an illustration of the marriage customs discussed in this section.",
      "layout": "left",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-history-wedding-720.webp 634w",
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/catholic-history-wedding-720.webp 634w",
      "sourceLabel": "Supplied image · rights not verified"
     }
    },
@@ -499,14 +499,14 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-history-national-archives-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/catholic-history-national-archives-720.webp",
      "width": 720,
      "height": 494,
      "alt": "Photograph of the entrance to The National Archives at Kew.",
      "title": "The National Archives — entrance",
      "context": "The National Archives at Kew holds research guides for Catholics and Nonconformists.",
      "layout": "right",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-history-national-archives-720.webp 720w",
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/catholic-history-national-archives-720.webp 720w",
      "sourceLabel": "Supplied image · rights not verified"
     }
    },
@@ -527,7 +527,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-history-ingatestone-hall-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/catholic-history-ingatestone-hall-720.webp",
      "width": 720,
      "height": 540,
      "alt": "Ingatestone Hall in Essex, a Tudor manor house, photographed in May 2003.",
@@ -536,7 +536,7 @@
      "sourceLabel": "John S. Turner / Geograph",
      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ingatestone_Hall_-_geograph.org.uk_-_4578042.jpg",
      "layout": "left",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-history-ingatestone-hall-720.webp 720w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/catholic-history-ingatestone-hall-720.webp 720w"
     }
    },
    {
@@ -609,13 +609,13 @@
    "essex"
   ],
   "heroImage": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-parishes-south-weald-church-960.webp",
+   "src": "https://public-media.essexfr.org/media/astro-public/learning/catholic-parishes-south-weald-church-960.webp",
    "width": 960,
    "height": 640,
    "alt": "St Peter's Church, South Weald.",
    "title": "St Peter's, South Weald",
    "context": "St Peter's, South Weald, one of the parishes whose Catholic families are traced in this article.",
-   "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-parishes-south-weald-church-480.webp 480w, https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-parishes-south-weald-church-960.webp 960w",
+   "srcset": "https://public-media.essexfr.org/media/astro-public/learning/catholic-parishes-south-weald-church-480.webp 480w, https://public-media.essexfr.org/media/astro-public/learning/catholic-parishes-south-weald-church-960.webp 960w",
    "sourceLabel": "Supplied image · rights not verified"
   },
   "blocks": [
@@ -633,14 +633,14 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-parishes-brentwood-early-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/catholic-parishes-brentwood-early-720.webp",
      "width": 720,
      "height": 415,
      "alt": "Brentwood in the early 1900s.",
      "title": "Brentwood in the early 1900s",
      "context": "A view of Brentwood in the early twentieth century.",
      "layout": "left",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-parishes-brentwood-early-720.webp 720w",
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/catholic-parishes-brentwood-early-720.webp 720w",
      "sourceLabel": "Supplied image · rights not verified"
     }
    },
@@ -674,14 +674,14 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-parishes-brentwood-cathedral-500.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/catholic-parishes-brentwood-cathedral-500.webp",
      "width": 500,
      "height": 500,
      "alt": "The front of Brentwood Cathedral.",
      "title": "Brentwood Cathedral",
      "context": "After the Emancipation Act of 1829, Catholics built a cathedral in Brentwood.",
      "layout": "right",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-parishes-brentwood-cathedral-500.webp 500w",
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/catholic-parishes-brentwood-cathedral-500.webp 500w",
      "sourceLabel": "Supplied image · rights not verified"
     }
    },
@@ -714,14 +714,14 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-parishes-weald-hall-600.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/catholic-parishes-weald-hall-600.webp",
      "width": 528,
      "height": 342,
      "alt": "Engraving of Weald Hall.",
      "title": "Weald Hall engraving",
      "context": "Weald Hall stood as a prominent estate near Brentwood.",
      "layout": "left",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-parishes-weald-hall-600.webp 528w",
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/catholic-parishes-weald-hall-600.webp 528w",
      "sourceLabel": "Supplied image · rights not verified"
     }
    },
@@ -743,14 +743,14 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-parishes-pilgrim-hall-600.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/catholic-parishes-pilgrim-hall-600.webp",
      "width": 600,
      "height": 296,
      "alt": "Pilgrim Hall.",
      "title": "Pilgrim Hall",
      "context": "In 1814 Emanuel Dias Santos bought Pilgrims Hall and began to say Mass there.",
      "layout": "right",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-parishes-pilgrim-hall-600.webp 600w",
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/catholic-parishes-pilgrim-hall-600.webp 600w",
      "sourceLabel": "Supplied image · rights not verified"
     }
    },
@@ -780,14 +780,14 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-parishes-harwich-600.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/catholic-parishes-harwich-600.webp",
      "width": 600,
      "height": 366,
      "alt": "Nineteenth-century engraving of Harwich.",
      "title": "Harwich engraving",
      "context": "Essex ports received Papists arriving from the Continent and quietly helped others escape English law.",
      "layout": "left",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-parishes-harwich-600.webp 600w",
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/catholic-parishes-harwich-600.webp 600w",
      "sourceLabel": "Supplied image · rights not verified"
     }
    },
@@ -817,14 +817,14 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-parishes-sir-edward-petre-539.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/catholic-parishes-sir-edward-petre-539.webp",
      "width": 539,
      "height": 304,
      "alt": "Portrait of Sir Edward Petre.",
      "title": "Sir Edward Petre",
      "context": "Father Edward Petre entered the Society of Jesus in 1671 and later became confessor to King James II.",
      "layout": "right",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-parishes-sir-edward-petre-539.webp 539w",
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/catholic-parishes-sir-edward-petre-539.webp 539w",
      "sourceLabel": "Supplied image · rights not verified"
     }
    },
@@ -854,14 +854,14 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-parishes-waldegrave-effigy-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/catholic-parishes-waldegrave-effigy-720.webp",
      "width": 720,
      "height": 405,
      "alt": "Weathered medieval effigy of Sir Edward Waldegrave.",
      "title": "Sir Edward Waldegrave effigy",
      "context": "Sir Edward Waldegrave of Navestock was imprisoned in the Tower of London for recusancy in 1551.",
      "layout": "left",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-parishes-waldegrave-effigy-720.webp 720w",
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/catholic-parishes-waldegrave-effigy-720.webp 720w",
      "sourceLabel": "Supplied image · rights not verified"
     }
    },
@@ -895,7 +895,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-parishes-kelvedon-hall-640.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/catholic-parishes-kelvedon-hall-640.webp",
      "width": 640,
      "height": 424,
      "alt": "Kelvedon Hall viewed across its lake.",
@@ -908,7 +908,7 @@
      "license": "CC BY-SA 2.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
      "layout": "right",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-parishes-kelvedon-hall-640.webp 640w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/catholic-parishes-kelvedon-hall-640.webp 640w"
     }
    },
    {
@@ -933,14 +933,14 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-parishes-william-byrd-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/catholic-parishes-william-byrd-720.webp",
      "width": 720,
      "height": 480,
      "alt": "Portrait of the composer William Byrd.",
      "title": "William Byrd — portrait",
      "context": "William Byrd moved to Stondon Massey in 1594 to enjoy the patronage of Lord Petre and composed worship music for the Catholics of Essex.",
      "layout": "left",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/catholic-parishes-william-byrd-720.webp 720w",
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/catholic-parishes-william-byrd-720.webp 720w",
      "sourceLabel": "Supplied image · rights not verified"
     }
    },
@@ -1035,13 +1035,13 @@
    "essex"
   ],
   "heroImage": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/petre-hero-estate-960.webp",
+   "src": "https://public-media.essexfr.org/media/astro-public/learning/petre-hero-estate-960.webp",
    "width": 845,
    "height": 532,
    "alt": "A country estate beside water, used as the article illustration.",
    "title": "The Petre estate",
    "context": "An illustrative image supplied with the article. Its original identity and reuse rights are unverified.",
-   "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/petre-hero-estate-480.webp 480w, https://public-media.essexfr.org/media/staging/astro-public/learning/petre-hero-estate-960.webp 845w",
+   "srcset": "https://public-media.essexfr.org/media/astro-public/learning/petre-hero-estate-480.webp 480w, https://public-media.essexfr.org/media/astro-public/learning/petre-hero-estate-960.webp 845w",
    "sourceLabel": "Supplied image · rights not verified"
   },
   "blocks": [
@@ -1068,14 +1068,14 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/petre-ingatestone-hall-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/petre-ingatestone-hall-720.webp",
      "width": 720,
      "height": 391,
      "alt": "An 1818 sketch of Ingatestone Hall, showing a U-shaped house with a round carriageway between the two wings.",
      "title": "Ingatestone Hall",
      "context": "An 1818 sketch of Ingatestone Hall, attributed in the mockup to T. Barber. Original attribution and rights are unverified.",
      "layout": "left",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/petre-ingatestone-hall-720.webp 720w",
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/petre-ingatestone-hall-720.webp 720w",
      "sourceLabel": "Supplied image · rights not verified"
     }
    },
@@ -1100,7 +1100,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/petre-thorndon-hall-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/petre-thorndon-hall-720.webp",
      "width": 720,
      "height": 534,
      "alt": "Engraving of Thorndon Hall, with the Palladian house, lawns, trees, and deer in the foreground.",
@@ -1112,7 +1112,7 @@
      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
      "dateLabel": "Published 1825",
      "layout": "right",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/petre-thorndon-hall-720.webp 720w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/petre-thorndon-hall-720.webp 720w"
     }
    },
    {
@@ -1140,11 +1140,11 @@
     "entries": [
      {
       "image": {
-       "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/petre-sir-william-400.webp",
+       "src": "https://public-media.essexfr.org/media/astro-public/learning/petre-sir-william-400.webp",
        "alt": "Portrait of Sir William Petre wearing a heavy cloak and round cap.",
        "title": "Sir William Petre K.G.",
        "context": "Sir William Petre was Secretary of State for Henry VIII, Queen Mary, and Elizabeth I.",
-       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/petre-sir-william-400.webp 400w",
+       "srcset": "https://public-media.essexfr.org/media/astro-public/learning/petre-sir-william-400.webp 400w",
        "width": 400,
        "height": 400,
        "sourceLabel": "Supplied image · rights not verified"
@@ -1155,11 +1155,11 @@
      },
      {
       "image": {
-       "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/petre-01-john-400.webp",
+       "src": "https://public-media.essexfr.org/media/astro-public/learning/petre-01-john-400.webp",
        "alt": "Portrait of John, 1st Baron Petre, standing in Elizabethan dress with a trimmed goatee.",
        "title": "John, 1st Baron Petre",
        "context": "John was a talented musician and patron of William Byrd.",
-       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/petre-01-john-400.webp 400w",
+       "srcset": "https://public-media.essexfr.org/media/astro-public/learning/petre-01-john-400.webp 400w",
        "width": 400,
        "height": 400,
        "sourceLabel": "Supplied image · rights not verified"
@@ -1170,11 +1170,11 @@
      },
      {
       "image": {
-       "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/petre-02-william-398.webp",
+       "src": "https://public-media.essexfr.org/media/astro-public/learning/petre-02-william-398.webp",
        "alt": "Portrait of William Petre with an angular face, bushy goatee, and a ruffled collar.",
        "title": "William, 2nd Baron Petre",
        "context": "William was educated at Oxford and Middle Temple, becoming a barrister.",
-       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/petre-02-william-398.webp 398w",
+       "srcset": "https://public-media.essexfr.org/media/astro-public/learning/petre-02-william-398.webp 398w",
        "width": 398,
        "height": 400,
        "sourceLabel": "Supplied image · rights not verified"
@@ -1185,11 +1185,11 @@
      },
      {
       "image": {
-       "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/petre-03-robert-397.webp",
+       "src": "https://public-media.essexfr.org/media/astro-public/learning/petre-03-robert-397.webp",
        "alt": "Portrait of Robert, 3rd Baron Petre, wearing a wig and shoulder collar.",
        "title": "Robert, 3rd Baron Petre",
        "context": "Robert enjoyed his title for approximately one year.",
-       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/petre-03-robert-397.webp 397w",
+       "srcset": "https://public-media.essexfr.org/media/astro-public/learning/petre-03-robert-397.webp 397w",
        "width": 397,
        "height": 400,
        "sourceLabel": "Supplied image · rights not verified"
@@ -1200,11 +1200,11 @@
      },
      {
       "image": {
-       "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/petre-04-william-378.webp",
+       "src": "https://public-media.essexfr.org/media/astro-public/learning/petre-04-william-378.webp",
        "alt": "Portrait of William, 4th Baron Petre, seated with papers and dressed in Puritan style.",
        "title": "William, 4th Baron Petre",
        "context": "William was imprisoned in the Tower of London for five years following the Popish Plot accusations.",
-       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/petre-04-william-378.webp 378w",
+       "srcset": "https://public-media.essexfr.org/media/astro-public/learning/petre-04-william-378.webp 378w",
        "width": 378,
        "height": 382,
        "sourceLabel": "Supplied image · rights not verified"
@@ -1215,11 +1215,11 @@
      },
      {
       "image": {
-       "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/petre-05-shield-364.webp",
+       "src": "https://public-media.essexfr.org/media/astro-public/learning/petre-05-shield-364.webp",
        "alt": "The shield of Lord Petre, with a diagonal yellow stripe separating two red sections, each bearing a clam shell.",
        "title": "John, 5th Baron Petre",
        "context": "John was Baron for a mere 17 days.",
-       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/petre-05-shield-364.webp 364w",
+       "srcset": "https://public-media.essexfr.org/media/astro-public/learning/petre-05-shield-364.webp 364w",
        "width": 364,
        "height": 367,
        "sourceLabel": "Supplied image · rights not verified"
@@ -1230,11 +1230,11 @@
      },
      {
       "image": {
-       "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/petre-06-thomas-376.webp",
+       "src": "https://public-media.essexfr.org/media/astro-public/learning/petre-06-thomas-376.webp",
        "alt": "Portrait of Thomas, 6th Baron Petre, wearing a wig with his hand on his hip.",
        "title": "Thomas, 6th Baron Petre",
        "context": "Thomas was appointed Lord Lieutenant of Essex after James II became king.",
-       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/petre-06-thomas-376.webp 376w",
+       "srcset": "https://public-media.essexfr.org/media/astro-public/learning/petre-06-thomas-376.webp 376w",
        "width": 376,
        "height": 377,
        "sourceLabel": "Supplied image · rights not verified"
@@ -1245,11 +1245,11 @@
      },
      {
       "image": {
-       "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/petre-07-robert-400.webp",
+       "src": "https://public-media.essexfr.org/media/astro-public/learning/petre-07-robert-400.webp",
        "alt": "Portrait of Robert, 7th Baron Petre, with a kind face and a scarf-like collar.",
        "title": "Robert, 7th Baron Petre",
        "context": "Robert died of smallpox at age 24; his wife was six months pregnant with Robert James.",
-       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/petre-07-robert-400.webp 400w",
+       "srcset": "https://public-media.essexfr.org/media/astro-public/learning/petre-07-robert-400.webp 400w",
        "width": 400,
        "height": 400,
        "sourceLabel": "Supplied image · rights not verified"
@@ -1260,11 +1260,11 @@
      },
      {
       "image": {
-       "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/petre-08-pineapple-400.webp",
+       "src": "https://public-media.essexfr.org/media/astro-public/learning/petre-08-pineapple-400.webp",
        "alt": "Painting of a hothouse pineapple, a luxury in the eighteenth century.",
        "title": "Robert James, 8th Baron Petre",
        "context": "Robert served his dinner guests pineapple grown in Thorndon’s hothouses.",
-       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/petre-08-pineapple-400.webp 400w",
+       "srcset": "https://public-media.essexfr.org/media/astro-public/learning/petre-08-pineapple-400.webp 400w",
        "width": 400,
        "height": 400,
        "sourceLabel": "Supplied image · rights not verified"
@@ -1275,11 +1275,11 @@
      },
      {
       "image": {
-       "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/petre-09-robert-361.webp",
+       "src": "https://public-media.essexfr.org/media/astro-public/learning/petre-09-robert-361.webp",
        "alt": "Portrait of Robert Petre and his son, George, in eighteenth-century dress.",
        "title": "Robert, 9th Baron Petre",
        "context": "Robert is remembered for his philanthropy and his work for Catholic emancipation.",
-       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/petre-09-robert-361.webp 361w",
+       "srcset": "https://public-media.essexfr.org/media/astro-public/learning/petre-09-robert-361.webp 361w",
        "width": 361,
        "height": 375,
        "sourceLabel": "Supplied image · rights not verified"
@@ -1290,11 +1290,11 @@
      },
      {
       "image": {
-       "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/petre-10-robert-edward-384.webp",
+       "src": "https://public-media.essexfr.org/media/astro-public/learning/petre-10-robert-edward-384.webp",
        "alt": "Portrait of Robert Edward, 10th Baron Petre, dressed as a gentleman of the early 1800s.",
        "title": "Robert Edward, 10th Baron Petre",
        "context": "Robert held his ancestral title for only eight years.",
-       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/petre-10-robert-edward-384.webp 384w",
+       "srcset": "https://public-media.essexfr.org/media/astro-public/learning/petre-10-robert-edward-384.webp 384w",
        "width": 384,
        "height": 400,
        "sourceLabel": "Supplied image · rights not verified"
@@ -1305,11 +1305,11 @@
      },
      {
       "image": {
-       "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/petre-11-william-389.webp",
+       "src": "https://public-media.essexfr.org/media/astro-public/learning/petre-11-william-389.webp",
        "alt": "Portrait of William, 11th Baron Petre, in Victorian robes.",
        "title": "William, 11th Baron Petre",
        "context": "William was the first Baron Petre since 1678 to take his seat in the House of Lords.",
-       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/petre-11-william-389.webp 389w",
+       "srcset": "https://public-media.essexfr.org/media/astro-public/learning/petre-11-william-389.webp 389w",
        "width": 389,
        "height": 400,
        "sourceLabel": "Supplied image · rights not verified"
@@ -1408,7 +1408,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/protestant-tradition-wycliffe-592.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/protestant-tradition-wycliffe-592.webp",
      "width": 592,
      "height": 800,
      "alt": "Portrait of John Wycliffe.",
@@ -1420,7 +1420,7 @@
      "sourceUrl": "https://www.npg.org.uk/collections/search/portrait/mw218122/John-Wyclif",
      "presentation": "portrait",
      "layout": "left",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/protestant-tradition-wycliffe-592.webp 592w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/protestant-tradition-wycliffe-592.webp 592w"
     }
    },
    {
@@ -1458,7 +1458,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/protestant-tradition-buxton-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/protestant-tradition-buxton-720.webp",
      "width": 720,
      "height": 946,
      "alt": "Portrait of Sir Thomas Fowell Buxton.",
@@ -1468,7 +1468,7 @@
      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Fowell_Buxton_portrait.jpg",
      "presentation": "portrait",
      "layout": "right",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/protestant-tradition-buxton-720.webp 720w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/protestant-tradition-buxton-720.webp 720w"
     }
    },
    {
@@ -1498,7 +1498,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/protestant-tradition-locke-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/protestant-tradition-locke-720.webp",
      "width": 720,
      "height": 1010,
      "alt": "Portrait of John Locke.",
@@ -1508,7 +1508,7 @@
      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Locke.jpg",
      "presentation": "portrait",
      "layout": "left",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/protestant-tradition-locke-720.webp 720w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/protestant-tradition-locke-720.webp 720w"
     }
    },
    {
@@ -1598,7 +1598,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/protestant-parishes-coggeshall-chapel-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/protestant-parishes-coggeshall-chapel-720.webp",
      "width": 720,
      "height": 576,
      "alt": "A former chapel meeting house exterior.",
@@ -1611,7 +1611,7 @@
      "license": "CC BY-SA 2.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
      "layout": "left",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/protestant-parishes-coggeshall-chapel-720.webp 720w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/protestant-parishes-coggeshall-chapel-720.webp 720w"
     }
    },
    {
@@ -2016,7 +2016,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/protestant-parishes-spurgeon-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/protestant-parishes-spurgeon-720.webp",
      "width": 720,
      "height": 1127,
      "alt": "Portrait of Charles Spurgeon.",
@@ -2026,7 +2026,7 @@
      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portrait_of_C._H._Spurgeon_%284671161%29.jpg",
      "presentation": "portrait",
      "layout": "right",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/protestant-parishes-spurgeon-720.webp 720w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/protestant-parishes-spurgeon-720.webp 720w"
     }
    },
    {
@@ -2056,7 +2056,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/protestant-parishes-owen-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/protestant-parishes-owen-720.webp",
      "width": 720,
      "height": 995,
      "alt": "Portrait of John Owen.",
@@ -2066,7 +2066,7 @@
      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portrait_of_John_Owen_%284670247%29.jpg",
      "presentation": "portrait",
      "layout": "left",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/protestant-parishes-owen-720.webp 720w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/protestant-parishes-owen-720.webp 720w"
     }
    },
    {
@@ -2110,7 +2110,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/protestant-parishes-whitefield-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/protestant-parishes-whitefield-720.webp",
      "width": 558,
      "height": 805,
      "alt": "Engraving of George Whitefield.",
@@ -2120,7 +2120,7 @@
      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portrait_of_Rev._George_Whitefield%2C_M.A_%284674414%29.jpg",
      "presentation": "portrait",
      "layout": "right",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/protestant-parishes-whitefield-720.webp 558w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/protestant-parishes-whitefield-720.webp 558w"
     }
    },
    {
@@ -2279,7 +2279,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/dissenting-voices-quaker-meeting-house-513.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/dissenting-voices-quaker-meeting-house-513.webp",
      "width": 513,
      "height": 386,
      "alt": "A building signed Quaker Meeting House, Chelmsford.",
@@ -2288,7 +2288,7 @@
      "sourceLabel": "Quakers in Britain — contextual source, not confirmed photo credit",
      "sourceUrl": "https://www.quaker.org.uk/meetings",
      "layout": "left",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/dissenting-voices-quaker-meeting-house-513.webp 513w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/dissenting-voices-quaker-meeting-house-513.webp 513w"
     }
    },
    {
@@ -2308,7 +2308,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/dissenting-voices-fleet-marriages-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/dissenting-voices-fleet-marriages-720.webp",
      "width": 634,
      "height": 429,
      "alt": "Victorian wood engraving depicting marriages taking place in the Fleet prison area of London.",
@@ -2317,7 +2317,7 @@
      "sourceLabel": "Robert Chambers, Book of Days · Public domain",
      "sourceUrl": "https://commons.wikimedia.org/wiki/File:FleetStreetMarriage_300dpi.jpg",
      "layout": "right",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/dissenting-voices-fleet-marriages-720.webp 634w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/dissenting-voices-fleet-marriages-720.webp 634w"
     }
    },
    {
@@ -2331,7 +2331,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/dissenting-voices-fleet-wedding-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/dissenting-voices-fleet-wedding-720.webp",
      "width": 720,
      "height": 527,
      "alt": "Satirical print of a Fleet wedding on 20 October 1747.",
@@ -2340,7 +2340,7 @@
      "sourceLabel": "British Museum · Commons marks scan public domain; museum lists CC BY-NC-SA 4.0",
      "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_Fleet_wedding_between_a_brisk_young_sailor_%26_his_landlady%27s_daughter_at_Rederiff_%28BM_1880%2C1113.3250%29.jpg",
      "layout": "left",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/dissenting-voices-fleet-wedding-720.webp 720w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/dissenting-voices-fleet-wedding-720.webp 720w"
     }
    },
    {
@@ -2356,7 +2356,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/dissenting-voices-book-of-common-prayer-500.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/dissenting-voices-book-of-common-prayer-500.webp",
      "width": 500,
      "height": 717,
      "alt": "Title page of the 1559 Book of Common Prayer, from an edition printed in 1562.",
@@ -2365,7 +2365,7 @@
      "sourceLabel": "Richard Jugge and John Cawood · Public domain",
      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Title_page_of_1559_Book_of_Common_Prayer.png",
      "layout": "right",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/dissenting-voices-book-of-common-prayer-500.webp 500w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/dissenting-voices-book-of-common-prayer-500.webp 500w"
     }
    },
    {
@@ -2574,7 +2574,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/church-attendance-congregational-church-447.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/church-attendance-congregational-church-447.webp",
      "width": 447,
      "height": 447,
      "alt": "Congregational Church of Southend",
@@ -2583,7 +2583,7 @@
      "sourceLabel": "Candidate source supplied by user · not verified",
      "sourceUrl": "http://www.simonmccormack.co.uk/images/e15-1.jpg",
      "layout": "left",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/church-attendance-congregational-church-447.webp 447w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/church-attendance-congregational-church-447.webp 447w"
     }
    },
    {
@@ -2607,7 +2607,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/church-attendance-old-chapel-dukinfield-718.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/church-attendance-old-chapel-dukinfield-718.webp",
      "width": 718,
      "height": 539,
      "alt": "Old Chapel, Dukinfield",
@@ -2615,7 +2615,7 @@
      "context": "Interior photograph showing the organ, galleries and pulpit — an out-of-county example (Dukinfield is in Greater Manchester, not Essex) of the pulpit-and-gallery layout characteristic of Nonconformist architecture. Exact photographer and date remain unverified.",
      "sourceLabel": "Image supplied by user · attribution and rights unverified",
      "layout": "right",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/church-attendance-old-chapel-dukinfield-718.webp 718w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/church-attendance-old-chapel-dukinfield-718.webp 718w"
     }
    },
    {
@@ -2657,7 +2657,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/church-attendance-thomas-fowell-buxton-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/church-attendance-thomas-fowell-buxton-720.webp",
      "width": 720,
      "height": 946,
      "alt": "Sir Thomas Fowell Buxton (1786–1845)",
@@ -2665,7 +2665,7 @@
      "context": "Engraved portrait supplied by the user. The engraver and edition have not been independently established.",
      "sourceLabel": "Image supplied by user · attribution and rights unverified",
      "layout": "left",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/church-attendance-thomas-fowell-buxton-720.webp 720w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/church-attendance-thomas-fowell-buxton-720.webp 720w"
     }
    },
    {
@@ -2689,7 +2689,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/church-attendance-john-owen-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/church-attendance-john-owen-720.webp",
      "width": 720,
      "height": 892,
      "alt": "John Owen (1616–1683)",
@@ -2697,7 +2697,7 @@
      "context": "Portrait identified as John Owen by the user. Artist and collection attribution remain unverified.",
      "sourceLabel": "Image supplied by user · attribution and rights unverified",
      "layout": "right",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/church-attendance-john-owen-720.webp 720w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/church-attendance-john-owen-720.webp 720w"
     }
    },
    {
@@ -2835,7 +2835,7 @@
    "family history"
   ],
   "heroImage": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/stories-warley-camp-review-720.webp",
+   "src": "https://public-media.essexfr.org/media/astro-public/learning/stories-warley-camp-review-720.webp",
    "width": 720,
    "height": 471,
    "alt": "Troops drawn up in ranks before tents on Warley Common, Essex, with cannon in the foreground",
@@ -2848,7 +2848,7 @@
    "license": "Public domain",
    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
    "layout": "full",
-   "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/stories-warley-camp-review-480.webp 480w, https://public-media.essexfr.org/media/staging/astro-public/learning/stories-warley-camp-review-720.webp 720w"
+   "srcset": "https://public-media.essexfr.org/media/astro-public/learning/stories-warley-camp-review-480.webp 480w, https://public-media.essexfr.org/media/astro-public/learning/stories-warley-camp-review-720.webp 720w"
   },
   "blocks": [
    {
@@ -2889,7 +2889,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/stories-dagenham-breach-plan-335.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/stories-dagenham-breach-plan-335.webp",
      "width": 335,
      "height": 785,
      "alt": "Engraved plan showing the breach in the Thames bank at Dagenham and the flooded marshland behind it",
@@ -2902,7 +2902,7 @@
      "license": "Public domain",
      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
      "layout": "left",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/stories-dagenham-breach-plan-335.webp 335w",
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/stories-dagenham-breach-plan-335.webp 335w",
      "presentation": "portrait"
     }
    },
@@ -2927,7 +2927,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/stories-velvet-weaver-weigel-480.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/stories-velvet-weaver-weigel-480.webp",
      "width": 480,
      "height": 734,
      "alt": "Engraving of a weaver working at a large loom in a workshop",
@@ -2940,7 +2940,7 @@
      "license": "Public domain",
      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
      "layout": "right",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/stories-velvet-weaver-weigel-480.webp 480w",
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/stories-velvet-weaver-weigel-480.webp 480w",
      "presentation": "portrait"
     }
    },
@@ -2961,7 +2961,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/stories-forge-interior-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/stories-forge-interior-720.webp",
      "width": 720,
      "height": 529,
      "alt": "Painting of a blacksmith’s forge interior with smiths working at the hearth and anvil",
@@ -2974,7 +2974,7 @@
      "license": "Creative Commons Public Domain Mark 1.0",
      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
      "layout": "left",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/stories-forge-interior-720.webp 720w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/stories-forge-interior-720.webp 720w"
     }
    },
    {
@@ -3276,7 +3276,7 @@
    "Essex economy"
   ],
   "heroImage": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/trades-wheat-field-naze-720.webp",
+   "src": "https://public-media.essexfr.org/media/astro-public/learning/trades-wheat-field-naze-720.webp",
    "width": 720,
    "height": 480,
    "alt": "A ripe wheat field at sunset near The Naze, Essex",
@@ -3289,7 +3289,7 @@
    "license": "CC BY 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
    "layout": "full",
-   "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/trades-wheat-field-naze-480.webp 480w, https://public-media.essexfr.org/media/staging/astro-public/learning/trades-wheat-field-naze-720.webp 720w"
+   "srcset": "https://public-media.essexfr.org/media/astro-public/learning/trades-wheat-field-naze-480.webp 480w, https://public-media.essexfr.org/media/astro-public/learning/trades-wheat-field-naze-720.webp 720w"
   },
   "blocks": [
    {
@@ -3530,7 +3530,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/trades-dutch-quarter-colchester-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/trades-dutch-quarter-colchester-720.webp",
      "width": 720,
      "height": 540,
      "alt": "Historic timber-framed houses in the Dutch Quarter of Colchester",
@@ -3543,7 +3543,7 @@
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
      "layout": "left",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/trades-dutch-quarter-colchester-720.webp 720w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/trades-dutch-quarter-colchester-720.webp 720w"
     }
    },
    {
@@ -3764,7 +3764,7 @@
    "family history"
   ],
   "heroImage": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/essex-hundreds-1830-720.webp",
+   "src": "https://public-media.essexfr.org/media/astro-public/learning/essex-hundreds-1830-720.webp",
    "width": 720,
    "height": 508,
    "alt": "Map of the historic Hundreds and boroughs of Essex in 1830",
@@ -3776,7 +3776,7 @@
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Essex_Hundreds_1830.png",
    "license": "CC BY-SA 3.0",
    "layout": "full",
-   "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/essex-hundreds-1830-480.webp 480w, https://public-media.essexfr.org/media/staging/astro-public/learning/essex-hundreds-1830-720.webp 720w",
+   "srcset": "https://public-media.essexfr.org/media/astro-public/learning/essex-hundreds-1830-480.webp 480w, https://public-media.essexfr.org/media/astro-public/learning/essex-hundreds-1830-720.webp 720w",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
   },
   "blocks": [
@@ -3808,7 +3808,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/dengie-crops-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/dengie-crops-720.webp",
      "width": 720,
      "height": 445,
      "alt": "Arable fields under a wide sky in the Dengie Hundred, Essex",
@@ -3820,7 +3820,7 @@
      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dengie_Crops_-_geograph.org.uk_-_2854672.jpg",
      "license": "CC BY-SA 2.0",
      "layout": "left",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/dengie-crops-720.webp 720w",
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/dengie-crops-720.webp 720w",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
     }
    },
@@ -3845,7 +3845,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/westbury-wiltshire-tithe-map-1842-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/westbury-wiltshire-tithe-map-1842-720.webp",
      "width": 720,
      "height": 540,
      "alt": "Detail of the 1842 tithe map of Westbury, Wiltshire, showing numbered plots and buildings (example outside Essex)",
@@ -3857,7 +3857,7 @@
      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Westbury_Wiltshire_tithe_map,_1842_(part).jpg",
      "license": "Public domain",
      "layout": "right",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/westbury-wiltshire-tithe-map-1842-720.webp 720w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/westbury-wiltshire-tithe-map-1842-720.webp 720w"
     }
    },
    {
@@ -3877,7 +3877,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/essex-countryside-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/essex-countryside-720.webp",
      "width": 720,
      "height": 476,
      "alt": "Essex countryside with field boundaries, lanes and farmsteads",
@@ -3889,7 +3889,7 @@
      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Essex_Countryside_-_geograph.org.uk_-_2176521.jpg",
      "license": "CC BY-SA 2.0",
      "layout": "left",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/essex-countryside-720.webp 720w",
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/essex-countryside-720.webp 720w",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
     }
    },
@@ -4210,7 +4210,7 @@
    "genealogy"
   ],
   "heroImage": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-thaxted-spire-720.webp",
+   "src": "https://public-media.essexfr.org/media/astro-public/learning/worship-thaxted-spire-720.webp",
    "width": 720,
    "height": 480,
    "alt": "The stone spire of Thaxted parish church rising above the town",
@@ -4223,7 +4223,7 @@
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "layout": "full",
-   "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-thaxted-spire-480.webp 480w, https://public-media.essexfr.org/media/staging/astro-public/learning/worship-thaxted-spire-720.webp 720w"
+   "srcset": "https://public-media.essexfr.org/media/astro-public/learning/worship-thaxted-spire-480.webp 480w, https://public-media.essexfr.org/media/astro-public/learning/worship-thaxted-spire-720.webp 720w"
   },
   "blocks": [
    {
@@ -4281,7 +4281,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-st-peter-on-the-wall-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/worship-st-peter-on-the-wall-720.webp",
      "width": 720,
      "height": 480,
      "alt": "The plain stone Chapel of St Peter-on-the-Wall standing alone near the Essex coast",
@@ -4294,7 +4294,7 @@
      "license": "CC BY-SA 2.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
      "layout": "left",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-st-peter-on-the-wall-720.webp 720w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/worship-st-peter-on-the-wall-720.webp 720w"
     }
    },
    {
@@ -4310,7 +4310,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-copford-apse-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/worship-copford-apse-720.webp",
      "width": 720,
      "height": 481,
      "alt": "The Norman apse at Copford church with medieval wall paintings",
@@ -4323,7 +4323,7 @@
      "license": "CC BY-SA 2.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
      "layout": "right",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-copford-apse-720.webp 720w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/worship-copford-apse-720.webp 720w"
     }
    },
    {
@@ -4339,7 +4339,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-tilty-abbey-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/worship-tilty-abbey-720.webp",
      "width": 720,
      "height": 604,
      "alt": "Surviving stone remains of Tilty Abbey in Essex",
@@ -4352,7 +4352,7 @@
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
      "layout": "left",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-tilty-abbey-720.webp 720w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/worship-tilty-abbey-720.webp 720w"
     }
    },
    {
@@ -4392,7 +4392,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-st-giles-mountnessing-640.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/worship-st-giles-mountnessing-640.webp",
      "width": 640,
      "height": 424,
      "alt": "St Giles Church, Mountnessing, with its timber belfry",
@@ -4405,7 +4405,7 @@
      "license": "CC BY-SA 2.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
      "layout": "right",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-st-giles-mountnessing-640.webp 640w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/worship-st-giles-mountnessing-640.webp 640w"
     }
    },
    {
@@ -4421,7 +4421,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-st-nicholas-ingrave-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/worship-st-nicholas-ingrave-720.webp",
      "width": 720,
      "height": 477,
      "alt": "St Nicholas Church, Ingrave, built in the 18th century",
@@ -4434,7 +4434,7 @@
      "license": "CC BY-SA 2.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
      "layout": "left",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-st-nicholas-ingrave-720.webp 720w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/worship-st-nicholas-ingrave-720.webp 720w"
     }
    },
    {
@@ -4450,7 +4450,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-petre-chapel-thorndon-425.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/worship-petre-chapel-thorndon-425.webp",
      "width": 425,
      "height": 640,
      "alt": "The Petre Chapel at Thorndon Park in Gothic Revival style",
@@ -4463,7 +4463,7 @@
      "license": "CC BY-SA 2.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
      "layout": "right",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-petre-chapel-thorndon-425.webp 425w",
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/worship-petre-chapel-thorndon-425.webp 425w",
      "presentation": "portrait"
     }
    },
@@ -4480,7 +4480,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-little-waltham-urc-640.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/worship-little-waltham-urc-640.webp",
      "width": 640,
      "height": 480,
      "alt": "Little Waltham United Reformed Church",
@@ -4493,7 +4493,7 @@
      "license": "CC BY-SA 2.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
      "layout": "left",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-little-waltham-urc-640.webp 640w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/worship-little-waltham-urc-640.webp 640w"
     }
    },
    {
@@ -4509,7 +4509,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-eld-lane-colchester-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/worship-eld-lane-colchester-720.webp",
      "width": 720,
      "height": 435,
      "alt": "Colchester Baptist Church on Eld Lane, a stucco-fronted chapel seen straight on",
@@ -4521,7 +4521,7 @@
      "license": "CC BY 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
      "layout": "right",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-eld-lane-colchester-480.webp 480w, https://public-media.essexfr.org/media/staging/astro-public/learning/worship-eld-lane-colchester-720.webp 720w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/worship-eld-lane-colchester-480.webp 480w, https://public-media.essexfr.org/media/astro-public/learning/worship-eld-lane-colchester-720.webp 720w"
     }
    },
    {
@@ -4537,7 +4537,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-maldon-friends-meeting-house-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/worship-maldon-friends-meeting-house-720.webp",
      "width": 720,
      "height": 540,
      "alt": "The red-brick Friends Meeting House at Maldon",
@@ -4550,7 +4550,7 @@
      "license": "CC BY-SA 2.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
      "layout": "left",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-maldon-friends-meeting-house-720.webp 720w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/worship-maldon-friends-meeting-house-720.webp 720w"
     }
    },
    {
@@ -5178,7 +5178,7 @@
    "genealogy"
   ],
   "heroImage": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/pubs-woolpack-coggeshall-720.webp",
+   "src": "https://public-media.essexfr.org/media/astro-public/learning/pubs-woolpack-coggeshall-720.webp",
    "width": 720,
    "height": 540,
    "alt": "The timber-framed Woolpack Inn at Coggeshall beside the church",
@@ -5191,7 +5191,7 @@
    "license": "CC BY-SA 2.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
    "layout": "full",
-   "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/pubs-woolpack-coggeshall-480.webp 480w, https://public-media.essexfr.org/media/staging/astro-public/learning/pubs-woolpack-coggeshall-720.webp 720w"
+   "srcset": "https://public-media.essexfr.org/media/astro-public/learning/pubs-woolpack-coggeshall-480.webp 480w, https://public-media.essexfr.org/media/astro-public/learning/pubs-woolpack-coggeshall-720.webp 720w"
   },
   "blocks": [
    {
@@ -5272,7 +5272,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/pubs-blue-boar-maldon-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/pubs-blue-boar-maldon-720.webp",
      "width": 720,
      "height": 540,
      "alt": "The Blue Boar Hotel in Maldon",
@@ -5285,7 +5285,7 @@
      "license": "CC BY-SA 2.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
      "layout": "left",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/pubs-blue-boar-maldon-720.webp 720w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/pubs-blue-boar-maldon-720.webp 720w"
     }
    },
    {
@@ -5295,7 +5295,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/pubs-chapel-inn-coggeshall-640.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/pubs-chapel-inn-coggeshall-640.webp",
      "width": 640,
      "height": 480,
      "alt": "The Chapel Inn at Coggeshall",
@@ -5308,7 +5308,7 @@
      "license": "CC BY-SA 2.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
      "layout": "right",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/pubs-chapel-inn-coggeshall-640.webp 640w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/pubs-chapel-inn-coggeshall-640.webp 640w"
     }
    },
    {
@@ -5381,7 +5381,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/pubs-george-and-dragon-mountnessing-640.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/pubs-george-and-dragon-mountnessing-640.webp",
      "width": 640,
      "height": 480,
      "alt": "The George and Dragon public house at Mountnessing",
@@ -5394,7 +5394,7 @@
      "license": "CC BY-SA 2.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
      "layout": "left",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/pubs-george-and-dragon-mountnessing-640.webp 640w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/pubs-george-and-dragon-mountnessing-640.webp 640w"
     }
    },
    {
@@ -5414,7 +5414,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/pubs-griffin-danbury-640.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/pubs-griffin-danbury-640.webp",
      "width": 640,
      "height": 480,
      "alt": "The Griffin inn at Danbury",
@@ -5427,7 +5427,7 @@
      "license": "CC BY-SA 2.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
      "layout": "right",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/pubs-griffin-danbury-640.webp 640w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/pubs-griffin-danbury-640.webp 640w"
     }
    },
    {
@@ -5447,7 +5447,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/pubs-chequers-roxwell-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/pubs-chequers-roxwell-720.webp",
      "width": 720,
      "height": 540,
      "alt": "The Chequers Inn at Roxwell",
@@ -5460,7 +5460,7 @@
      "license": "CC BY-SA 2.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
      "layout": "left",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/pubs-chequers-roxwell-720.webp 720w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/pubs-chequers-roxwell-720.webp 720w"
     }
    },
    {
@@ -5956,7 +5956,7 @@
    "county boundaries"
   ],
   "heroImage": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/saxton-essex-1576-720.webp",
+   "src": "https://public-media.essexfr.org/media/astro-public/learning/saxton-essex-1576-720.webp",
    "width": 720,
    "height": 563,
    "alt": "Christopher Saxton's 1576 map of Essex, reaching west to the River Lea",
@@ -5968,7 +5968,7 @@
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Essexia_Atlas.jpg",
    "license": "CC0 1.0",
    "layout": "full",
-   "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/saxton-essex-1576-480.webp 480w, https://public-media.essexfr.org/media/staging/astro-public/learning/saxton-essex-1576-720.webp 720w",
+   "srcset": "https://public-media.essexfr.org/media/astro-public/learning/saxton-essex-1576-480.webp 480w, https://public-media.essexfr.org/media/astro-public/learning/saxton-essex-1576-720.webp 720w",
    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
   "blocks": [
@@ -5986,7 +5986,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/speed-essex-1610-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/speed-essex-1610-720.webp",
      "width": 720,
      "height": 541,
      "alt": "John Speed's 1610 map of Essex divided into hundreds, with an inset of Colchester",
@@ -5998,7 +5998,7 @@
      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Speed_-_Map_of_Essex_-_1610_-_001.jpg",
      "license": "Public domain",
      "layout": "left",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/speed-essex-1610-720.webp 720w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/speed-essex-1610-720.webp 720w"
     }
    },
    {
@@ -6065,7 +6065,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/essex-uk-locator-map-2010-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/essex-uk-locator-map-2010-720.webp",
      "width": 720,
      "height": 874,
      "alt": "Locator map showing the modern ceremonial county of Essex within England",
@@ -6077,7 +6077,7 @@
      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Essex_UK_locator_map_2010.svg",
      "license": "CC BY-SA 3.0",
      "layout": "right",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/essex-uk-locator-map-2010-720.webp 720w",
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/essex-uk-locator-map-2010-720.webp 720w",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
     }
    },
@@ -6112,7 +6112,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/essex-record-office-chelmsford-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/essex-record-office-chelmsford-720.webp",
      "width": 720,
      "height": 405,
      "alt": "The Essex Record Office building on Wharf Road, Chelmsford",
@@ -6124,7 +6124,7 @@
      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Essex_Record_Office,_Chelmsford_-_geograph.org.uk_-_5672499.jpg",
      "license": "CC BY-SA 2.0",
      "layout": "left",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/essex-record-office-chelmsford-720.webp 720w",
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/essex-record-office-chelmsford-720.webp 720w",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
     }
    },
@@ -6559,7 +6559,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-surname-distribution-map-960.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/wood-surname-distribution-map-960.webp",
      "width": 960,
      "height": 1255,
      "alt": "Choropleth map of England shading counties by the concentration of the Wood surname in 1841, with circles around the northern and South East concentrations.",
@@ -6571,7 +6571,7 @@
      "sourceLabel": "your-family-history.com",
      "sourceUrl": "https://your-family-history.com/",
      "layout": "right",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-surname-distribution-map-960.webp 960w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wood-surname-distribution-map-960.webp 960w"
     }
    },
    {
@@ -6952,11 +6952,11 @@
     "sourceLabel": "your-family-history.com",
     "eyebrow": "Citation",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-surname-county-table-960.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/wood-surname-county-table-960.webp",
      "alt": "Table of Wood individuals by county, 1841 and 1881",
      "width": 960,
      "height": 640,
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-surname-county-table-960.webp 960w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wood-surname-county-table-960.webp 960w"
     }
    },
    {
@@ -6967,11 +6967,11 @@
     "sourceLabel": "your-family-history.com",
     "eyebrow": "Citation",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-surname-county-table-960.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/wood-surname-county-table-960.webp",
      "alt": "Wood surname county comparison for 1841 and 1881",
      "width": 960,
      "height": 640,
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-surname-county-table-960.webp 960w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wood-surname-county-table-960.webp 960w"
     }
    },
    {
@@ -6982,11 +6982,11 @@
     "sourceLabel": "your-family-history.com",
     "eyebrow": "Citation",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-surname-variations-table-960.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/wood-surname-variations-table-960.webp",
      "alt": "Table of spelling variations of the Wood surname",
      "width": 960,
      "height": 541,
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-surname-variations-table-960.webp 960w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wood-surname-variations-table-960.webp 960w"
     }
    },
    {
@@ -6997,11 +6997,11 @@
     "sourceLabel": "your-family-history.com",
     "eyebrow": "Citation",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-surname-distribution-map-960.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/wood-surname-distribution-map-960.webp",
      "alt": "Distribution map of the Wood surname in England, 1841",
      "width": 960,
      "height": 1255,
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-surname-distribution-map-960.webp 960w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wood-surname-distribution-map-960.webp 960w"
     }
    }
   ],
@@ -7068,7 +7068,7 @@
     "entries": [
      {
       "image": {
-       "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-john-wood-architect-720.webp",
+       "src": "https://public-media.essexfr.org/media/astro-public/learning/wood-honorable-john-wood-architect-720.webp",
        "width": 720,
        "height": 779,
        "alt": "Portrait of John Wood the Elder (1704–1754), the architect who re-planned Bath. He has dark eyes and an angular face and wears a wig and a white scarf collar.",
@@ -7077,7 +7077,7 @@
        "sourceLabel": "Wikimedia Commons",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Wood.jpg",
        "license": "Public domain",
-       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-john-wood-architect-720.webp 720w",
+       "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wood-honorable-john-wood-architect-720.webp 720w",
        "context": "John Wood the Elder (1704–1754), known as Wood of Bath, was a Palladian architect and town planner who shaped Georgian Bath, designing Queen Square, Prior Park and The Circus."
       },
       "name": "John Wood, the Elder",
@@ -7086,7 +7086,7 @@
      },
      {
       "image": {
-       "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-alexander-wood-720.webp",
+       "src": "https://public-media.essexfr.org/media/astro-public/learning/wood-honorable-alexander-wood-720.webp",
        "width": 720,
        "height": 888,
        "alt": "Photograph of Alexander Wood (1817–1884), the Scottish physician who pioneered the hypodermic syringe, wearing a dark suit, white shirt, and bow tie.",
@@ -7096,7 +7096,7 @@
        "sourceLabel": "Wikimedia Commons",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alexander_Wood_b.1817.jpg",
        "license": "Public domain",
-       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-alexander-wood-720.webp 720w",
+       "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wood-honorable-alexander-wood-720.webp 720w",
        "context": "Alexander Wood (1817–1884) was a Scottish physician in Edinburgh who pioneered hypodermic injection in 1853, using a hollow-needle syringe to give measured doses under the skin."
       },
       "name": "Alexander Wood",
@@ -7105,7 +7105,7 @@
      },
      {
       "image": {
-       "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-henry-wood-720.webp",
+       "src": "https://public-media.essexfr.org/media/astro-public/learning/wood-honorable-henry-wood-720.webp",
        "width": 720,
        "height": 819,
        "alt": "Portrait of Sir Henry Wood (1869–1944), the English conductor who founded the Proms, with a fair complexion, dark eyes, black hair, a full trimmed beard, and a frilled bow instead of a tie.",
@@ -7115,7 +7115,7 @@
        "sourceLabel": "Wikimedia Commons",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Henry-wood-Histed-1906.jpg",
        "license": "Public domain",
-       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-henry-wood-720.webp 720w",
+       "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wood-honorable-henry-wood-720.webp 720w",
        "context": "Sir Henry Wood (1869–1944) was an English conductor who founded London's Promenade Concerts, the Proms, in 1895 and led them for nearly fifty years."
       },
       "name": "Sir Henry Joseph Wood",
@@ -7124,14 +7124,14 @@
      },
      {
       "image": {
-       "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-albert-wood-720.webp",
+       "src": "https://public-media.essexfr.org/media/astro-public/learning/wood-honorable-albert-wood-720.webp",
        "width": 720,
        "height": 720,
        "alt": "Headshot of Albert Beaumont Wood (1890–1964), a man with a fair complexion, blue eyes, and blond hair, wearing a dark suit, white shirt, tie, and tie bar.",
        "title": "Albert Wood",
        "creator": "Unknown photographer",
        "sourceLabel": "Supplied article",
-       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-albert-wood-720.webp 720w",
+       "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wood-honorable-albert-wood-720.webp 720w",
        "context": "The identification of this Albert Wood portrait is not yet verified, so no biographical claim is made for it here."
       },
       "name": "Albert Beaumont Wood",
@@ -7140,14 +7140,14 @@
      },
      {
       "image": {
-       "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-banff-map-960.webp",
+       "src": "https://public-media.essexfr.org/media/astro-public/learning/wood-honorable-banff-map-960.webp",
        "width": 576,
        "height": 601,
        "alt": "A cropped portion of John Wood’s survey of Banff, showing the streets around Banff Castle.",
        "title": "Survey of Banff by John Wood",
        "creator": "John Wood (surveyor)",
        "sourceLabel": "John Wood’s survey of Banff",
-       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-banff-map-960.webp 576w",
+       "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wood-honorable-banff-map-960.webp 576w",
        "context": "This 1823 plan of Banff, surveyed by Edinburgh mapmaker John Wood, comes from his Town Atlas of Scotland, the first systematic survey of Scotland's towns."
       },
       "name": "John Wood",
@@ -7156,7 +7156,7 @@
      },
      {
       "image": {
-       "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-captain-john-wood-grave-720.webp",
+       "src": "https://public-media.essexfr.org/media/astro-public/learning/wood-honorable-captain-john-wood-grave-720.webp",
        "width": 558,
        "height": 744,
        "alt": "Tombstone of Captain John Wood in Highgate Cemetery, London, inscribed with lines summarising his life and career.",
@@ -7167,7 +7167,7 @@
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grave_of_Captain_John_Wood_in_Highgate_Cemetery.jpg",
        "license": "CC BY-SA 4.0",
        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-captain-john-wood-grave-720.webp 558w",
+       "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wood-honorable-captain-john-wood-grave-720.webp 558w",
        "context": "The Highgate Cemetery grave of Captain John Wood (1811/12–1871), a Scottish naval officer and explorer who surveyed the Indus and sought the source of the River Oxus."
       },
       "name": "Captain John Wood",
@@ -7176,7 +7176,7 @@
      },
      {
       "image": {
-       "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-marshalsea-prison-300.webp",
+       "src": "https://public-media.essexfr.org/media/astro-public/learning/wood-honorable-marshalsea-prison-300.webp",
        "width": 300,
        "height": 301,
        "alt": "An eighteenth-century engraving of the Marshalsea Prison in Southwark, London.",
@@ -7186,7 +7186,7 @@
        "sourceLabel": "Wikimedia Commons",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Marshalsea_prison,_London,_18th_century_(3).jpg",
        "license": "Public domain",
-       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-marshalsea-prison-300.webp 300w",
+       "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wood-honorable-marshalsea-prison-300.webp 300w",
        "context": "The Marshalsea was a Southwark prison, mainly for debtors, that stood south of the Thames for centuries; Charles Dickens later made it famous in Little Dorrit."
       },
       "name": "Thomas Wood",
@@ -7195,14 +7195,14 @@
      },
      {
       "image": {
-       "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-thomas-wood-billericay-720.webp",
+       "src": "https://public-media.essexfr.org/media/astro-public/learning/wood-honorable-thomas-wood-billericay-720.webp",
        "width": 720,
        "height": 981,
        "alt": "Painting of Thomas Wood of Billericay standing on a footbridge with a windmill behind him, wearing a colonial-style suit and white stockings.",
        "title": "Thomas Wood of Billericay",
        "creator": "Unknown artist",
        "sourceLabel": "Cater Museum, Billericay",
-       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-thomas-wood-billericay-720.webp 720w",
+       "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wood-honorable-thomas-wood-billericay-720.webp 720w",
        "context": "Thomas Wood (1719–1783) was a Billericay miller famed as the 'Abstemious Miller' after losing great weight on a strict sea-biscuit pudding diet; his portrait is at the Cater Museum."
       },
       "name": "Thomas Wood of Billericay",
@@ -7211,7 +7211,7 @@
      },
      {
       "image": {
-       "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-evelyn-wood-720.webp",
+       "src": "https://public-media.essexfr.org/media/astro-public/learning/wood-honorable-evelyn-wood-720.webp",
        "width": 720,
        "height": 833,
        "alt": "Portrait of Field Marshal Sir Evelyn Wood (1838–1919) seated in full uniform with medals, epaulettes, and sword.",
@@ -7221,7 +7221,7 @@
        "sourceLabel": "Wikimedia Commons",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sir_Evelyn_Wood.jpg",
        "license": "Public domain",
-       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-evelyn-wood-720.webp 720w",
+       "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wood-honorable-evelyn-wood-720.webp 720w",
        "context": "Field Marshal Sir Evelyn Wood (1838–1919), born in Essex, served in the Royal Navy and Army, won the Victoria Cross in India in 1858, and rose to Southern Command."
       },
       "name": "Field Marshal Sir Henry Evelyn Wood",
@@ -7230,7 +7230,7 @@
      },
      {
       "image": {
-       "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-robert-wood-720.webp",
+       "src": "https://public-media.essexfr.org/media/astro-public/learning/wood-honorable-robert-wood-720.webp",
        "width": 720,
        "height": 847,
        "alt": "Headshot of Robert Williams Wood (1868–1955), his hair parted in the middle and a pipe in his hand.",
@@ -7240,7 +7240,7 @@
        "sourceLabel": "Wikimedia Commons",
        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Robert_Williams_Wood.png",
        "license": "Public domain",
-       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-robert-wood-720.webp 720w",
+       "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wood-honorable-robert-wood-720.webp 720w",
        "context": "Robert Williams Wood (1868–1955) was an American physicist at Johns Hopkins known for optics and spectroscopy and for early infrared and ultraviolet photography."
       },
       "name": "Robert Williams Wood",
@@ -7249,14 +7249,14 @@
      },
      {
       "image": {
-       "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-audley-end-720.webp",
+       "src": "https://public-media.essexfr.org/media/astro-public/learning/wood-honorable-audley-end-720.webp",
        "width": 558,
        "height": 558,
        "alt": "Audley End House, a large seventeenth-century country house near Saffron Walden, Essex, seen across its parterre gardens.",
        "title": "Audley End House",
        "creator": "Unknown photographer",
        "sourceLabel": "Supplied article",
-       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-audley-end-720.webp 558w",
+       "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wood-honorable-audley-end-720.webp 558w",
        "context": "Audley End House, near Saffron Walden in Essex, is a great Jacobean country house built about 1605–1614 for Thomas Howard, 1st Earl of Suffolk, on the site of Walden Abbey."
       },
       "name": "Richard Woods",
@@ -7275,12 +7275,12 @@
     "sourceLabel": "Wikipedia",
     "eyebrow": "Source",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-john-wood-architect-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/wood-honorable-john-wood-architect-720.webp",
      "alt": "Portrait of John Wood, the Elder",
      "width": 720,
      "height": 779,
      "credit": "Unknown artist · Wikimedia Commons",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-john-wood-architect-720.webp 720w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wood-honorable-john-wood-architect-720.webp 720w"
     }
    },
    {
@@ -7291,12 +7291,12 @@
     "sourceLabel": "Wikipedia",
     "eyebrow": "Source",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-alexander-wood-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/wood-honorable-alexander-wood-720.webp",
      "alt": "Headshot of Alexander Wood",
      "width": 720,
      "height": 888,
      "credit": "Barraud & Jerrard, 1873",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-alexander-wood-720.webp 720w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wood-honorable-alexander-wood-720.webp 720w"
     }
    },
    {
@@ -7307,12 +7307,12 @@
     "sourceLabel": "Wikipedia",
     "eyebrow": "Source",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-henry-wood-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/wood-honorable-henry-wood-720.webp",
      "alt": "Headshot of Sir Henry Wood",
      "width": 720,
      "height": 819,
      "credit": "Ernest Walter Histed, c. 1906",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-henry-wood-720.webp 720w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wood-honorable-henry-wood-720.webp 720w"
     }
    },
    {
@@ -7323,12 +7323,12 @@
     "sourceLabel": "Wikipedia",
     "eyebrow": "Source",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-albert-wood-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/wood-honorable-albert-wood-720.webp",
      "alt": "Headshot of Albert Beaumont Wood",
      "width": 720,
      "height": 720,
      "credit": "Supplied article",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-albert-wood-720.webp 720w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wood-honorable-albert-wood-720.webp 720w"
     }
    },
    {
@@ -7339,12 +7339,12 @@
     "sourceLabel": "Wikipedia",
     "eyebrow": "Source",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-captain-john-wood-grave-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/wood-honorable-captain-john-wood-grave-720.webp",
      "alt": "Grave of Captain John Wood in Highgate Cemetery",
      "width": 558,
      "height": 744,
      "credit": "Simon Edwards · CC BY-SA 4.0",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-captain-john-wood-grave-720.webp 558w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wood-honorable-captain-john-wood-grave-720.webp 558w"
     }
    },
    {
@@ -7355,12 +7355,12 @@
     "sourceLabel": "Wikipedia",
     "eyebrow": "Source",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-evelyn-wood-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/wood-honorable-evelyn-wood-720.webp",
      "alt": "Portrait of Field Marshal Evelyn Wood",
      "width": 720,
      "height": 833,
      "credit": "Bassano, published 1916",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-evelyn-wood-720.webp 720w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wood-honorable-evelyn-wood-720.webp 720w"
     }
    },
    {
@@ -7371,12 +7371,12 @@
     "sourceLabel": "Wikipedia",
     "eyebrow": "Source",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-robert-wood-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/wood-honorable-robert-wood-720.webp",
      "alt": "Headshot of Robert Williams Wood",
      "width": 720,
      "height": 847,
      "credit": "Unknown photographer, c. 1910",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-honorable-robert-wood-720.webp 720w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wood-honorable-robert-wood-720.webp 720w"
     }
    }
   ],
@@ -7461,7 +7461,7 @@
    "woods"
   ],
   "heroImage": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-name-coat-of-arms-960.webp",
+   "src": "https://public-media.essexfr.org/media/astro-public/learning/wood-name-coat-of-arms-960.webp",
    "width": 744,
    "height": 1116,
    "alt": "A Wood family coat of arms: a green tree on a white shield beneath a knight’s helm, with a club-wielding wild man as the crest and a scroll reading “Wood”.",
@@ -7470,7 +7470,7 @@
    "context": "The General Armory records 104 coats of arms associated with the Wood surname. Trees and wild men recur across them, reflecting the woodsman and warrior meanings of the name.",
    "sourceLabel": "Surname Wood Name History",
    "sourceUrl": "https://your-family-history.com/",
-   "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-name-coat-of-arms-480.webp 480w, https://public-media.essexfr.org/media/staging/astro-public/learning/wood-name-coat-of-arms-960.webp 744w"
+   "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wood-name-coat-of-arms-480.webp 480w, https://public-media.essexfr.org/media/astro-public/learning/wood-name-coat-of-arms-960.webp 744w"
   },
   "blocks": [
    {
@@ -7497,7 +7497,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-name-defend-crest-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/wood-name-defend-crest-720.webp",
      "width": 720,
      "height": 892,
      "alt": "A circular crest bearing the word “Defend” above a semi-naked wild man holding a club, set within a belt and buckle.",
@@ -7508,7 +7508,7 @@
      "sourceUrl": "https://your-family-history.com/",
      "presentation": "portrait",
      "layout": "left",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-name-defend-crest-720.webp 720w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wood-name-defend-crest-720.webp 720w"
     }
    },
    {
@@ -7524,7 +7524,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-name-tree-arms-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/wood-name-tree-arms-720.webp",
      "width": 432,
      "height": 648,
      "alt": "A Wood coat of arms with a fruiting tree on a blue shield, flanked by crosses and surrounded by blue and gold mantling, above a scroll reading “Wood”.",
@@ -7535,7 +7535,7 @@
      "sourceUrl": "https://your-family-history.com/",
      "presentation": "portrait",
      "layout": "right",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-name-tree-arms-720.webp 432w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wood-name-tree-arms-720.webp 432w"
     }
    },
    {
@@ -7551,7 +7551,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-name-ship-crest-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/wood-name-ship-crest-720.webp",
      "width": 720,
      "height": 881,
      "alt": "A black-and-white crest showing a ship under sail within a strap bearing the motto “Tutus in Undis”, above an anchor.",
@@ -7562,7 +7562,7 @@
      "sourceUrl": "https://your-family-history.com/",
      "presentation": "portrait",
      "layout": "left",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-name-ship-crest-720.webp 720w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wood-name-ship-crest-720.webp 720w"
     }
    },
    {
@@ -7644,7 +7644,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-name-bishops-hall-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/wood-name-bishops-hall-720.webp",
      "width": 720,
      "height": 596,
      "alt": "A black-and-white photograph of Bishop’s Hall, a large ivy-covered brick house with dormer windows and chimney stacks, set in lawns.",
@@ -7654,7 +7654,7 @@
      "sourceLabel": "House and Heritage",
      "sourceUrl": "https://houseandheritage.org/2019/01/25/bishops-hall/",
      "layout": "right",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-name-bishops-hall-720.webp 720w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wood-name-bishops-hall-720.webp 720w"
     }
    },
    {
@@ -7674,7 +7674,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-name-tartan-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/wood-name-tartan-720.webp",
      "width": 634,
      "height": 518,
      "alt": "A green, blue, red, and white tartan sett associated with the Wood name.",
@@ -7684,7 +7684,7 @@
      "sourceLabel": "Surname Wood Name History",
      "sourceUrl": "https://your-family-history.com/",
      "layout": "left",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-name-tartan-720.webp 634w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wood-name-tartan-720.webp 634w"
     }
    },
    {
@@ -7805,7 +7805,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-name-ireland-coins-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/wood-name-ireland-coins-720.webp",
      "width": 720,
      "height": 353,
      "alt": "Two sides of a 1722 Irish halfpenny: the obverse shows the laurelled bust of George I, and the reverse shows Hibernia seated with a harp.",
@@ -7816,7 +7816,7 @@
      "sourceUrl": "https://your-family-history.com/",
      "presentation": "portrait",
      "layout": "right",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-name-ireland-coins-720.webp 720w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wood-name-ireland-coins-720.webp 720w"
     }
    },
    {
@@ -7833,11 +7833,11 @@
     "sourceLabel": "your-family-history.com",
     "eyebrow": "Citation",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-name-coat-of-arms-960.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/wood-name-coat-of-arms-960.webp",
      "alt": "A Wood family coat of arms",
      "width": 744,
      "height": 1116,
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-name-coat-of-arms-480.webp 480w, https://public-media.essexfr.org/media/staging/astro-public/learning/wood-name-coat-of-arms-960.webp 744w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wood-name-coat-of-arms-480.webp 480w, https://public-media.essexfr.org/media/astro-public/learning/wood-name-coat-of-arms-960.webp 744w"
     }
    },
    {
@@ -7848,11 +7848,11 @@
     "sourceLabel": "your-family-history.com",
     "eyebrow": "Citation",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-name-coat-of-arms-960.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/wood-name-coat-of-arms-960.webp",
      "alt": "A Wood family coat of arms",
      "width": 744,
      "height": 1116,
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-name-coat-of-arms-480.webp 480w, https://public-media.essexfr.org/media/staging/astro-public/learning/wood-name-coat-of-arms-960.webp 744w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wood-name-coat-of-arms-480.webp 480w, https://public-media.essexfr.org/media/astro-public/learning/wood-name-coat-of-arms-960.webp 744w"
     }
    },
    {
@@ -7863,11 +7863,11 @@
     "sourceLabel": "your-family-history.com",
     "eyebrow": "Citation",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-name-tree-arms-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/wood-name-tree-arms-720.webp",
      "alt": "A Wood coat of arms featuring a tree",
      "width": 432,
      "height": 648,
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-name-tree-arms-720.webp 432w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wood-name-tree-arms-720.webp 432w"
     }
    },
    {
@@ -7878,11 +7878,11 @@
     "sourceLabel": "your-family-history.com",
     "eyebrow": "Citation",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-name-tree-arms-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/wood-name-tree-arms-720.webp",
      "alt": "A Wood coat of arms featuring a tree",
      "width": 432,
      "height": 648,
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-name-tree-arms-720.webp 432w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wood-name-tree-arms-720.webp 432w"
     }
    },
    {
@@ -7893,11 +7893,11 @@
     "sourceLabel": "your-family-history.com",
     "eyebrow": "Citation",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-name-ship-crest-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/wood-name-ship-crest-720.webp",
      "alt": "The “Tutus in Undis” ship crest",
      "width": 720,
      "height": 881,
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-name-ship-crest-720.webp 720w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wood-name-ship-crest-720.webp 720w"
     }
    },
    {
@@ -7908,11 +7908,11 @@
     "sourceLabel": "your-family-history.com",
     "eyebrow": "Citation",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-name-bishops-hall-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/wood-name-bishops-hall-720.webp",
      "alt": "Bishop’s Hall, Essex",
      "width": 720,
      "height": 596,
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-name-bishops-hall-720.webp 720w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wood-name-bishops-hall-720.webp 720w"
     }
    },
    {
@@ -7923,11 +7923,11 @@
     "sourceLabel": "your-family-history.com",
     "eyebrow": "Citation",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-name-coat-of-arms-960.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/wood-name-coat-of-arms-960.webp",
      "alt": "A Wood family coat of arms",
      "width": 744,
      "height": 1116,
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-name-coat-of-arms-480.webp 480w, https://public-media.essexfr.org/media/staging/astro-public/learning/wood-name-coat-of-arms-960.webp 744w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wood-name-coat-of-arms-480.webp 480w, https://public-media.essexfr.org/media/astro-public/learning/wood-name-coat-of-arms-960.webp 744w"
     }
    },
    {
@@ -7938,11 +7938,11 @@
     "sourceLabel": "your-family-history.com",
     "eyebrow": "Citation",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-name-coat-of-arms-960.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/wood-name-coat-of-arms-960.webp",
      "alt": "A Wood family coat of arms",
      "width": 744,
      "height": 1116,
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-name-coat-of-arms-480.webp 480w, https://public-media.essexfr.org/media/staging/astro-public/learning/wood-name-coat-of-arms-960.webp 744w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wood-name-coat-of-arms-480.webp 480w, https://public-media.essexfr.org/media/astro-public/learning/wood-name-coat-of-arms-960.webp 744w"
     }
    },
    {
@@ -7953,11 +7953,11 @@
     "sourceLabel": "your-family-history.com",
     "eyebrow": "Citation",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-name-ireland-coins-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/wood-name-ireland-coins-720.webp",
      "alt": "A 1722 Irish halfpenny",
      "width": 720,
      "height": 353,
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-name-ireland-coins-720.webp 720w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wood-name-ireland-coins-720.webp 720w"
     }
    },
    {
@@ -7968,11 +7968,11 @@
     "sourceLabel": "your-family-history.com",
     "eyebrow": "Citation",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-name-ireland-coins-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/wood-name-ireland-coins-720.webp",
      "alt": "A 1722 Irish halfpenny",
      "width": 720,
      "height": 353,
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wood-name-ireland-coins-720.webp 720w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wood-name-ireland-coins-720.webp 720w"
     }
    }
   ],
@@ -8055,7 +8055,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-surname-distribution-map-960.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/wiffen-surname-distribution-map-960.webp",
      "width": 960,
      "height": 1149,
      "alt": "Choropleth map of England shading counties by the concentration of the Wiffen surname in 1841, with the East Anglian and South East concentrations highlighted.",
@@ -8067,7 +8067,7 @@
      "sourceLabel": "your-family-history.com",
      "sourceUrl": "https://your-family-history.com/",
      "layout": "right",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-surname-distribution-map-960.webp 960w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wiffen-surname-distribution-map-960.webp 960w"
     }
    },
    {
@@ -8347,11 +8347,11 @@
     "sourceLabel": "your-family-history.com",
     "eyebrow": "Citation",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-county-table-960.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/wiffen-county-table-960.webp",
      "alt": "County comparison of the Wiffen surname for 1841 and 1881",
      "width": 506,
      "height": 244,
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-county-table-960.webp 506w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wiffen-county-table-960.webp 506w"
     }
    },
    {
@@ -8362,11 +8362,11 @@
     "sourceLabel": "your-family-history.com",
     "eyebrow": "Citation",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-pie-chart-960.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/wiffen-pie-chart-960.webp",
      "alt": "Pie chart of the Wiffen surname share by county, 1841",
      "width": 500,
      "height": 388,
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-pie-chart-960.webp 500w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wiffen-pie-chart-960.webp 500w"
     }
    },
    {
@@ -8377,11 +8377,11 @@
     "sourceLabel": "your-family-history.com",
     "eyebrow": "Citation",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-county-table-960.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/wiffen-county-table-960.webp",
      "alt": "Wiffen surname county comparison for 1841 and 1881",
      "width": 506,
      "height": 244,
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-county-table-960.webp 506w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wiffen-county-table-960.webp 506w"
     }
    },
    {
@@ -8392,11 +8392,11 @@
     "sourceLabel": "your-family-history.com",
     "eyebrow": "Citation",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-born-before-1800-table-960.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/wiffen-born-before-1800-table-960.webp",
      "alt": "Table of the distribution of Wiffens born before 1800 by county",
      "width": 300,
      "height": 343,
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-born-before-1800-table-960.webp 300w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wiffen-born-before-1800-table-960.webp 300w"
     }
    }
   ],
@@ -8453,7 +8453,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-1790-gazetteer-960.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/wiffen-1790-gazetteer-960.webp",
      "width": 960,
      "height": 923,
      "alt": "Column from the Gazetteer and New Daily Advertiser of 18 October 1790 reporting that Mr. Wiffen, the Messenger, arrived at the Secretary of State’s Office in Whitehall with despatches from Madrid; the name “Wiffen” is highlighted in green.",
@@ -8464,7 +8464,7 @@
      "sourceLabel": "Surname Wiffen History",
      "layout": "right",
      "presentation": "standard",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-1790-gazetteer-960.webp 960w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wiffen-1790-gazetteer-960.webp 960w"
     }
    },
    {
@@ -8488,7 +8488,7 @@
    {
     "type": "figure",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-wood-farms-tithe-map-1839-960.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/wiffen-wood-farms-tithe-map-1839-960.webp",
      "width": 960,
      "height": 638,
      "alt": "Tithe map of the Parish of Snoreham in Latchingdon, Essex, with the Wiffen farm fields shaded yellow and the Wood farm fields shaded teal.",
@@ -8499,7 +8499,7 @@
      "sourceLabel": "Surname Wiffen History",
      "layout": "full",
      "presentation": "standard",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-wood-farms-tithe-map-1839-960.webp 960w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wiffen-wood-farms-tithe-map-1839-960.webp 960w"
     }
    },
    {
@@ -8644,7 +8644,7 @@
     "entries": [
      {
       "image": {
-       "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-alma-whiffen-720.webp",
+       "src": "https://public-media.essexfr.org/media/astro-public/learning/wiffen-alma-whiffen-720.webp",
        "width": 720,
        "height": 828,
        "alt": "Headshot of Alma Whiffen, a mycologist.",
@@ -8653,7 +8653,7 @@
        "creator": "Smithsonian Institution",
        "sourceLabel": "Wikipedia",
        "sourceUrl": "https://en.wikipedia.org/wiki/Alma_Joslyn_Whiffen-Barksdale",
-       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-alma-whiffen-720.webp 720w",
+       "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wiffen-alma-whiffen-720.webp 720w",
        "context": "Alma Whiffen Barksdale (1916–1981) was an American mycologist who discovered the antifungal cycloheximide and later studied aquatic fungi at the New York Botanical Garden."
       },
       "name": "Alma Joslyn Whiffen-Barksdale",
@@ -8662,7 +8662,7 @@
      },
      {
       "image": {
-       "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-david-whiffen-720.webp",
+       "src": "https://public-media.essexfr.org/media/astro-public/learning/wiffen-david-whiffen-720.webp",
        "width": 720,
        "height": 968,
        "alt": "Headshot of David Whiffen (1922–2002), a spectroscopist and chemical physicist.",
@@ -8671,7 +8671,7 @@
        "creator": "David Whiffen funeral handout",
        "sourceLabel": "NMR-DG obituary",
        "sourceUrl": "http://www.nmrdg.org.uk/History_of_the_NMR-DG/Obituaries_files/David%20Whiffen.pdf",
-       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-david-whiffen-720.webp 720w",
+       "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wiffen-david-whiffen-720.webp 720w",
        "context": "David Hardy Whiffen (1922–2002) was an English physical chemist and spectroscopist, a pioneer of infrared and electron spin resonance work and a Fellow of the Royal Society."
       },
       "name": "David Whiffen",
@@ -8680,7 +8680,7 @@
      },
      {
       "image": {
-       "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-valerie-wiffen-720.webp",
+       "src": "https://public-media.essexfr.org/media/astro-public/learning/wiffen-valerie-wiffen-720.webp",
        "width": 720,
        "height": 881,
        "alt": "Portrait photograph of the artist Valerie Wiffen in front of a framed portrait.",
@@ -8689,7 +8689,7 @@
        "creator": "Valerie Wiffen, Facebook, 2017",
        "sourceLabel": "Valerie Wiffen on Facebook",
        "sourceUrl": "https://www.facebook.com/valeriewiffenpaint/",
-       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-valerie-wiffen-720.webp 720w",
+       "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wiffen-valerie-wiffen-720.webp 720w",
        "context": "Valerie Wiffen (born 1943) is a London-based portrait artist trained at the Royal College of Art, where she won the Drawing Prize; her sitters include the Duke of Edinburgh."
       },
       "name": "Valerie Wiffen",
@@ -8698,7 +8698,7 @@
      },
      {
       "image": {
-       "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-thomas-whiffen-1902-720.webp",
+       "src": "https://public-media.essexfr.org/media/astro-public/learning/wiffen-thomas-whiffen-1902-720.webp",
        "width": 720,
        "height": 801,
        "alt": "Captain Thomas Whiffen in a pith helmet and uniform, 1902.",
@@ -8707,7 +8707,7 @@
        "creator": "Family photograph",
        "sourceLabel": "Northwest Amazons (1915)",
        "sourceUrl": "http://biblio.wdfiles.com/local--files/whiffen-1915-amazons/whiffen_1915_amazons.pdf",
-       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-thomas-whiffen-1902-720.webp 720w",
+       "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wiffen-thomas-whiffen-1902-720.webp 720w",
        "context": "Captain Thomas Whiffen of the 14th Hussars travelled in the upper Amazon in 1908–1909 and described the peoples he met in The North-West Amazons (1915)."
       },
       "name": "Captain Thomas William Whiffen",
@@ -8716,7 +8716,7 @@
      },
      {
       "image": {
-       "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-benjamin-wiffen-720.webp",
+       "src": "https://public-media.essexfr.org/media/astro-public/learning/wiffen-benjamin-wiffen-720.webp",
        "width": 558,
        "height": 581,
        "alt": "Engraving of Benjamin Barron Wiffen (1794–1867), Quaker abolitionist and businessman.",
@@ -8725,7 +8725,7 @@
        "creator": "Unknown artist",
        "sourceLabel": "Wikipedia",
        "sourceUrl": "https://en.wikipedia.org/wiki/Benjamin_Barron_Wiffen",
-       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-benjamin-wiffen-720.webp 558w",
+       "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wiffen-benjamin-wiffen-720.webp 558w",
        "context": "Benjamin Barron Wiffen (1794–1867) was an English Quaker businessman and abolitionist who campaigned in Spain and helped recover writings of early Spanish Protestant reformers."
       },
       "name": "Benjamin Barron Wiffen",
@@ -8734,7 +8734,7 @@
      },
      {
       "image": {
-       "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-blanche-whiffen-720.webp",
+       "src": "https://public-media.essexfr.org/media/astro-public/learning/wiffen-blanche-whiffen-720.webp",
        "width": 720,
        "height": 770,
        "alt": "Headshot of Blanche Galton Whiffen (1845–1936), Broadway actress.",
@@ -8743,7 +8743,7 @@
        "creator": "Photograph found by Linda Applegate Brown",
        "sourceLabel": "Wikipedia",
        "sourceUrl": "https://en.wikipedia.org/wiki/Blanche_Whiffen",
-       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-blanche-whiffen-720.webp 720w",
+       "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wiffen-blanche-whiffen-720.webp 720w",
        "context": "Blanche Whiffen (1845–1936), stage name Mrs Thomas Whiffen, was a London-born actress and singer who became a Broadway favourite and played Buttercup in America's first H.M.S. Pinafore."
       },
       "name": "Blanche Galton Whiffen",
@@ -8752,7 +8752,7 @@
      },
      {
       "image": {
-       "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-house-phoenix-720.webp",
+       "src": "https://public-media.essexfr.org/media/astro-public/learning/wiffen-house-phoenix-720.webp",
        "width": 720,
        "height": 780,
        "alt": "The Whiffen House in Phoenix, Arizona, designed by Cal Straub for Marcus Whiffen.",
@@ -8761,7 +8761,7 @@
        "creator": "Mark Parry, Artisan Architecture",
        "sourceLabel": "Artisan Architecture",
        "sourceUrl": "http://artisanarchitecture.com/the-whiffen-house/",
-       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-house-phoenix-720.webp 720w",
+       "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wiffen-house-phoenix-720.webp 720w",
        "context": "The Whiffen House in Phoenix, Arizona, was designed in 1963 by Calvin Straub for architectural historian Marcus Whiffen; the modernist house was demolished in 2009."
       },
       "name": "Marcus Whiffen",
@@ -8770,7 +8770,7 @@
      },
      {
       "image": {
-       "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-jeremiah-wiffen-720.webp",
+       "src": "https://public-media.essexfr.org/media/astro-public/learning/wiffen-jeremiah-wiffen-720.webp",
        "width": 720,
        "height": 788,
        "alt": "Pen portrait of Jeremiah Holmes Wiffen (1792–1836) by George Hayter.",
@@ -8779,7 +8779,7 @@
        "creator": "George Hayter",
        "sourceLabel": "Wikipedia",
        "sourceUrl": "https://en.wikipedia.org/wiki/Jeremiah_Holmes_Wiffen",
-       "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-jeremiah-wiffen-720.webp 720w",
+       "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wiffen-jeremiah-wiffen-720.webp 720w",
        "context": "Jeremiah Holmes Wiffen (1792–1836) was a Quaker poet from Woburn and librarian at Woburn Abbey, best known for translating Tasso's Jerusalem Delivered into English verse."
       },
       "name": "Jeremiah Holmes Wiffen",
@@ -8798,12 +8798,12 @@
     "sourceLabel": "Wikipedia",
     "eyebrow": "Source",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-alma-whiffen-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/wiffen-alma-whiffen-720.webp",
      "alt": "Headshot of Alma Whiffen, mycologist",
      "width": 720,
      "height": 828,
      "credit": "Smithsonian Institution",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-alma-whiffen-720.webp 720w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wiffen-alma-whiffen-720.webp 720w"
     }
    },
    {
@@ -8814,12 +8814,12 @@
     "sourceLabel": "NMR-DG obituary",
     "eyebrow": "Source",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-david-whiffen-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/wiffen-david-whiffen-720.webp",
      "alt": "Headshot of David Whiffen, spectroscopist",
      "width": 720,
      "height": 968,
      "credit": "David Whiffen funeral handout",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-david-whiffen-720.webp 720w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wiffen-david-whiffen-720.webp 720w"
     }
    },
    {
@@ -8830,12 +8830,12 @@
     "sourceLabel": "Valerie Wiffen on Facebook",
     "eyebrow": "Source",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-valerie-wiffen-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/wiffen-valerie-wiffen-720.webp",
      "alt": "Valerie Wiffen with one of her portraits",
      "width": 720,
      "height": 881,
      "credit": "Valerie Wiffen, Facebook, 2017",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-valerie-wiffen-720.webp 720w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wiffen-valerie-wiffen-720.webp 720w"
     }
    },
    {
@@ -8846,12 +8846,12 @@
     "sourceLabel": "Northwest Amazons (1915)",
     "eyebrow": "Source",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-thomas-whiffen-1902-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/wiffen-thomas-whiffen-1902-720.webp",
      "alt": "Captain Thomas Whiffen in uniform, 1902",
      "width": 720,
      "height": 801,
      "credit": "Family photograph",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-thomas-whiffen-1902-720.webp 720w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wiffen-thomas-whiffen-1902-720.webp 720w"
     }
    },
    {
@@ -8862,12 +8862,12 @@
     "sourceLabel": "Wikipedia",
     "eyebrow": "Source",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-benjamin-wiffen-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/wiffen-benjamin-wiffen-720.webp",
      "alt": "Engraving of Benjamin Barron Wiffen",
      "width": 558,
      "height": 581,
      "credit": "Unknown artist",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-benjamin-wiffen-720.webp 558w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wiffen-benjamin-wiffen-720.webp 558w"
     }
    },
    {
@@ -8878,12 +8878,12 @@
     "sourceLabel": "Wikipedia",
     "eyebrow": "Source",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-blanche-whiffen-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/wiffen-blanche-whiffen-720.webp",
      "alt": "Headshot of Blanche Galton Whiffen",
      "width": 720,
      "height": 770,
      "credit": "Photograph found by Linda Applegate Brown",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-blanche-whiffen-720.webp 720w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wiffen-blanche-whiffen-720.webp 720w"
     }
    },
    {
@@ -8894,12 +8894,12 @@
     "sourceLabel": "Artisan Architecture",
     "eyebrow": "Source",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-house-phoenix-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/wiffen-house-phoenix-720.webp",
      "alt": "The Whiffen House in Phoenix, Arizona",
      "width": 720,
      "height": 780,
      "credit": "Mark Parry, Artisan Architecture",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-house-phoenix-720.webp 720w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wiffen-house-phoenix-720.webp 720w"
     }
    },
    {
@@ -8910,12 +8910,12 @@
     "sourceLabel": "Wikipedia",
     "eyebrow": "Source",
     "image": {
-     "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-jeremiah-wiffen-720.webp",
+     "src": "https://public-media.essexfr.org/media/astro-public/learning/wiffen-jeremiah-wiffen-720.webp",
      "alt": "Pen portrait of Jeremiah Holmes Wiffen by George Hayter",
      "width": 720,
      "height": 788,
      "credit": "George Hayter",
-     "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/wiffen-jeremiah-wiffen-720.webp 720w"
+     "srcset": "https://public-media.essexfr.org/media/astro-public/learning/wiffen-jeremiah-wiffen-720.webp 720w"
     }
    }
   ],

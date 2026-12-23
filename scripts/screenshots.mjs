@@ -24,7 +24,7 @@ try {
     const page = await browser.newPage({ viewport })
     // Visual QA before R2 upload finishes: serve learning images from the
     // local resized set when present (same bytes that go to R2).
-    await page.route('**/media/staging/astro-public/learning/**', (route) => {
+    await page.route('**/media/astro-public/learning/**', (route) => {
       const name = new URL(route.request().url()).pathname.split('/').pop()
       const file = `/tmp/learning-images/${name}`
       if (existsSync(file)) route.fulfill({ body: readFileSync(file), contentType: 'image/webp' })
