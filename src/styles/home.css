@@ -236,7 +236,7 @@ main .breadcrumb .breadcrumb-sep{color:#4f4548;opacity:.55;font-size:12.5px}
   transition:opacity .75s ease,visibility 0s linear .75s}
 .js .feature-slide.is-active{opacity:1;visibility:visible;
   transition:opacity .75s ease,visibility 0s}
-.feature{display:flex;flex-direction:column;gap:12px;background:rgba(255,255,255,.05);
+.feature{position:relative;display:flex;flex-direction:column;gap:12px;background:rgba(255,255,255,.05);
   border:1px solid rgba(255,255,255,.10);border-radius:var(--radius);padding:22px 24px 26px;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 18px 40px -22px rgba(0,0,0,.55);
   transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
@@ -252,6 +252,13 @@ main .breadcrumb .breadcrumb-sep{color:#4f4548;opacity:.55;font-size:12.5px}
 .feature p{font-size:14.5px;color:var(--on-dark-muted);line-height:1.55;flex:1}
 .feature .cta{font-size:14.5px;font-weight:600;color:var(--gold);text-decoration:none}
 .feature .cta:hover{color:#d9b285;text-decoration:underline}
+/* Stretched link: the CTA's ::after covers the whole card, so clicking anywhere
+   on the card opens its article. Focus stays visible — gold ring on the link
+   itself plus the card lifting like its hover state. */
+.feature .cta::after{content:"";position:absolute;inset:0;z-index:1}
+.feature .cta:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.feature:has(.cta:focus-visible){transform:translateY(-3px);border-color:rgba(255,255,255,.20);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 26px 50px -24px rgba(0,0,0,.6)}
 .feature-dots{margin-top:22px;display:flex;justify-content:center;gap:8px}
 .feature-dot{width:44px;height:44px;padding:0;border:0;background:transparent;cursor:pointer;
   display:inline-flex;align-items:center;justify-content:center;border-radius:999px}

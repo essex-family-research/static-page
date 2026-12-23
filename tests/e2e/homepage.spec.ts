@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { readFileSync } from 'node:fs'
 
 // Approved homepage mockup (mockup-approved.html, 2026-12-22): hero video,
 // Weight Wave H1, glass search + typewriter placeholder, Family to Family,
@@ -255,6 +256,118 @@ test('Featured sets auto-rotate on the 5s cycle', async ({ page }) => {
   const vp = page.locator('.feature-viewport')
   await expect(vp).toHaveAttribute('data-index', '0')
   await expect(vp).toHaveAttribute('data-index', '1', { timeout: 8000 })
+})
+
+test('featured cards link to real Learning articles; the whole card is clickable', async ({ page, request }) => {
+  // pin the carousel before anything else: the product honours
+  // prefers-reduced-motion (no auto-rotate at all — see the rotation script in
+  // index.astro), so the set under test cannot change mid-test however slow the
+  // checks below run. Focus inside the viewport (focusin handler in index.astro)
+  // is kept as a second lock and as the start point for the Tab check below.
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  const active = page.locator('.feature-slide.is-active')
+  const firstCta = active.locator('a.cta').first()
+  await firstCta.focus()
+  const hero = {
+    href: (await firstCta.getAttribute('href'))!,
+    title: (await active.locator('.feature h3').first().textContent())!.trim(),
+  }
+  // the click below must prove navigation to this exact set-1 card
+  expect(hero).toEqual({ href: '/learning/dissenting-voices/', title: 'Dissenting Voices' })
+
+  // all 9 cards (3 sets × 3) link to their Learning article
+  const expected: Record<string, string> = {
+    'Dissenting Voices': '/learning/dissenting-voices/',
+    'Church Attendance and Its Social Network': '/learning/church-attendance-and-its-social-network/',
+    'Protestant Parishes of Essex': '/learning/protestant-parishes/',
+    'Explore Nonconformity in Essex': '/learning/explore-nonconformity-in-essex/',
+    'Catholic History in Essex': '/learning/catholic-history/',
+    'Petre Family': '/learning/petre-family/',
+    'The Phillimore Atlas and the Borders of Essex': '/learning/phillimore-atlas-and-the-borders-of-essex/',
+    'Land Records': '/learning/land-records/',
+    'Why Public Houses Matter to Family Historians': '/learning/why-public-houses-matter-to-family-historians/',
+  }
+  const cards = page.locator('.feature')
+  await expect(cards).toHaveCount(9)
+  const hrefs: string[] = []
+  for (let i = 0; i < 9; i++) {
+    const card = cards.nth(i)
+    const title = (await card.locator('h3').textContent())!.trim()
+    const href = await card.locator('a.cta').getAttribute('href')
+    expect(href).toBe(expected[title])
+    expect(/^\/learning\/[a-z0-9-]+\/$/.test(href!)).toBe(true)
+    hrefs.push(href!)
+  }
+  expect(new Set(hrefs).size).toBe(9)
+
+  // every slug exists in the Learning catalog…
+  const catalog: { slug: string }[] = JSON.parse(
+    readFileSync(new URL('../../src/data/learning/articles.json', import.meta.url), 'utf8'),
+  )
+  const slugs = new Set(catalog.map((a) => a.slug))
+  for (const href of hrefs) expect(slugs.has(href.slice('/learning/'.length, -1))).toBe(true)
+  // …and every article route serves 200
+  for (const href of hrefs) expect((await request.get(href)).status()).toBe(200)
+
+  // whole card is the link (stretched-link): every region of a card
+  // hit-tests to its CTA anchor
+  const heroCard = active.locator('.feature').first()
+  await heroCard.scrollIntoViewIfNeeded()
+  const covered = await heroCard.evaluate((el) => {
+    const r = el.getBoundingClientRect()
+    const anchor = el.querySelector('a.cta')
+    return [[0.5, 0.12], [0.5, 0.4], [0.25, 0.65], [0.75, 0.88]].map(([x, y]) => {
+      const hit = document.elementFromPoint(r.left + r.width * x, r.top + r.height * y)
+      return hit != null && hit.closest('a.cta') === anchor
+    })
+  })
+  expect(covered).toEqual([true, true, true, true])
+
+  // keyboard focus stays visible on the stretched link (Tab → next card's CTA)
+  await page.keyboard.press('Tab')
+  const focusState = await page.evaluate(() => {
+    const el = document.activeElement as HTMLElement
+    return {
+      isCardCta: el.classList.contains('cta') && el.closest('.feature') != null,
+      focusVisible: el.matches(':focus-visible'),
+      outline: getComputedStyle(el).outlineStyle,
+    }
+  })
+  expect(focusState).toEqual({ isCardCta: true, focusVisible: true, outline: 'solid' })
+
+  // a real click on the card body (its figure) follows the link to the article.
+  // The Tab above scrolls the single-column mobile stack, so the figure's box
+  // can sit above the viewport top when measured (boundingBox is viewport-
+  // relative, and mouse/touch clicks do NOT auto-scroll): re-scroll the figure
+  // into view first and require the click point on-screen so the click cannot
+  // silently hit nothing. The carousel must still be pinned on the set captured
+  // above (active-slide locators re-resolve on every action).
+  const errs = (page as any).__errors as string[]
+  const homepageErrors = errs.length
+  await expect(page.locator('.feature-viewport')).toHaveAttribute('data-index', '0')
+  const fig = heroCard.locator('figure')
+  await fig.evaluate((el) => el.scrollIntoView({ block: 'center', inline: 'center' }))
+  const figBox = await fig.boundingBox()
+  const size = page.viewportSize()!
+  const pt = { x: figBox!.x + figBox!.width / 2, y: figBox!.y + figBox!.height / 2 }
+  expect(pt.x).toBeGreaterThanOrEqual(0)
+  expect(pt.x).toBeLessThanOrEqual(size.width)
+  expect(pt.y).toBeGreaterThan(0)
+  expect(pt.y).toBeLessThan(size.height)
+  // the exact click point hit-tests to the card's stretched CTA link
+  const onCardLink = await page.evaluate(({ x, y }) => {
+    const hit = document.elementFromPoint(x, y)
+    return hit != null && hit.closest('a.cta') != null
+  }, pt)
+  expect(onCardLink).toBe(true)
+  // real input: a touch tap on the touch projects, a mouse click elsewhere
+  if (test.info().project.use.hasTouch) await page.touchscreen.tap(pt.x, pt.y)
+  else await page.mouse.click(pt.x, pt.y)
+  await expect(page).toHaveURL(hero.href)
+  await expect(page.locator('h1')).toContainText(hero.title)
+  // destination-page console noise is out of scope for this homepage test
+  errs.length = homepageErrors
 })
 
 test('Join the research: white editorial, burgundy pill + burgundy-bordered contact', async ({ page }) => {
