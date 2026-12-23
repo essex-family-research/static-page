@@ -558,11 +558,15 @@ test.describe('coarse pointer (touch) term behaviour', () => {
 })
 
 test('breadcrumb: left-aligned chevron trail, no duplicate eyebrow, modest gap (Michael 2026-12-20)', async ({ page }) => {
-  for (const [path, trail] of [
-    ['/', ['Home']],
-    ['/learning/', ['Home', 'Learning']],
-    ['/learning/catholic-history/', ['Home', 'Learning', 'Library of Nonconformity']],
-    ['/mysteries/', ['Home', 'Mysteries']],
+  // gapMax: content pages keep the strict <90px rule. The homepage follows the
+  // later approved hero mockup (2026-12-22) where the title block is centred
+  // over the full-bleed video, so "Home" legitimately sits further above the
+  // H1 (measured 135–223px across viewports); the trail itself is unchanged.
+  for (const [path, trail, gapMax] of [
+    ['/', ['Home'], 260],
+    ['/learning/', ['Home', 'Learning'], 90],
+    ['/learning/catholic-history/', ['Home', 'Learning', 'Library of Nonconformity'], 90],
+    ['/mysteries/', ['Home', 'Mysteries'], 90],
   ] as const) {
     await page.goto(path)
     const nav = page.locator('nav[aria-label="Breadcrumb"]')
@@ -583,7 +587,7 @@ test('breadcrumb: left-aligned chevron trail, no duplicate eyebrow, modest gap (
     // modest gap to the Article Header/title, never the old huge spacing
     const gap = h1!.y - (box!.y + box!.height)
     expect(gap).toBeGreaterThan(0)
-    expect(gap).toBeLessThan(90)
+    expect(gap).toBeLessThan(gapMax)
     // no horizontal overflow from the trail
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
     expect(overflow).toBeLessThanOrEqual(0)
