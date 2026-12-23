@@ -69,7 +69,21 @@ jobs:
             echo "::error::Missing CLOUDFLARE_API_TOKEN or R2_ACCOUNT_ID secret."
             exit 1
           fi
-          pnpm dlx wrangler@4 deploy --config wrangler.preview.jsonc
+          # @astrojs/cloudflare v15 writes Build Output to .cloudflare/output,
+          # which makes wrangler refuse to deploy (it expects the new `cf`
+          # CLI). We keep the custom worker.mjs (gzip assets + noindex), so
+          # copy the built assets out, point a generated config at the copy,
+          # remove .cloudflare, then deploy with wrangler as before.
+          # Verified locally 2026-12-22 with wrangler 4.176.2 --dry-run.
+          cp -R .cloudflare/output/v1/workers/default/assets ./preview-assets
+          python3 - <<'PYEOF'
+          import json, re
+          cfg = json.loads(re.sub(r'//.*', '', open('wrangler.preview.jsonc').read()))
+          cfg['assets']['directory'] = './preview-assets'
+          json.dump(cfg, open('wrangler.preview.ci.json', 'w'), indent=2)
+          PYEOF
+          rm -rf .cloudflare
+          pnpm dlx wrangler@4 deploy --config wrangler.preview.ci.json
 
       - name: Smoke test preview (Access 302 or 200 both OK)
         run: |
