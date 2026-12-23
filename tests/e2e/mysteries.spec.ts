@@ -241,9 +241,13 @@ test('mysteries v43: no base64/data-URI images in page or built assets', async (
     const res = await page.request.get(href)
     if (res.ok()) expect(await res.text(), href).not.toContain('data:image/')
   }
-  // every <img> on the page is a real https URL
+  // no data-URI images anywhere; content images are real https URLs
+  // (the site chrome logo /logo-wood.svg is the pre-existing local asset)
   const srcs = await page.locator('img').evaluateAll((els) => els.map((e) => (e as HTMLImageElement).src))
-  for (const s of srcs) expect(s).toMatch(/^https:\/\//)
+  for (const s of srcs) expect(s).not.toMatch(/^data:/i)
+  const contentSrcs = await page.locator('.mysteries-page img')
+    .evaluateAll((els) => els.map((e) => (e as HTMLImageElement).src))
+  for (const s of contentSrcs) expect(s).toMatch(/^https:\/\//)
 })
 
 test('mysteries v43: no horizontal overflow at 768px and popovers fit', async ({ page }) => {

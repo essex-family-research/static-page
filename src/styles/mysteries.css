@@ -530,7 +530,8 @@
   font-size: 11.5px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #86868b;
+  /* mockup grey #86868b darkened to #636366 for WCAG AA contrast */
+  color: #636366;
   text-align: left;
   padding: 14px 18px;
   border-bottom: 1px solid #e8e8ec;
@@ -598,7 +599,8 @@
 }
 .mysteries-page .ft-detail {
   display: block;
-  color: var(--gray);
+  /* mockup grey #6e6e73 darkened to #636366 for WCAG AA contrast */
+  color: #636366;
   font-size: 14px;
   margin-top: 3px;
 }
@@ -659,7 +661,8 @@
 /* ---- Greensted credit small print: end of page body (not the site footer) ---- */
 .mysteries-page .m-credit {
   font-size: 11.5px;
-  color: #86868b;
+  /* mockup grey #86868b darkened to #636366 for WCAG AA contrast */
+  color: #636366;
   text-align: center;
   margin: 14px 24px 0;
 }
