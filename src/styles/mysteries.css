@@ -127,8 +127,9 @@
 }
 .mysteries-page .fig .fig-overlay { border-radius: 0 0 22px 22px; }
 .mysteries-page .fig figcaption { display: none; }
-/* Flagged-unverified figures (approved mockup asset has no hosted URL yet):
-   keep the figure + popover structure, show an honest empty frame. */
+/* Flagged honest figure (Wives only: mockup v43 states no licence/rights for
+   its fashion plate, "Source: to be verified"): keep the figure + popover
+   structure, show an honest empty frame — no fake photo, no invented credit. */
 .mysteries-page .m-fig .fig-frame {
   min-height: 220px;
   background: #f4f2ee;
@@ -303,10 +304,6 @@
   inset: 0;
   z-index: 1;
   background: linear-gradient(180deg, rgba(10, 6, 8, 0.05) 35%, rgba(10, 6, 8, 0.55) 68%, rgba(10, 6, 8, 0.88));
-}
-/* flagged-unverified card image slot (no hosted asset yet) */
-.mysteries-page .tool-thumb.m-unverified {
-  background: linear-gradient(160deg, #b9a99a, #6d5f57 60%, #3c332e);
 }
 .mysteries-page .tool-eyebrow {
   position: absolute;

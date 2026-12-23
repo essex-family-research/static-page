@@ -1,8 +1,35 @@
 import { test, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
+import { readFileSync, existsSync } from 'node:fs'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+// The 7 approved mockup images extracted into r2-assets/astro-public/mysteries/
+// await r2-upload.yml on the merge to main, so their future R2 URLs 404 on the
+// live CDN until then. Fulfil those URLs from the exact committed binaries so
+// the page renders the real approved images (DOM srcs stay the R2 URLs).
+const MYSTERIES_R2 = 'https://public-media.essexfr.org/media/astro-public/mysteries/'
+const LOCAL_MYSTERIES_IMAGES = new Set([
+  'greensted-st-andrew-church.webp',
+  'wm-wood-portrait.webp',
+  'census-1851-heybridge.webp',
+  'millar-family-group.webp',
+  'mountnessing-st-giles.webp',
+  'buttsbury-st-mary-church.webp',
+  'hutton-all-saints-church.webp',
+])
 
 test.beforeEach(async ({ page }) => {
   await page.route('**staging.essexfr.org**', (r) => r.abort())
+  await page.route(`${MYSTERIES_R2}**`, async (route) => {
+    const name = new URL(route.request().url()).pathname.split('/').pop() ?? ''
+    const file = fileURLToPath(new URL(`../../r2-assets/astro-public/mysteries/${name}`, import.meta.url))
+    if (LOCAL_MYSTERIES_IMAGES.has(name) && existsSync(file)) {
+      await route.fulfill({ status: 200, contentType: 'image/webp', body: readFileSync(file) })
+    } else {
+      await route.fulfill({ status: 404, contentType: 'text/plain', body: 'not uploaded yet' })
+    }
+  })
 })
 
 const SECTION_COLORS: [string, string][] = [
@@ -181,10 +208,80 @@ test('mysteries v43: parish cards are whole-card links with glass eyebrow and cr
     .toHaveText('The proximity and social ties of each parish to Thorndon Hall, seat of Lord Petre.')
   await expect(cards.nth(0).locator('.tool-cta')).toHaveText('Explore Core Parishes ›')
   await expect(cards.nth(1).locator('.tool-cta')).toHaveText('Explore the Ring Project ›')
+  // Greensted card carries the exact approved mockup image (extracted asset)
+  // with its verbatim alt/title credit; it loads (served from r2-assets here)
+  const greensted = cards.nth(0).locator('img')
+  await expect(greensted).toHaveAttribute(
+    'src', 'https://public-media.essexfr.org/media/astro-public/mysteries/greensted-st-andrew-church.webp')
+  await expect(greensted).toHaveAttribute('alt', "St Andrew's Church, Greensted, Ongar, Essex")
+  await expect(greensted).toHaveAttribute(
+    'title', "Photo: St Andrew's, Greensted, Ongar — Acabashi, CC BY-SA 4.0, via Wikimedia Commons")
+  await expect
+    .poll(() => greensted.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0))
+    .toBe(true)
   // Thorndon card reuses an existing repo asset and it loads
   await expect
     .poll(() => cards.nth(1).locator('img').evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0))
     .toBe(true)
+})
+
+test('mysteries v43: every image renders a real bitmap (mockup assets + live hero/Thorndon)', async ({ page }) => {
+  await page.goto('/mysteries/')
+  // scroll the full page so lazy images load
+  await page.evaluate(async () => {
+    for (let y = 0; y < document.body.scrollHeight; y += 700) {
+      scrollTo(0, y); await new Promise((r) => setTimeout(r, 60))
+    }
+    scrollTo(0, 0)
+  })
+  const srcs = await page.locator('.mysteries-page img')
+    .evaluateAll((els) => els.map((e) => (e as HTMLImageElement).src))
+  expect(srcs).toEqual([
+    'https://public-media.essexfr.org/media/astro-public/home/mysteries-hero.webp',
+    'https://public-media.essexfr.org/media/astro-public/mysteries/greensted-st-andrew-church.webp',
+    'https://public-media.essexfr.org/media/astro-public/learning/petre-thorndon-hall-720.webp',
+    'https://public-media.essexfr.org/media/astro-public/mysteries/wm-wood-portrait.webp',
+    'https://public-media.essexfr.org/media/astro-public/mysteries/census-1851-heybridge.webp',
+    'https://public-media.essexfr.org/media/astro-public/mysteries/millar-family-group.webp',
+    'https://public-media.essexfr.org/media/astro-public/mysteries/buttsbury-st-mary-church.webp',
+    'https://public-media.essexfr.org/media/astro-public/mysteries/hutton-all-saints-church.webp',
+  ])
+  // every image on the page decodes (content + site chrome logo)
+  const states = await page.locator('img').evaluateAll((els) =>
+    els.map((e) => {
+      const i = e as HTMLImageElement
+      return { src: i.src, ok: i.complete && i.naturalWidth > 0 }
+    }))
+  for (const s of states) expect(s.ok, `${s.src} should decode`).toBe(true)
+  // Wives stays the single flagged honest frame (no licence in mockup v43)
+  await expect(page.locator('#wives .fig-frame img')).toHaveCount(0)
+  await expect(page.locator('#wives .fig-details-source')).toHaveText('Source: to be verified')
+  await expect(page.locator('#wives .fig-details-context'))
+    .toHaveText('Period fashion plate. A verified public-domain scan will replace this at implementation.')
+})
+
+test('mysteries v43: Mountnessing place popover shows its approved thumbnail', async ({ page }) => {
+  await page.goto('/mysteries/')
+  const term = page.locator('.mysteries-page .term-link', { hasText: 'Mountnessing' })
+  await expect(term).toHaveCount(1)
+  await expect(term).toHaveAttribute('data-pop-eyebrow', 'Place')
+  await expect(term).toHaveAttribute(
+    'data-pop-img', 'https://public-media.essexfr.org/media/astro-public/mysteries/mountnessing-st-giles.webp')
+  await term.scrollIntoViewIfNeeded()
+  await term.hover()
+  const pop = page.locator('#term-popover')
+  await expect(pop).toBeVisible()
+  await expect(pop.locator('.pop-title')).toHaveText('Mountnessing')
+  await expect(pop.locator('.pop-desc'))
+    .toHaveText('Parish between Ingrave and Chelmsford. Joseph Wood and Ann Nash met in service here; William’s children were born here too.')
+  const thumb = pop.locator('img.pop-thumb')
+  await expect(thumb).toHaveAttribute(
+    'src', 'https://public-media.essexfr.org/media/astro-public/mysteries/mountnessing-st-giles.webp')
+  await expect
+    .poll(() => thumb.evaluate((el: HTMLImageElement) => el.naturalWidth))
+    .toBeGreaterThan(0)
+  // mockup v43 states no credit for this thumbnail — none invented
+  await expect(pop.locator('.pop-credit')).toHaveCount(0)
 })
 
 test('mysteries v43: reference section — text, Deep Dive CTA panel and portrait figure', async ({ page }) => {

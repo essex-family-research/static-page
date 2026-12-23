@@ -2,12 +2,16 @@ import { describe, it, expect } from 'vitest'
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { createHash } from 'node:crypto'
+import { verifyManifest, publicUrl } from '../../scripts/verify-r2-manifest.mjs'
 import {
   HERO_IMAGE, THORNDON_IMAGE, heroTitle, heroIntro, tocLinks, heroFigure,
   districts, districtsParagraph, chartLegend, chartSummary, MAX_DISTRICT_VALUE,
   toolCards, referenceParagraphs, deepDive, referencePortrait,
   reportChips, reportBlocks, familyTree, familyTreeLabel,
   greenstedCredit, sectionBackgrounds,
+  GREENSTED_IMAGE, WM_WOOD_IMAGE, CENSUS_1851_IMAGE, MILLAR_FAMILY_IMAGE,
+  MOUNTNESSING_IMAGE, BUTTSBURY_IMAGE, HUTTON_IMAGE,
   type Seg, type FigureDef, type TermDef,
 } from '../../src/data/mysteries-page'
 
@@ -183,5 +187,133 @@ describe('mysteries v43 page rules', () => {
     expect(referenceParagraphs[0]).toContain('in the the rest of Essex')
     expect(referenceParagraphs[0]).toContain('The Wood family of Hutton and Ingrave was large')
     expect(referenceParagraphs[1]).toContain('which are FREE and available to all')
+  })
+})
+
+describe('mysteries v43 hosted images (r2-assets + docs/r2-upload-manifest.json)', () => {
+  const ROOT = fileURLToPath(new URL('../../', import.meta.url))
+  const manifest = JSON.parse(readFileSync(join(ROOT, 'docs/r2-upload-manifest.json'), 'utf8')) as {
+    version: number
+    assets: {
+      localPath: string; key: string; sha256: string; bytes: number
+      sourceUrl: string; licence: string; attribution: string; notes?: string
+    }[]
+  }
+  // the 7 approved mockup assets extracted from its base64 data URIs, in
+  // page order (Wives is deliberately absent: no licence stated in mockup v43)
+  const EXPECTED_KEYS = [
+    'astro-public/mysteries/greensted-st-andrew-church.webp',
+    'astro-public/mysteries/wm-wood-portrait.webp',
+    'astro-public/mysteries/census-1851-heybridge.webp',
+    'astro-public/mysteries/millar-family-group.webp',
+    'astro-public/mysteries/mountnessing-st-giles.webp',
+    'astro-public/mysteries/buttsbury-st-mary-church.webp',
+    'astro-public/mysteries/hutton-all-saints-church.webp',
+  ]
+  const mountnessingTerm = allTerms(...reportBlocks.map((r) => r.paragraphs))
+    .find((t) => t.term === 'Mountnessing')!
+
+  it('the 7 extracted mockup images map 1:1 to manifest keys and future R2 URLs', () => {
+    const urls = [
+      toolCards.find((c) => c.title === 'Core Parishes')!.src,
+      referencePortrait.src,
+      reportBlocks.find((r) => r.id === 'first-looks')!.figure!.src,
+      reportBlocks.find((r) => r.id === 'children')!.figure!.src,
+      mountnessingTerm.img,
+      reportBlocks.find((r) => r.id === 'inlaws')!.figure!.src,
+      reportBlocks.find((r) => r.id === 'hutton')!.figure!.src,
+    ]
+    expect(urls).toEqual([
+      GREENSTED_IMAGE, WM_WOOD_IMAGE, CENSUS_1851_IMAGE, MILLAR_FAMILY_IMAGE,
+      MOUNTNESSING_IMAGE, BUTTSBURY_IMAGE, HUTTON_IMAGE,
+    ])
+    expect(manifest.assets.map((a) => a.key).sort()).toEqual([...EXPECTED_KEYS].sort())
+    for (const a of manifest.assets) {
+      expect(publicUrl(a.key), a.key).toBe(urls[EXPECTED_KEYS.indexOf(a.key)])
+    }
+  })
+
+  it('manifest verifies against r2-assets on disk (sha256, bytes, exact file set)', () => {
+    expect(manifest.version).toBe(1)
+    const { errors } = verifyManifest(manifest, ROOT)
+    expect(errors).toEqual([])
+  })
+
+  it('the 7 files are real non-trivial WebP binaries matching their manifest hashes', () => {
+    for (const key of EXPECTED_KEYS) {
+      const buf = readFileSync(join(ROOT, 'r2-assets', key))
+      expect(buf.subarray(0, 4).toString('latin1'), key).toBe('RIFF')
+      expect(buf.subarray(8, 12).toString('latin1'), key).toBe('WEBP')
+      expect(buf.length, key).toBeGreaterThan(5000)
+      const entry = manifest.assets.find((a) => a.key === key)!
+      expect(buf.length, key).toBe(entry.bytes)
+      expect(createHash('sha256').update(buf).digest('hex'), key).toBe(entry.sha256)
+    }
+  })
+
+  it('no base64/data-URI images anywhere in src/ or the manifest entries', () => {
+    const walk = (dir: string): string[] =>
+      readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+        e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)])
+    for (const file of walk(join(ROOT, 'src'))) {
+      const text = readFileSync(file, 'latin1')
+      expect(text.includes('data:image/'), file).toBe(false)
+      expect(text.includes(';base64,'), file).toBe(false)
+    }
+    const manifestText = readFileSync(join(ROOT, 'docs/r2-upload-manifest.json'), 'utf8')
+    expect(manifestText).not.toMatch(/data:image\//)
+    expect(manifestText).not.toMatch(/;base64,/)
+  })
+
+  it('Wives is the ONLY flagged figure; Mountnessing popover carries its image', () => {
+    const figs = [
+      ...reportBlocks.map((r) => r.figure).filter((f): f is FigureDef => Boolean(f)),
+      referencePortrait,
+    ]
+    expect(figs.filter((f) => !f.src).map((f) => f.alt))
+      .toEqual(['Engraving of two women in Victorian walking dress'])
+    // Wives keeps its exact mockup popover text — no licence invented
+    const wives = reportBlocks.find((r) => r.id === 'wives')!.figure!
+    expect(wives.source).toBe('Source: to be verified')
+    expect(wives.desc).toBe('Period fashion plate. A verified public-domain scan will replace this at implementation.')
+    // both parish cards and every other figure carry a hosted/R2 URL
+    for (const c of toolCards) expect(c.src).toMatch(/^https:\/\/public-media\.essexfr\.org\/media\/astro-public\//)
+    for (const f of figs.filter((f) => f.src)) expect(f.src).toMatch(/^https:\/\/public-media\.essexfr\.org\/media\/astro-public\//)
+    expect(mountnessingTerm.img).toBe(MOUNTNESSING_IMAGE)
+  })
+
+  it('manifest licences/credits are the mockup ones — never invented', () => {
+    const byKey = new Map(manifest.assets.map((a) => [a.key, a]))
+    expect(byKey.get('astro-public/mysteries/greensted-st-andrew-church.webp')).toMatchObject({
+      licence: 'CC BY-SA 4.0', attribution: 'Acabashi, via Wikimedia Commons',
+      sourceUrl: 'https://commons.wikimedia.org/',
+    })
+    expect(byKey.get('astro-public/mysteries/buttsbury-st-mary-church.webp')).toMatchObject({
+      licence: 'CC BY-SA 2.0', attribution: 'Martin Tipper, via Geograph',
+      sourceUrl: 'https://www.geograph.org.uk/',
+    })
+    expect(byKey.get('astro-public/mysteries/hutton-all-saints-church.webp')).toMatchObject({
+      licence: 'CC BY-SA 2.0', attribution: 'Robin Lucas, via Geograph',
+      sourceUrl: 'https://www.geograph.org.uk/',
+    })
+    expect(byKey.get('astro-public/mysteries/millar-family-group.webp')).toMatchObject({
+      licence: 'Public domain (as stated in approved mockup v43)',
+      attribution: 'Yale Center for British Art', sourceUrl: 'https://britishart.yale.edu/',
+    })
+    // honest not-stated licences where the mockup states none
+    for (const key of [
+      'astro-public/mysteries/wm-wood-portrait.webp',
+      'astro-public/mysteries/census-1851-heybridge.webp',
+      'astro-public/mysteries/mountnessing-st-giles.webp',
+    ]) {
+      expect(byKey.get(key)!.licence, key).toContain('Not stated in approved mockup v43')
+      expect(byKey.get(key)!.sourceUrl, key).toBe('https://woodsurnameofessex.com/')
+    }
+    // the no-credit Mountnessing thumbnail is disclosed, nothing invented
+    const mountnessing = byKey.get('astro-public/mysteries/mountnessing-st-giles.webp')!
+    expect(mountnessing.attribution).toContain('no individual credit stated')
+    expect(mountnessing.notes).toContain('NO credit, source or licence')
+    // Wives is not extracted/uploaded at all
+    expect([...byKey.keys()].some((k) => k.includes('wives'))).toBe(false)
   })
 })

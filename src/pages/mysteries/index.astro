@@ -18,9 +18,11 @@ import {
 
 // Shared ArticleFigure for every figure popover (Michael's rule: one figure
 // component). Mockup v43 popover lines are kept verbatim: the exact line is
-// split into prefix + label ("Source: …" / "Photo: …"). Figures without a
-// hosted repo/R2 URL render as flagged-unverified frames (structure + popover
-// intact, no invented credit, no hotlinked URL).
+// split into prefix + label ("Source: …" / "Photo: …"). All figures carry the
+// exact approved mockup assets (r2-assets/astro-public/mysteries/, future R2
+// URLs that 404 until r2-upload.yml runs on the merge to main). The Wives
+// figure alone renders as the honest flagged frame — mockup v43 states no
+// licence/rights for its fashion plate ("Source: to be verified").
 const toCatalogImage = (f: FigureDef): CatalogImage => {
   const i = f.source.indexOf(': ')
   return {
@@ -98,10 +100,8 @@ const mars = 'M16 3h5v5'
         <div class="tool-cards">
           {toolCards.map((c) => (
             <a class="tool-card" href={c.href}>
-              <span class={`tool-thumb${c.src ? '' : ' m-unverified'}`}>
-                {c.src && (
-                  <img src={c.src} alt={c.alt} title={c.imgTitle} loading="lazy" decoding="async" />
-                )}
+              <span class="tool-thumb">
+                <img src={c.src} alt={c.alt} title={c.imgTitle} loading="lazy" decoding="async" />
               </span>
               <span class="tool-eyebrow">{c.eyebrow}</span>
               <span class="tool-body">

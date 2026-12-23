@@ -1,11 +1,16 @@
 // Mysteries page content — approved mockup v43 (Michael, 2026-12-23).
 // Every string here is verbatim mockup v43 content: nothing invented,
 // paraphrased or inferred. Mary Ann has no surname (the mockup gives none).
-// Figures carry an optional `src`: only real, existing repo/R2 image URLs may
-// be put there. Figures whose approved mockup asset has no hosted URL yet are
-// rendered as flagged unverified placeholders (no invented credit, no
-// hotlinked URL) — see the implementation report for task
-// mysteries-v43-impl-2026-12-23.
+// Images are the EXACT approved mockup v43 assets, extracted from its base64
+// data URIs into r2-assets/astro-public/mysteries/ (see
+// docs/r2-upload-manifest.json for sha256/bytes/licence/attribution per file).
+// Their `src` values are the future R2 URLs under media/astro-public/mysteries/
+// — these return 404 on the live CDN until .github/workflows/r2-upload.yml
+// runs on the merge to main (agents make no direct R2 writes). The Wives
+// figure is the single flagged honest frame: mockup v43 states no licence or
+// rights for its fashion plate ("Source: to be verified"), so no image is
+// shown and its popover text stays verbatim — see the round 2 implementation
+// report for task mysteries-v43-impl-2026-12-23.
 
 export type TermDef = {
   /** visible term text — placed at its first occurrence only */
@@ -13,7 +18,7 @@ export type TermDef = {
   kicker: 'Term' | 'Place'
   title: string
   desc: string
-  /** popover thumbnail URL (optional; must be a real hosted URL) */
+  /** popover thumbnail URL (optional; must be a real hosted/R2 URL) */
   img?: string
 }
 
@@ -27,13 +32,25 @@ export interface FigureDef {
   desc: string
   /** exact popover source line incl. its "Source:" / "Photo:" prefix */
   source: string
-  /** real hosted image URL when one exists; absent = unverified placeholder */
+  /** real hosted/R2 image URL; absent only for the Wives flagged frame */
   src?: string
   objectPosition?: string
 }
 
 export const HERO_IMAGE = 'https://public-media.essexfr.org/media/astro-public/home/mysteries-hero.webp'
 export const THORNDON_IMAGE = 'https://public-media.essexfr.org/media/astro-public/learning/petre-thorndon-hall-720.webp'
+
+// Approved mockup v43 images extracted from its base64 data URIs (exact
+// assets, nothing substituted). Committed under r2-assets/astro-public/
+// mysteries/ with manifest entries in docs/r2-upload-manifest.json; these
+// future R2 URLs 404 until r2-upload.yml runs on the merge to main.
+export const GREENSTED_IMAGE = 'https://public-media.essexfr.org/media/astro-public/mysteries/greensted-st-andrew-church.webp'
+export const WM_WOOD_IMAGE = 'https://public-media.essexfr.org/media/astro-public/mysteries/wm-wood-portrait.webp'
+export const CENSUS_1851_IMAGE = 'https://public-media.essexfr.org/media/astro-public/mysteries/census-1851-heybridge.webp'
+export const MILLAR_FAMILY_IMAGE = 'https://public-media.essexfr.org/media/astro-public/mysteries/millar-family-group.webp'
+export const MOUNTNESSING_IMAGE = 'https://public-media.essexfr.org/media/astro-public/mysteries/mountnessing-st-giles.webp'
+export const BUTTSBURY_IMAGE = 'https://public-media.essexfr.org/media/astro-public/mysteries/buttsbury-st-mary-church.webp'
+export const HUTTON_IMAGE = 'https://public-media.essexfr.org/media/astro-public/mysteries/hutton-all-saints-church.webp'
 
 export const heroTitle = 'Mysteries'
 
@@ -176,8 +193,8 @@ export interface ToolCardDef {
   cta: string
   href: string
   alt: string
-  /** real hosted image URL when one exists; absent = unverified placeholder */
-  src?: string
+  /** real hosted/R2 image URL (both v43 cards carry one) */
+  src: string
   /** img title attribute (Greensted credit) when the mockup carries one */
   imgTitle?: string
 }
@@ -190,6 +207,7 @@ export const toolCards: ToolCardDef[] = [
     cta: 'Explore Core Parishes ›',
     href: 'https://woodsurnameofessex.com/core-parishes/',
     alt: "St Andrew's Church, Greensted, Ongar, Essex",
+    src: GREENSTED_IMAGE,
     imgTitle: "Photo: St Andrew's, Greensted, Ongar — Acabashi, CC BY-SA 4.0, via Wikimedia Commons",
   },
   {
@@ -220,6 +238,7 @@ export const referencePortrait: FigureDef = {
   title: 'Wm Wood, age 45',
   desc: 'Born 1837, a descendant of the Woods of Hutton and Ingrave.',
   source: 'Source: Wood Surname of Essex',
+  src: WM_WOOD_IMAGE,
 }
 
 export const reportsHeading = 'Reports about the Wood family of Hutton'
@@ -298,6 +317,7 @@ export const reportBlocks: ReportBlockDef[] = [
       title: '1851 census, Heybridge',
       desc: 'William Wood (b. 1811) with seven children and two servants — a household that anchors several reports.',
       source: 'Source: 1851 census via Wood Surname of Essex',
+      src: CENSUS_1851_IMAGE,
     },
     figureClass: 'm-fig-small',
     paragraphs: [
@@ -337,6 +357,7 @@ export const reportBlocks: ReportBlockDef[] = [
       title: 'Family Group, 1774–1780',
       desc: 'A period portrait by James Millar — the world William’s children were born into. Not a portrait of the Wood family.',
       source: 'Source: Yale Center for British Art, public domain',
+      src: MILLAR_FAMILY_IMAGE,
     },
     figureClass: 'm-fig-narrow',
     paragraphs: [
@@ -346,6 +367,7 @@ export const reportBlocks: ReportBlockDef[] = [
         kicker: 'Place',
         title: 'Mountnessing',
         desc: 'Parish between Ingrave and Chelmsford. Joseph Wood and Ann Nash met in service here; William’s children were born here too.',
+        img: MOUNTNESSING_IMAGE,
       },
       ', ',
       {
@@ -378,6 +400,7 @@ export const reportBlocks: ReportBlockDef[] = [
       title: 'St Mary’s Church, Buttsbury',
       desc: 'Once the centre of a thriving village in the ring around Thorndon Hall.',
       source: 'Photo: Martin Tipper, CC BY-SA 2.0, via Geograph',
+      src: BUTTSBURY_IMAGE,
     },
     figureClass: 'm-fig-wide',
     paragraphs: [
@@ -394,6 +417,9 @@ export const reportBlocks: ReportBlockDef[] = [
     id: 'wives',
     title: 'Wives',
     figure: {
+      // The single flagged honest frame: mockup v43 states NO licence or
+      // rights for this fashion plate ("Source: to be verified"), so it is not
+      // extracted/hosted and no image is shown. Popover text stays verbatim.
       alt: 'Engraving of two women in Victorian walking dress',
       title: 'Victorian walking dress',
       desc: 'Period fashion plate. A verified public-domain scan will replace this at implementation.',
@@ -419,6 +445,7 @@ export const reportBlocks: ReportBlockDef[] = [
       title: 'All Saints’ Church, Hutton',
       desc: 'The parish church of the reference family for six generations.',
       source: 'Photo: Robin Lucas, CC BY-SA 2.0, via Geograph',
+      src: HUTTON_IMAGE,
     },
     figureClass: 'm-fig-wide',
     paragraphs: [
