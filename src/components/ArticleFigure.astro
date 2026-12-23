@@ -79,7 +79,7 @@ const licenseUrl = safeUrl(image.licenseUrl)
         )}
         {image.sourceLabel && (
           <p class="fig-details-source">
-            Source:{' '}
+            {image.sourcePrefix ?? 'Source'}:{' '}
             {sourceUrl
               ? <a href={sourceUrl} target="_blank" rel="noopener noreferrer">{image.sourceLabel}</a>
               : image.sourceLabel}

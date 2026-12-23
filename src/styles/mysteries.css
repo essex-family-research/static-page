@@ -1,0 +1,669 @@
+/* Mysteries page — approved mockup v43 (Michael 2026-12-23).
+   Scoped under .mysteries-page so no other page's CSS changes: header/footer
+   and their CSS are untouched (Michael's correction). Shared primitives
+   (Base layout, Breadcrumb, ArticleFigure + its fig-details popover, the
+   Base.astro term-popover script, .toc from learning.css) are reused; this
+   file only adds the v43 page skin and the mockup's page components. */
+
+.mysteries-page {
+  --ink: #1d1d1f;
+  --gray: #6e6e73;
+  --red: #8b071c;
+  --body: #333336;
+}
+
+/* ---- Layout: .wrap 1120px, 24px horizontal padding, full-wrap paragraphs ---- */
+.mysteries-page .wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---- Sections: five flat backgrounds, boundary by colour only, no borders ---- */
+.mysteries-page .m-sec {
+  padding: clamp(72px, 9vw, 120px) 0;
+  border: 0;
+}
+@media (max-width: 760px) {
+  .mysteries-page .m-sec { padding: clamp(56px, 10vw, 80px) 0; }
+}
+.mysteries-page .m-hero { background: #fbfbfd; padding-top: 26px; }
+.mysteries-page .m-districts { background: #e9ebef; }
+.mysteries-page .m-parish { background: #f4f0e9; }
+.mysteries-page .m-reference { background: #e8e3df; }
+.mysteries-page .m-reports { background: #f0f1f3; }
+
+/* ---- Typography ---- */
+.mysteries-page h1 {
+  font-size: clamp(32px, 6vw, 58px);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.022em;
+  color: var(--ink);
+  text-align: center;
+  margin: 28px 0 18px;
+}
+.mysteries-page .m-h2 {
+  font-size: clamp(24px, 4vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.08;
+  color: var(--ink);
+  text-align: left;
+  margin: 0 0 14px;
+  scroll-margin-top: 76px;
+}
+.mysteries-page p,
+.mysteries-page li {
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--body);
+  max-width: none;
+}
+.mysteries-page p { margin: 0 0 20px; }
+.mysteries-page p:last-child { margin-bottom: 0; }
+.mysteries-page strong,
+.mysteries-page b { color: var(--ink); }
+.mysteries-page a { color: var(--red); }
+
+/* ---- Hero ---- */
+.mysteries-page .m-hero .breadcrumb { margin: 0 0 26px; text-align: left; }
+.mysteries-page .m-intro {
+  text-align: center;
+  max-width: 760px;
+  margin: 22px auto 0;
+  font-size: clamp(18px, 2.2vw, 21px);
+  line-height: 1.6;
+  color: #424245;
+}
+.mysteries-page .m-hero-figure {
+  text-align: center;
+  margin: 36px auto 0;
+  max-width: 880px;
+}
+.mysteries-page .m-hero-figure img {
+  display: block;
+  margin: 0 auto;
+  width: 100%;
+  border-radius: 9px;
+}
+
+/* ---- ON THIS PAGE: exact Learning "IN THIS ARTICLE" .toc, centred ---- */
+.mysteries-page .toc {
+  max-width: 772px;
+  margin: 22px auto 8px;
+  text-align: center;
+}
+.mysteries-page .toc ul {
+  list-style: none;
+  padding-left: 0;
+  text-align: center;
+}
+.mysteries-page .toc li { text-align: center; }
+
+/* ---- Term/place popovers: dotted burgundy underline, first occurrence only.
+       Card behaviour/clamping is the shared Base.astro term-popover script;
+       the card sits below the term (its JS default). ---- */
+.mysteries-page .term-link {
+  color: inherit;
+  font-weight: 500;
+  cursor: help;
+  text-decoration: underline dotted var(--red);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+.mysteries-page .term-link:hover { text-decoration-color: var(--red); }
+.mysteries-page .term-link:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+/* ---- Image popovers: white IMAGE DETAILS card BELOW the image, 12px gap;
+       caption on the image is the title only (shared ArticleFigure) ---- */
+.mysteries-page .fig-details { margin-top: 12px; }
+.mysteries-page .fig .fig-frame {
+  border-radius: 22px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.14);
+}
+.mysteries-page .fig .fig-overlay { border-radius: 0 0 22px 22px; }
+.mysteries-page .fig figcaption { display: none; }
+/* Flagged-unverified figures (approved mockup asset has no hosted URL yet):
+   keep the figure + popover structure, show an honest empty frame. */
+.mysteries-page .m-fig .fig-frame {
+  min-height: 220px;
+  background: #f4f2ee;
+}
+.mysteries-page .m-fig.m-fig-portrait .fig-frame { min-height: 340px; }
+
+.mysteries-page .m-fig { margin: 0 auto 34px; }
+.mysteries-page .m-fig-portrait { width: 34%; }
+.mysteries-page .m-fig-small { width: 52%; }
+.mysteries-page .m-fig-narrow { width: 49%; }
+.mysteries-page .m-fig-wide .fig-frame img { aspect-ratio: 16 / 9; object-fit: cover; }
+
+/* ---- District chart: title + legend + 21 columns only ---- */
+.mysteries-page .chart-card {
+  background: #fff;
+  border-radius: 5px;
+  padding: 28px 32px;
+  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.07);
+  width: 56%;
+  max-width: 880px;
+  margin: 30px auto 36px;
+}
+@media (max-width: 900px) { .mysteries-page .chart-card { width: 100%; } }
+.mysteries-page .chart-card h3 {
+  margin: 0 0 12px;
+  font-size: clamp(20px, 2.4vw, 26px);
+  font-weight: 700;
+  letter-spacing: -0.018em;
+  line-height: 1.15;
+  color: var(--ink);
+}
+.mysteries-page .chart-legend {
+  display: flex;
+  gap: 22px;
+  font-size: 13.5px;
+  color: var(--gray);
+  margin-bottom: 16px;
+}
+.mysteries-page .chart-legend i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  margin-right: 7px;
+  vertical-align: -1px;
+}
+.mysteries-page .lg-core { background: var(--red); }
+.mysteries-page .lg-rest { background: #c7c7cc; }
+.mysteries-page .vchart {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(3px, 0.8vw, 10px);
+  height: 340px;
+  padding: 56px 8px 0;
+  border-bottom: 2px solid #d2d2d7;
+}
+@media (max-width: 640px) {
+  .mysteries-page .vchart { height: 260px; padding-top: 48px; }
+}
+.mysteries-page .vcol {
+  position: relative;
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  outline: none;
+  cursor: pointer;
+}
+.mysteries-page .vcol:focus-visible .vbar {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+.mysteries-page .vbar {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 6px;
+  border-radius: 7px 7px 0 0;
+  background: #c7c7cc;
+  transition: filter 0.2s, transform 0.2s;
+  transform-origin: bottom;
+}
+.mysteries-page .vcol.core .vbar { background: linear-gradient(180deg, #b40f2e, #8b071c); }
+.mysteries-page .vcol:hover .vbar,
+.mysteries-page .vcol:focus-visible .vbar { filter: brightness(1.12); }
+.mysteries-page .vpop {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  transform: translate(calc(-50% + var(--pop-dx, 0px)), 6px);
+  background: #fff;
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 10px 14px;
+  white-space: nowrap;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 20;
+  text-align: center;
+}
+.mysteries-page .vpop b { display: block; font-size: 14.5px; }
+.mysteries-page .vpop small { color: var(--gray); font-size: 13px; }
+.mysteries-page .vcol:hover .vpop,
+.mysteries-page .vcol:focus-visible .vpop {
+  opacity: 1;
+  transform: translate(calc(-50% + var(--pop-dx, 0px)), 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .mysteries-page .vbar,
+  .mysteries-page .vpop { transition: none; }
+}
+
+/* ---- Parish research tool cards: whole-card links, editorial full-bleed ---- */
+.mysteries-page .tool-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin: 18px 0 6px;
+}
+@media (max-width: 760px) {
+  .mysteries-page .tool-cards { grid-template-columns: 1fr; }
+}
+.mysteries-page .tool-card {
+  position: relative;
+  display: block;
+  min-height: 420px;
+  border-radius: 28px;
+  overflow: hidden;
+  text-decoration: none;
+  color: #fff;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.16);
+  isolation: isolate;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+@media (max-width: 760px) {
+  .mysteries-page .tool-card { min-height: 360px; }
+}
+.mysteries-page .tool-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.16);
+}
+.mysteries-page .tool-card:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+}
+.mysteries-page .tool-thumb {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+}
+.mysteries-page .tool-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+.mysteries-page .tool-card:hover .tool-thumb img { transform: scale(1.05); }
+.mysteries-page .tool-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(20, 12, 14, 0.38));
+}
+.mysteries-page .tool-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(10, 6, 8, 0.05) 35%, rgba(10, 6, 8, 0.55) 68%, rgba(10, 6, 8, 0.88));
+}
+/* flagged-unverified card image slot (no hosted asset yet) */
+.mysteries-page .tool-thumb.m-unverified {
+  background: linear-gradient(160deg, #b9a99a, #6d5f57 60%, #3c332e);
+}
+.mysteries-page .tool-eyebrow {
+  position: absolute;
+  z-index: 2;
+  top: 16px;
+  left: 16px;
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 980px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgba(20, 12, 14, 0.42);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+.mysteries-page .tool-body {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: block;
+  padding: 26px 28px 30px;
+}
+.mysteries-page .tool-title {
+  display: block;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+.mysteries-page .tool-desc {
+  display: block;
+  margin-top: 8px;
+  font-size: 16.5px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 92%;
+}
+.mysteries-page .tool-cta {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 10px 22px;
+  border-radius: 980px;
+  background: #f5efe4;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 15px;
+  transition: background 0.25s ease;
+}
+.mysteries-page .tool-card:hover .tool-cta {
+  background: #fff;
+  color: var(--red);
+}
+@media (prefers-reduced-motion: reduce) {
+  .mysteries-page .tool-card,
+  .mysteries-page .tool-thumb img,
+  .mysteries-page .tool-cta { transition: none; }
+  .mysteries-page .tool-card:hover { transform: none; }
+  .mysteries-page .tool-card:hover .tool-thumb img { transform: none; }
+}
+
+/* ---- Reference Family Tree: text left, portrait right ---- */
+.mysteries-page .ref-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 44px;
+  align-items: start;
+}
+.mysteries-page .ref-text p:first-child { margin-top: 0; }
+.mysteries-page .ref-grid .m-fig-portrait {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 0 34px auto;
+}
+@media (max-width: 820px) {
+  .mysteries-page .ref-grid { grid-template-columns: 1fr; gap: 24px; }
+  .mysteries-page .ref-grid .m-fig-portrait { margin: 0 auto 34px; }
+}
+/* Deep Dive CTA panel */
+.mysteries-page .deepdive-cta {
+  margin-top: 26px;
+  padding: 28px 30px 30px;
+  border-radius: 22px;
+  color: #fff;
+  background:
+    radial-gradient(420px 220px at 88% -10%, rgba(255, 255, 255, 0.22), transparent 60%),
+    linear-gradient(135deg, #a30d26 0%, #8b071c 55%, #5e0413 100%);
+  box-shadow: 0 18px 44px rgba(139, 7, 28, 0.28);
+}
+@media (max-width: 640px) {
+  .mysteries-page .deepdive-cta { padding: 24px 22px 26px; }
+}
+.mysteries-page .deepdive-cta-kicker {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+}
+.mysteries-page .deepdive-cta p:not(.deepdive-cta-kicker) {
+  margin: 0;
+  color: #fff;
+  font-size: 17px;
+  line-height: 1.6;
+  max-width: none;
+}
+.mysteries-page .deepdive-cta-btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 26px;
+  border-radius: 980px;
+  background: #fff;
+  color: var(--red);
+  font-weight: 700;
+  font-size: 15.5px;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.mysteries-page .deepdive-cta-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+  text-decoration: none;
+}
+.mysteries-page .deepdive-cta-btn:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mysteries-page .deepdive-cta-btn { transition: none; }
+}
+
+/* ---- Reports: chip nav + six white cards ---- */
+.mysteries-page .report-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 8px;
+}
+.mysteries-page .report-chips li { margin: 0; background: none; }
+.mysteries-page .report-chips a {
+  display: inline-block;
+  padding: 9px 18px;
+  border-radius: 980px;
+  background: #f5f5f7;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14.5px;
+  transition: background 0.2s, color 0.2s;
+}
+.mysteries-page .report-chips a:hover { background: var(--red); color: #fff; }
+.mysteries-page .report-block {
+  background: #fbfbfd;
+  border-radius: 28px;
+  padding: clamp(24px, 4vw, 40px);
+  margin: 22px 0;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.07);
+  overflow: hidden;
+  scroll-margin-top: 84px;
+}
+.mysteries-page .report-block h3 {
+  font-size: clamp(24px, 3.4vw, 32px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+  color: var(--ink);
+  scroll-margin-top: 84px;
+}
+.mysteries-page .report-block p { font-size: 16.5px; line-height: 1.6; }
+.mysteries-page .report-block .m-fig {
+  float: right;
+  width: min(32%, 340px);
+  margin: 4px 0 18px 28px;
+  clear: none;
+}
+.mysteries-page .report-block .m-fig .fig-frame { border-radius: 18px; }
+.mysteries-page .report-block .m-fig .fig-overlay { border-radius: 0 0 18px 18px; }
+.mysteries-page .report-block .m-fig .fig-frame img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.mysteries-page .report-block .m-fig-narrow { max-width: 49%; }
+.mysteries-page .includes {
+  background: #f5f5f7;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 16px;
+  padding: 16px 20px;
+  font-size: 16px;
+  max-width: 780px;
+  overflow: hidden;
+}
+@media (max-width: 720px) {
+  .mysteries-page .report-block .m-fig {
+    float: none;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 0 18px;
+  }
+}
+
+/* ---- Download tables ---- */
+.mysteries-page table.dl {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fbfbfd;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-top: 18px;
+  clear: both;
+}
+.mysteries-page table.dl th {
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #86868b;
+  text-align: left;
+  padding: 14px 18px;
+  border-bottom: 1px solid #e8e8ec;
+}
+.mysteries-page table.dl td {
+  padding: 16px 18px;
+  border-bottom: 1px solid #f0f0f2;
+  font-size: 15.5px;
+  vertical-align: middle;
+}
+.mysteries-page table.dl tr:last-child td { border-bottom: 0; }
+.mysteries-page .dl-btn {
+  display: inline-block;
+  padding: 9px 22px;
+  border-radius: 980px;
+  background: var(--red);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14.5px;
+}
+@media (max-width: 720px) {
+  .mysteries-page table.dl th:nth-child(2),
+  .mysteries-page table.dl td:nth-child(2) { display: none; }
+}
+
+/* ---- Family tree (pure HTML/CSS/SVG) ---- */
+.mysteries-page figure.ft {
+  background: #f5f5f7;
+  border-radius: 20px;
+  padding: 28px 20px;
+  margin: 0 0 20px;
+  max-width: 980px;
+}
+.mysteries-page .ft-parents {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 18px;
+}
+.mysteries-page .ft-parent {
+  background: #f0f0f3;
+  border-radius: 20px;
+  padding: 22px 30px;
+  text-align: center;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.07);
+  min-width: 210px;
+}
+.mysteries-page .ft-icon {
+  display: inline-flex;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+.mysteries-page .ft-icon.male { background: rgba(139, 7, 28, 0.1); color: var(--red); }
+.mysteries-page .ft-icon.female { background: rgba(0, 113, 227, 0.1); color: #0071e3; }
+.mysteries-page .ft-name {
+  display: block;
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+.mysteries-page .ft-detail {
+  display: block;
+  color: var(--gray);
+  font-size: 14px;
+  margin-top: 3px;
+}
+.mysteries-page .ft-heart {
+  align-self: center;
+  color: var(--red);
+  display: flex;
+}
+.mysteries-page .ft-stem { width: 2px; height: 30px; background: #c7c7cc; margin: 0 auto; }
+.mysteries-page .ft-bus { height: 2px; background: #c7c7cc; margin: 0 8.3%; }
+.mysteries-page .ft-kids {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 14px;
+}
+.mysteries-page .ft-kid {
+  position: relative;
+  background: #f0f0f3;
+  border-radius: 16px;
+  padding: 34px 8px 16px;
+  text-align: center;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.06);
+}
+.mysteries-page .ft-kid::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 22px;
+  background: #c7c7cc;
+}
+.mysteries-page .ft-kid .ft-icon { width: 36px; height: 36px; margin-bottom: 7px; }
+.mysteries-page .ft-kidname { display: block; font-size: 15px; font-weight: 600; }
+.mysteries-page .ft-inlaw {
+  text-align: center;
+  color: var(--ink);
+  font-size: 14.5px;
+  margin-top: 18px;
+}
+.mysteries-page .ft-inlaw .ft-kid {
+  display: inline-block;
+  min-width: 190px;
+  padding-top: 16px;
+}
+.mysteries-page .ft-inlaw .ft-kid::before { display: none; }
+.mysteries-page .ft-inlaw .ft-detail { font-size: 13.5px; }
+@media (max-width: 900px) {
+  .mysteries-page .ft-kids { grid-template-columns: repeat(3, 1fr); }
+  .mysteries-page .ft-bus { display: none; }
+}
+@media (max-width: 560px) {
+  .mysteries-page .ft-parents { flex-direction: column; align-items: center; }
+  .mysteries-page .ft-heart { transform: rotate(90deg); }
+  .mysteries-page .ft-kids { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---- Greensted credit small print: end of page body (not the site footer) ---- */
+.mysteries-page .m-credit {
+  font-size: 11.5px;
+  color: #86868b;
+  text-align: center;
+  margin: 14px 24px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mysteries-page * { transition: none !important; }
+}

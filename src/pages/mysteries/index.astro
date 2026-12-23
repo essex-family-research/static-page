@@ -1,174 +1,262 @@
 ---
 import Base from '../../layouts/Base.astro'
 import '../../styles/learning.css'
-import AnimTitle from '../../components/AnimTitle.astro'
+import '../../styles/mysteries.css'
 import ArticleFigure from '../../components/ArticleFigure.astro'
 import Breadcrumb from '../../components/Breadcrumb.astro'
+import MysteriesText from '../../components/MysteriesText.astro'
 import type { CatalogImage } from '../../data/learning'
-import { shouldShowEyebrow } from '../../lib/breadcrumb'
-import mysteriesJson from '../../data/mysteries.json'
+import type { FigureDef } from '../../data/mysteries-page'
+import {
+  HERO_IMAGE, breadcrumb, heroTitle, heroIntro, tocLinks,
+  districtsHeading, chartTitle, chartLegend, chartSummary, districts,
+  districtsParagraph, parishToolsHeading, toolCards,
+  referenceHeading, referenceParagraphs, deepDive, referencePortrait,
+  reportsHeading, reportChips, reportBlocks, familyTree, familyTreeLabel,
+  downloadTableHead, downloadLabel, greenstedCredit,
+} from '../../data/mysteries-page'
 
-// Content: mysteriesPageDefaults from the old site
-// (src/app/(frontend)/mysteries/_data.ts). The Payload CMS global that can
-// override these defaults is behind Cloudflare Access and was not exported;
-// _cms.ts normalization falls back to exactly these defaults.
-interface Photo { src: string; alt: string; credit: string; photoUrl: string }
-// Shared ArticleFigure shape for the figure pairs (Michael's rule: one figure
-// component, no hand-rolled duplicates): the visible caption becomes the
-// figure title (and the popover context — identical text collapses to one
-// paragraph), the credit becomes the popover "Source" link. layout 'full'
-// keeps each pair slot full-width.
-const figureImage = (img: Photo, caption: string): CatalogImage => ({
-  src: img.src,
-  alt: img.alt,
-  title: caption,
-  context: caption,
-  sourceLabel: img.credit,
-  sourceUrl: img.photoUrl,
-  layout: 'full',
-})
-const m = mysteriesJson as any
-const heroTitle = `${m.hero.titlePrefix}\n${m.hero.titleEmphasis}${m.hero.titleSuffix}`
+// Shared ArticleFigure for every figure popover (Michael's rule: one figure
+// component). Mockup v43 popover lines are kept verbatim: the exact line is
+// split into prefix + label ("Source: …" / "Photo: …"). Figures without a
+// hosted repo/R2 URL render as flagged-unverified frames (structure + popover
+// intact, no invented credit, no hotlinked URL).
+const toCatalogImage = (f: FigureDef): CatalogImage => {
+  const i = f.source.indexOf(': ')
+  return {
+    src: f.src ?? '',
+    alt: f.alt,
+    title: f.title,
+    context: f.desc || undefined,
+    sourcePrefix: i > 0 ? f.source.slice(0, i) : undefined,
+    sourceLabel: i > 0 ? f.source.slice(i + 2) : f.source || undefined,
+    objectPosition: f.objectPosition,
+    layout: 'full',
+  }
+}
+
+// Meta description = the hero intro with the term wording inline (exact).
+const description = heroIntro.map((s) => (typeof s === 'string' ? s : s.term)).join('')
+
+const incSep = (n: number, i: number) => (i < n - 2 ? ', ' : i === n - 2 ? ' and ' : '.')
+const mars = 'M16 3h5v5'
 ---
 <Base
   title="Mysteries — Essex Family Research"
-  description={m.hero.body}
+  description={description}
   canonical="https://essexfr.org/mysteries/"
-  ogImage={m.hero.image.src}
-  ogImageAlt={m.hero.image.alt}
+  ogImage={HERO_IMAGE}
+  ogImageAlt="Mysteries"
 >
-  <section class="page-hero page-hero-with-breadcrumb reveal in">
-    <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Mysteries' }]} />
-    {shouldShowEyebrow([{ label: 'Home' }, { label: 'Mysteries' }], m.hero.eyebrow) && <div class="kicker">{m.hero.eyebrow}</div>}
-    <AnimTitle as="h1" variant="blur" text={heroTitle} />
-    <p class="sub">{m.hero.body}</p>
-    <div class="links"><a href={m.hero.ctaHref}>{m.hero.ctaLabel} ›</a></div>
-    <figure class="wide-fig">
-      <img src={m.hero.image.src} alt={m.hero.image.alt} loading="eager" decoding="async" />
-      <figcaption>{m.hero.image.alt} · Photo: <a href={m.hero.image.photoUrl} target="_blank" rel="noopener noreferrer">{m.hero.image.credit}</a></figcaption>
-    </figure>
-    <p class="stat-line"><strong>{m.hero.statValue}</strong> {m.hero.statLabel}</p>
-  </section>
+  <div class="mysteries-page">
+    <!-- 1. Hero -->
+    <section class="m-sec m-hero">
+      <div class="wrap">
+        <Breadcrumb items={breadcrumb} />
+        <h1>{heroTitle}</h1>
+        <p class="m-intro"><MysteriesText segments={heroIntro} /></p>
+        <figure class="m-hero-figure">
+          <img src={HERO_IMAGE} alt="Mysteries" loading="eager" fetchpriority="high" decoding="async" />
+        </figure>
+        <nav class="toc" aria-label="On this page">
+          <span>On this page</span>
+          <ul>
+            {tocLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          </ul>
+        </nav>
+      </div>
+    </section>
 
-  <section class="reveal quote-band">
-    <blockquote>{m.introBand.quote}</blockquote>
-    <p class="sub">{m.introBand.body}</p>
-  </section>
-
-  <section class="reveal split-section">
-    <div class="split-text">
-      <div class="kicker">{m.evidenceMethod.eyebrow}</div>
-      <AnimTitle variant="rise" text={m.evidenceMethod.title} />
-      {m.evidenceMethod.paragraphs.map((p: string) => <p class="body-copy">{p}</p>)}
-      <ul class="chip-list">{m.evidenceMethod.evidenceTypes.map((t: string) => <li>{t}</li>)}</ul>
-    </div>
-    <figure class="split-fig">
-      <img src={m.evidenceMethod.image.src} alt={m.evidenceMethod.image.alt} loading="lazy" decoding="async" />
-      <figcaption>{m.evidenceMethod.imageCaption} · Photo: <a href={m.evidenceMethod.image.photoUrl} target="_blank" rel="noopener noreferrer">{m.evidenceMethod.image.credit}</a></figcaption>
-    </figure>
-  </section>
-
-  <section class="reveal alt">
-    <div class="kicker">{m.ringProject.eyebrow}</div>
-    <AnimTitle variant="sides" text={m.ringProject.title} />
-    <p class="sub">{m.ringProject.body}</p>
-    <div class="fig-pair wide-pair">
-      <ArticleFigure image={figureImage(m.ringProject.primaryImage, m.ringProject.primaryCaption)} />
-      <ArticleFigure image={figureImage(m.ringProject.secondaryImage, m.ringProject.secondaryCaption)} />
-    </div>
-    <div class="cards">
-      {m.ringProject.reports.map((r: any) => (
-        <div class="card"><span class="tag">{r.number} ring</span><h4>{r.title}</h4><p>{r.body}</p></div>
-      ))}
-    </div>
-  </section>
-
-  <section class="reveal">
-    <div class="kicker">{m.coreDistricts.eyebrow}</div>
-    <AnimTitle variant="flip" text={m.coreDistricts.title} />
-    {m.coreDistricts.paragraphs.map((p: string) => <p class="sub body-sub">{p}</p>)}
-    <div class="district-grid">
-      {m.coreDistricts.districts.map((d: any) => (
-        <div class="district"><strong>{d.name}</strong><span>{d.note}</span></div>
-      ))}
-    </div>
-    <div class="stat-grid">
-      {m.coreDistricts.stats.map((s: any) => (
-        <div class="stat"><strong>{s.value}</strong><span>{s.desc}</span></div>
-      ))}
-    </div>
-    <div class="fig-pair wide-pair">
-      {[m.coreDistricts.primaryImage, m.coreDistricts.secondaryImage].map((img: Photo) => (
-        <ArticleFigure image={figureImage(img, img.alt)} />
-      ))}
-    </div>
-  </section>
-
-  <section class="reveal alt">
-    <div class="kicker">{m.generations.eyebrow}</div>
-    <AnimTitle variant="rise" text={m.generations.title} />
-    <p class="sub">{m.generations.body}</p>
-    <div class="cards gen-cards">
-      {m.generations.items.map((g: any) => (
-        <div class="card gen-card">
-          <span class="tag">{g.label}</span>
-          <h4>{g.name}</h4>
-          <p class="gen-years">{g.years}</p>
-          <ul>{g.facts.map((f: string) => <li>{f}</li>)}</ul>
-        </div>
-      ))}
-    </div>
-  </section>
-
-  <section class="reveal" id="mysteries">
-    <div class="kicker">{m.openCases.eyebrow}</div>
-    <AnimTitle variant="blur" text={m.openCases.title} />
-    <p class="sub">{m.openCases.body}</p>
-    <div class="case-list">
-      {m.openCases.items.map((c: any) => (
-        <article class={`case ${c.wide ? 'case-wide' : ''}`}>
-          <img src={c.image.src} alt={c.image.alt} loading="lazy" decoding="async" />
-          <div class="case-body">
-            <span class="tag">{c.tag}</span>
-            <h3>{c.title}</h3>
-            <p>{c.body}</p>
-            <ul class="clues">{c.clues.map((clue: string) => <li>{clue}</li>)}</ul>
-            <p class="fig-source">Photo: <a href={c.image.photoUrl} target="_blank" rel="noopener noreferrer">{c.image.credit}</a></p>
+    <!-- 2. Districts Where Most Wood Families Lived -->
+    <section class="m-sec m-districts">
+      <div class="wrap">
+        <h2 id="districts" class="m-h2">{districtsHeading}</h2>
+        <div class="chart-card">
+          <h3>{chartTitle}</h3>
+          <div class="chart-legend">
+            <span><i class="lg-core"></i>{chartLegend[0]}</span>
+            <span><i class="lg-rest"></i>{chartLegend[1]}</span>
           </div>
-        </article>
-      ))}
-    </div>
-  </section>
-
-  <section class="reveal dark-cta">
-    <div class="kicker">{m.littleBlackBook.eyebrow}</div>
-    <AnimTitle variant="sides" text={m.littleBlackBook.title} />
-    {m.littleBlackBook.paragraphs.map((p: string) => <p class="sub body-sub">{p}</p>)}
-    <blockquote class="lbb-quote">
-      {m.littleBlackBook.quote}
-      <footer>— {m.littleBlackBook.author}, {m.littleBlackBook.authorRole}</footer>
-    </blockquote>
-    <div class="links"><a class="cta-btn" href="https://essexfr.org/contact">Contact us</a></div>
-  </section>
-
-  <section class="reveal">
-    <div class="kicker">{m.downloads.eyebrow}</div>
-    <AnimTitle variant="flip" text={m.downloads.title} />
-    <p class="sub">{m.downloads.body}</p>
-    <div class="cards">
-      {m.downloads.items.map((d: any) => (
-        <div class="card">
-          <span class="tag">{d.free ? 'Free' : 'Research Partner'}</span>
-          <h4>{d.title}</h4>
-          <p>{d.body}</p>
+          <div class="vchart" role="img" aria-label={chartSummary}>
+            {districts.map((d) => (
+              <div class={`vcol${d.core ? ' core' : ''}`} tabindex="0" aria-label={`${d.name} — ${d.value} parishes`}>
+                <span class="vbar" style={`height:${d.heightPct}%`}>
+                  <span class="vpop"><b>{d.name}</b><small>{d.value} parishes</small></span>
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
-      ))}
-    </div>
-  </section>
+        <p><MysteriesText segments={districtsParagraph} /></p>
+      </div>
+    </section>
 
-  <section class="reveal alt">
-    <AnimTitle variant="rise" text={m.cta.title} />
-    <p class="sub">{m.cta.body}</p>
-    <div class="links"><a class="cta-btn" href={`https://essexfr.org${m.cta.href}`}>{m.cta.label}</a></div>
-  </section>
+    <!-- 3. Parish Research Tools -->
+    <section class="m-sec m-parish">
+      <div class="wrap">
+        <h2 id="parish-tools" class="m-h2">{parishToolsHeading}</h2>
+        <div class="tool-cards">
+          {toolCards.map((c) => (
+            <a class="tool-card" href={c.href}>
+              <span class={`tool-thumb${c.src ? '' : ' m-unverified'}`}>
+                {c.src && (
+                  <img src={c.src} alt={c.alt} title={c.imgTitle} loading="lazy" decoding="async" />
+                )}
+              </span>
+              <span class="tool-eyebrow">{c.eyebrow}</span>
+              <span class="tool-body">
+                <span class="tool-title">{c.title}</span>
+                <span class="tool-desc">{c.desc}</span>
+                <span class="tool-cta">{c.cta}</span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Reference Family Tree -->
+    <section class="m-sec m-reference">
+      <div class="wrap">
+        <h2 id="reference" class="m-h2">{referenceHeading}</h2>
+        <div class="ref-grid">
+          <div class="ref-text">
+            {referenceParagraphs.map((p) => <p>{p}</p>)}
+            <div class="deepdive-cta">
+              <p class="deepdive-cta-kicker">{deepDive.kicker}</p>
+              <p>{deepDive.text}</p>
+              <a class="deepdive-cta-btn" href={deepDive.btnHref}>{deepDive.btnLabel}</a>
+            </div>
+          </div>
+          <div class="m-fig m-fig-portrait">
+            <ArticleFigure image={toCatalogImage(referencePortrait)} />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Reports about the Wood family of Hutton (one section, six cards) -->
+    <section class="m-sec m-reports">
+      <div class="wrap">
+        <h2 id="reports" class="m-h2">{reportsHeading}</h2>
+        <ul class="report-chips">
+          {reportChips.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
+        </ul>
+
+        {reportBlocks.map((r) => (
+          <article class="report-block" id={r.id}>
+            <h3>{r.title}</h3>
+            {r.tree && (
+              <figure class="ft" role="img" aria-label={familyTreeLabel}>
+                <div class="ft-parents">
+                  {[familyTree.father, familyTree.mother].map((p) => (
+                    <div class="ft-parent">
+                      <span class={`ft-icon ${p.sex}`}>
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          {p.sex === 'male' ? (
+                            <><path d={mars} /><path d="m21 3-6.75 6.75" /><circle cx="10" cy="14" r="6" /></>
+                          ) : (
+                            <><path d="M12 15v7" /><path d="M9 19h6" /><circle cx="12" cy="9" r="6" /></>
+                          )}
+                        </svg>
+                      </span>
+                      <span class="ft-name">{p.name}</span>
+                      <span class="ft-detail">{p.detail}</span>
+                    </div>
+                  ))}
+                  <span class="ft-heart" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /></svg>
+                  </span>
+                </div>
+                <div class="ft-stem" aria-hidden="true"></div>
+                <div class="ft-bus" aria-hidden="true"></div>
+                <div class="ft-kids">
+                  {familyTree.children.map((k) => (
+                    <div class="ft-kid">
+                      <span class={`ft-icon ${k.sex}`}>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          {k.sex === 'male' ? (
+                            <><path d={mars} /><path d="m21 3-6.75 6.75" /><circle cx="10" cy="14" r="6" /></>
+                          ) : (
+                            <><path d="M12 15v7" /><path d="M9 19h6" /><circle cx="12" cy="9" r="6" /></>
+                          )}
+                        </svg>
+                      </span>
+                      <span class="ft-kidname">{k.name}</span>
+                    </div>
+                  ))}
+                </div>
+                <div class="ft-inlaw">
+                  <div>
+                    <div class="ft-kid">
+                      <span class={`ft-icon ${familyTree.inLaw.sex}`}>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <><path d={mars} /><path d="m21 3-6.75 6.75" /><circle cx="10" cy="14" r="6" /></>
+                        </svg>
+                      </span>
+                      <span class="ft-kidname">{familyTree.inLaw.name}</span>
+                    </div>
+                    <p class="ft-inlaw-label">{familyTree.inLaw.label}</p>
+                  </div>
+                </div>
+              </figure>
+            )}
+            {r.figure && (
+              <div class={`m-fig ${r.figureClass ?? ''}`}>
+                <ArticleFigure image={toCatalogImage(r.figure)} />
+              </div>
+            )}
+            <p><MysteriesText segments={r.paragraphs} /></p>
+            <p class="includes">
+              {r.includesLead}{' '}
+              {r.includesItems.map((t, i) => (
+                <Fragment>
+                  <b>{t}</b>{incSep(r.includesItems.length, i)}
+                </Fragment>
+              ))}{' '}{r.includesTail}
+            </p>
+            <table class="dl" id={r.id === 'thumbnails' ? 'downloads' : undefined}>
+              <thead>
+                <tr>{downloadTableHead.map((th) => <th>{th}</th>)}</tr>
+              </thead>
+              <tbody>
+                {r.tableRows.map((row) => (
+                  <tr>
+                    <td>{row.title}</td>
+                    <td>{row.categories}</td>
+                    <td>{row.updateDate}</td>
+                    <td><a class="dl-btn" href={row.href}>{downloadLabel}</a></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </article>
+        ))}
+
+        <p class="m-credit">{greenstedCredit}</p>
+      </div>
+    </section>
+  </div>
+
+  <script is:inline>
+    // Keep the chart column popovers inside the viewport (edge columns):
+    // nudge via --pop-dx when the centred card would clip.
+    (() => {
+      const clamp = (col) => {
+        const pop = col && col.querySelector && col.querySelector('.vpop')
+        if (!pop) return
+        pop.style.setProperty('--pop-dx', '0px')
+        const r = pop.getBoundingClientRect()
+        const vw = document.documentElement.clientWidth
+        let dx = 0
+        if (r.left < 8) dx = 8 - r.left
+        else if (r.right > vw - 8) dx = (vw - 8) - r.right
+        if (dx) pop.style.setProperty('--pop-dx', dx + 'px')
+      }
+      document.querySelectorAll('.mysteries-page .vcol').forEach((col) => {
+        col.addEventListener('mouseenter', () => clamp(col))
+        col.addEventListener('focus', () => clamp(col))
+      })
+    })()
+  </script>
 </Base>
