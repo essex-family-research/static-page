@@ -1,0 +1,143 @@
+# Upload optimized images from r2-assets/ to Cloudflare R2 (bucket essex-media).
+#
+# How it works:
+# - Push to main (i.e. Michael merges a PR) touching r2-assets/** or the
+#   manifest uploads to the single astro-public prefix:
+#     essex-media/media/astro-public/...
+#   (Michael decided 2026-12-22 to drop the staging/prod split for
+#   astro-public images; preview and production share the same objects,
+#   so replace images under a new filename instead of overwriting.)
+# - Every file is verified against docs/r2-upload-manifest.json (sha256,
+#   bytes, licence, attribution, exact file set) before anything is uploaded.
+# - rclone copy (never sync): objects are never deleted.
+# - After upload, every public URL must return HTTP 200 or the job fails.
+#
+# Required repository secrets (Settings -> Secrets and variables -> Actions):
+#   R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_ACCOUNT_ID
+# The R2 API token must be "Object Read & Write" limited to bucket essex-media.
+
+name: R2 upload
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'r2-assets/**'
+      - 'docs/r2-upload-manifest.json'
+      - 'scripts/verify-r2-manifest.mjs'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: r2-upload
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      RCLONE_VERSION: v1.76.1
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Verify manifest against files on disk
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/verify-r2-manifest.mjs --print-urls | tee verify-output.txt
+          grep '^URL ' verify-output.txt | sed 's/^URL //' > urls.txt || true
+          {
+            echo "## R2 upload (media/astro-public)"
+            echo ""
+            echo '```'
+            grep -v '^URL ' verify-output.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Install pinned rclone
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="rclone-${RCLONE_VERSION}-linux-amd64.zip"
+          base="https://downloads.rclone.org/${RCLONE_VERSION}"
+          curl --proto '=https' --tlsv1.2 -fsSL -o "$archive" "${base}/${archive}"
+          curl --proto '=https' --tlsv1.2 -fsSL -o SHA256SUMS "${base}/SHA256SUMS"
+          grep " ${archive}\$" SHA256SUMS | sha256sum --check -
+          unzip -q "$archive"
+          sudo install -m 0755 "rclone-${RCLONE_VERSION}-linux-amd64/rclone" /usr/local/bin/rclone
+          rclone version | head -n 1
+
+      - name: Upload to R2 (copy only, never delete)
+        shell: bash
+        env:
+          RCLONE_CONFIG_R2_TYPE: s3
+          RCLONE_CONFIG_R2_PROVIDER: Cloudflare
+          RCLONE_CONFIG_R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          RCLONE_CONFIG_R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          for name in RCLONE_CONFIG_R2_ACCESS_KEY_ID RCLONE_CONFIG_R2_SECRET_ACCESS_KEY R2_ACCOUNT_ID; do
+            if [ -z "${!name:-}" ]; then
+              echo "::error::Missing repository secret for $name. Add R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY and R2_ACCOUNT_ID in Settings -> Secrets and variables -> Actions."
+              exit 1
+            fi
+          done
+          export RCLONE_CONFIG_R2_ENDPOINT="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+          DEST="r2:essex-media/media/astro-public"
+          if [ ! -d r2-assets/astro-public ]; then
+            echo "No r2-assets/astro-public directory; manifest is empty, nothing to upload."
+            exit 0
+          fi
+          echo "Uploading r2-assets/astro-public -> $DEST"
+          rclone copy r2-assets/astro-public "$DEST" \
+            --checksum \
+            --no-update-modtime \
+            --s3-no-check-bucket \
+            --transfers 8 \
+            --checkers 8 \
+            --retries 3 \
+            --stats 30s \
+            -v 2>&1 | tee rclone-output.txt
+          {
+            echo ""
+            echo "Destination: \`$DEST\`"
+            echo ""
+            echo '```'
+            grep -E 'Transferred:|Checks:|Elapsed time:' rclone-output.txt || echo "(rclone reported no transfers; everything already up to date)"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Verify every public URL returns 200
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -s urls.txt ]; then
+            echo "No URLs to verify."
+            exit 0
+          fi
+          fail=0
+          while IFS= read -r url; do
+            ok=0
+            for attempt in 1 2 3 4 5 6; do
+              code="$(curl -sS -o /dev/null -w '%{http_code}' -I --max-time 20 "$url" || echo 000)"
+              if [ "$code" = "200" ]; then ok=1; break; fi
+              echo "attempt $attempt: $url -> $code"
+              sleep 5
+            done
+            if [ "$ok" = "1" ]; then
+              echo "OK   $url"
+            else
+              echo "::error::URL did not return 200: $url"
+              fail=1
+            fi
+          done < urls.txt
+          {
+            echo ""
+            echo "URL check: $(wc -l < urls.txt) URL(s), result: $([ "$fail" = "0" ] && echo 'all 200' || echo 'FAILED')"
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$fail"
