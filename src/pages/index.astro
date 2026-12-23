@@ -1,182 +1,475 @@
 ---
+// Homepage — approved mockup (impl-evidence/mockup-approved.html, 2026-12-22).
+// Copy, structure, animations and links follow the mockup exactly; all imagery
+// is served from R2 (public-media.essexfr.org), never inlined.
 import Base from '../layouts/Base.astro'
-import AnimTitle from '../components/AnimTitle.astro'
 import Breadcrumb from '../components/Breadcrumb.astro'
-import { homepageData as d, heroPieces } from '../data/homepage'
+import '../styles/home.css'
 
-// Mockup card order: Maps, Wills, Maps.
-const mostViewed = [
-  d.mostViewedMaps[0] && { ...d.mostViewedMaps[0], kind: 'Maps' },
-  d.mostViewedWills[0] && { ...d.mostViewedWills[0], kind: 'Wills' },
-  d.mostViewedMaps[1] && { ...d.mostViewedMaps[1], kind: 'Maps' },
-].filter(Boolean)
-const tiles = [
-  { id: 'maps', cls: 'tile dark reveal', title: 'Maps', variant: 'flip', text: 'Every parish. Every boundary. One living archive.', href: 'https://essexfr.org/maps', cta: 'Explore the maps ›' },
-  { id: 'wills', cls: 'tile reveal', title: 'Wills', variant: 'rise', text: 'Last wishes, first clues. Read what they left behind.', href: 'https://essexfr.org/wills', cta: 'Read the wills ›' },
-  { id: 'learning', cls: 'tile reveal', title: 'Learning', variant: 'sides', text: 'Guides that turn records into understanding.', href: '/learning/', cta: 'Start learning ›' },
-  { id: 'mysteries', cls: 'tile red reveal', title: 'Mysteries', variant: 'blur', text: 'Unsolved stories from the archive, waiting for a researcher.', href: '/mysteries/', cta: 'Open a case ›' },
+const R2 = 'https://public-media.essexfr.org/media/staging/astro-public'
+const HOME = `${R2}/home`
+const LEARN = `${R2}/learning`
+
+// Bento cards ("Where would you like to begin?") — Maps full-width, then
+// Wills+Learning and Mysteries+Blog pairs. Slideshows crossfade + Ken Burns.
+const pillars = [
+  {
+    title: 'Maps', tag: 'Parish boundaries', href: 'https://essexfr.org/maps',
+    text: 'Walk the boundaries your ancestors knew, parish by parish.', cta: 'Explore maps',
+    imgs: [
+      { src: `${HOME}/maps1.jpg`, alt: 'Hand holding a phone showing a map route on a forest road' },
+      { src: `${HOME}/maps2.jpg`, alt: 'World map dotted with red location markers' },
+    ],
+  },
+  {
+    title: 'Wills', tag: 'Probate', href: 'https://essexfr.org/wills',
+    text: 'Last wishes, first clues. Read what they left behind.', cta: 'Read the wills',
+    imgs: [
+      { src: `${HOME}/wills1.jpg`, alt: 'Handwritten historic indenture document' },
+      { src: `${HOME}/wills2.jpg`, alt: 'Hand writing on a document in black and white' },
+    ],
+  },
+  {
+    title: 'Learning', tag: 'Start here', href: '/learning/',
+    text: 'Guides that turn records into understanding.', cta: 'Start learning',
+    imgs: [
+      { src: `${HOME}/learning1.jpg`, alt: 'Wall of sticky notes being organised' },
+      { src: `${HOME}/learning2.jpg`, alt: 'Hands fitting puzzle pieces together' },
+    ],
+  },
+  {
+    title: 'Mysteries', tag: 'Open cases', href: '/mysteries/',
+    text: 'Unsolved stories from the archive, waiting for a researcher.', cta: 'Open a case',
+    imgs: [
+      { src: `${HOME}/mysteries1.jpg`, alt: 'Puzzled man scratching his head' },
+      { src: `${HOME}/mysteries2.jpg`, alt: 'What next sign projected on gravel' },
+      { src: `${HOME}/mysteries3.jpg`, alt: 'Hourglass resting on pebbles' },
+    ],
+  },
+  {
+    title: 'Blog', tag: 'From the journal', href: 'https://essexfr.org/blog',
+    text: 'New research from the archive, connected to the maps and wills behind every story.', cta: 'Read the blog',
+    imgs: [
+      { src: `${HOME}/blog1.webp`, alt: 'Blog page about genealogy research in Essex and London' },
+      { src: `${HOME}/blog2.webp`, alt: 'Older couple sharing family photos and a family tree online' },
+    ],
+  },
 ]
-const topics = [d.popularBlogTopic, ...d.risingBlogTopics].filter(Boolean)
-const avatarColors = ['#8b071c', '#1d1d1f', '#6e6e73']
+
+// Featured this week — three rotating sets of three, real Learning guide
+// titles/copy and real article hero images (set 1 uses the mockup's picks).
+const featuredSets = [
+  [
+    {
+      img: `${HOME}/hero-map.webp`, alt: 'Historic Essex map', w: 532, h: 408,
+      title: 'Dissenting Voices',
+      text: 'Nonconformity in Essex: why a third of the county worshipped outside the parish church, and where their records hide.',
+      href: '/learning/dissenting-voices/',
+    },
+    {
+      img: `${HOME}/hero-will.webp`, alt: 'Last will and testament', w: 471, h: 461,
+      title: 'Church Attendance and Its Social Network',
+      text: 'Who sat beside your ancestors on Sunday — and what that network reveals about marriage, work and migration.',
+      href: '/learning/church-attendance-and-its-social-network/',
+    },
+    {
+      img: `${HOME}/hero-photo.webp`, alt: 'Family photograph', w: 320, h: 354,
+      title: 'Protestant Parishes of Essex',
+      text: 'How Essex parishes were organised, what registers survive, and how to search them parish by parish.',
+      href: '/learning/protestant-parishes/',
+    },
+  ],
+  [
+    {
+      img: `${LEARN}/intro-maldon-meeting-house-960.webp`,
+      alt: 'Maldon Quaker Meeting House, a low rectangular brick building with a hipped roof and an enclosed gabled porch.',
+      w: 845, h: 634,
+      title: 'Explore Nonconformity in Essex',
+      text: 'Why religious affiliation is an overlooked research tool for Essex Wood families, and how dissent was labelled, legislated, and lived in the county.',
+      href: '/learning/explore-nonconformity-in-essex/',
+    },
+    {
+      img: `${LEARN}/catholic-history-ingatestone-hall-hero-960.webp`,
+      alt: 'Ingatestone Hall, a red-brick Tudor manor house in Essex, seen across its lawn under a blue sky.',
+      w: 960, h: 480,
+      title: 'Catholic History in Essex',
+      text: 'Religious conflict, marriage law, records, and the Petre family: how Catholicism persisted in Essex from the Reformation to emancipation.',
+      href: '/learning/catholic-history/',
+    },
+    {
+      img: `${LEARN}/petre-hero-estate-960.webp`,
+      alt: 'A country estate beside water, used as the article illustration.',
+      w: 845, h: 532,
+      title: 'Petre Family',
+      text: 'How the Petre family survived nearly three centuries of religious and political upheaval while remaining Catholic, and the barons who carried the name.',
+      href: '/learning/petre-family/',
+    },
+  ],
+  [
+    {
+      img: `${LEARN}/saxton-essex-1576-720.webp`,
+      alt: 'Christopher Saxton’s 1576 map of Essex, reaching west to the River Lea',
+      w: 720, h: 563,
+      title: 'The Phillimore Atlas and the Borders of Essex',
+      text: 'Why the Phillimore Atlas maps Essex as it was before 1832 — and why ancestors in today’s east London may still be found in Essex parish registers at Chelmsford.',
+      href: '/learning/phillimore-atlas-and-the-borders-of-essex/',
+    },
+    {
+      img: `${LEARN}/essex-hundreds-1830-720.webp`,
+      alt: 'Map of the historic Hundreds and boroughs of Essex in 1830',
+      w: 720, h: 508,
+      title: 'Land Records',
+      text: 'Use tithe maps, apportionments and Essex Hundreds to place ancestors in a house, field and neighbourhood — and to tell same-name families apart.',
+      href: '/learning/land-records/',
+    },
+    {
+      img: `${LEARN}/pubs-woolpack-coggeshall-720.webp`,
+      alt: 'The timber-framed Woolpack Inn at Coggeshall beside the church',
+      w: 720, h: 540,
+      title: 'Why Public Houses Matter to Family Historians',
+      text: 'Before 1800 the village pub was a second centre of community life — and its victuallers left a rich paper trail of licences, recognizances, wills and deeds.',
+      href: '/learning/why-public-houses-matter-to-family-historians/',
+    },
+  ],
+]
+
+const steps = [
+  {
+    n: 1, title: 'Place them on the map',
+    text: 'Start with a parish on Maps. Boundaries, neighbouring villages and the church they actually attended narrow a common surname to a handful of households.',
+  },
+  {
+    n: 2, title: 'Prove it in the wills',
+    text: 'When birth records are missing — as they often are for Catholic and nonconformist families — wills name spouses, children and kin, and land records place them in a house and field.',
+  },
+  {
+    n: 3, title: 'Eliminate, then share',
+    text: 'Use the Learning guides to rule families out as well as in, then bring your evidence to the conversation so the next researcher starts where you finished.',
+  },
+]
+
+const H1 = 'Find your ancestors behind the records.'
 ---
 <Base
-  title="Essex Family Research — History, sharpened by research."
-  description="Parish maps, wills and stories from centuries of Essex life. Explore most-viewed maps and wills, learning guides and unsolved mysteries."
+  title="Essex Family Research — Find your ancestors behind the records."
+  description="Explore Essex parish maps, historic wills, learning guides and unsolved mysteries. Essex Family Research helps you find the people and places behind the records."
   canonical="https://essexfr.org/"
   ogImage="https://public-media.essexfr.org/media/staging/astro-public/home/og.jpg"
-  ogImageAlt="Historic Essex parish map"
+  ogImageAlt="Historic Essex map"
 >
-  <section class="hero hero-with-breadcrumb reveal in">
-    <div class="breadcrumb-bar"><Breadcrumb items={[{ label: 'Home' }]} /></div>
-    <div class="kicker">Essex Family Research</div>
-    <AnimTitle as="h1" variant="sides" text={"History, sharpened\nby research."} />
-    <p class="sub">Parish maps, wills and stories from centuries of Essex life. Yours to explore.</p>
-    <div class="links"><a href="https://essexfr.org/maps">Explore Maps ›</a><a href="https://essexfr.org/wills">Read the Wills ›</a></div>
-    <div class="collage" aria-hidden="false">
-      {heroPieces.map((p) => (
-        <figure class={`piece ${p.cls}`}><img src={p.src} srcset={p.srcset} sizes={p.sizes} alt={p.alt} width={p.w} height={p.h} loading="eager" decoding="async" /></figure>
-      ))}
+  <section class="hero">
+    <video class="hero-bg-video" autoplay muted loop playsinline preload="auto"
+      poster={`${HOME}/hero-map.webp`}
+      aria-hidden="true" tabindex="-1">
+      <source src={`${HOME}/hero-video-slow.mp4`} type="video/mp4" />
+    </video>
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <Breadcrumb items={[{ label: 'Home' }]} class="wrap" />
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="kicker reveal">Essex Family Research</p>
+        <!-- Weight Wave heading: aria-label = full heading from the start (screen
+             readers/SEO); .type-ghost reserves final height; .type-live carries the
+             per-letter weight-wave animation. -->
+        <h1 class="hero-title reveal" aria-label={H1}><span class="type-ghost" aria-hidden="true">{H1}</span><span class="type-live" aria-hidden="true" data-text={H1}>{H1}</span></h1>
+        <p class="sub reveal">EssexFR connects parish maps, historic wills, learning guides and unsolved mysteries, so you can trace your Essex family back to the records that prove it.</p>
+        <form class="search reveal" role="search" action="https://essexfr.org/search" method="get">
+          <label class="sr-only" for="q">Search a surname, parish or place</label>
+          <span class="search-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="9" r="5.5"/><path d="m13.5 13.5 3.5 3.5"/></svg></span><input id="q" name="q" type="search" required minlength="2" placeholder="Surname, parish or place…" />
+          <button type="submit">Search</button>
+        </form>
+        <ul class="chips reveal">
+          <li><a class="chip" href="https://essexfr.org/maps">Parish maps<span class="arrow" aria-hidden="true">→</span></a></li>
+          <li><a class="chip" href="https://essexfr.org/wills">Historic wills<span class="arrow" aria-hidden="true">→</span></a></li>
+          <li><a class="chip" href="/mysteries/">Unsolved mysteries<span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
     </div>
-    <form class="search" id="search" action="https://essexfr.org/search" method="get" role="search">
-      <label class="sr-only" for="q">Search a surname, parish or place</label>
-      <input id="q" name="q" type="search" required minlength="2" placeholder="Search a surname, parish or place…" />
-      <button type="submit">Search</button>
-    </form>
+    <button class="hero-video-toggle" type="button" aria-label="Pause hero video">❚❚</button>
   </section>
 
-  {mostViewed.length > 0 && (
-    <section class="popular reveal" id="archive">
-      <div class="kicker">Most viewed this month</div>
-      <AnimTitle variant="blur" text={"Where researchers\nare looking now."} />
-      <p class="sub">The Maps and Wills drawing the most attention in the last 30 days.</p>
-      <div class="cards">
-        {mostViewed.map((x) => (
-          <div class="card" data-agg-card data-kind={x!.kind}>
-            <span class="tag">{x!.kind}</span>
-            <h4><a data-agg-title href={x!.url}>{x!.title}</a></h4>
-            <p>{x!.blurb}</p>
-            <div class="views">{x!.viewCount30d > 0 ? `${x!.viewCount30d} views in 30 days` : 'Placeholder · live view counts connect here'}</div>
-          </div>
-        ))}
-      </div>
-    </section>
-  )}
-
-  <div class="tiles">
-    {tiles.map((t) => (
-      <div class={t.cls} id={t.id}>
-        <AnimTitle as="h3" variant={t.variant} text={t.title} />
-        <p>{t.text}</p>
-        <a href={t.href}>{t.cta}</a>
-      </div>
-    ))}
-  </div>
-
-  <section class="reveal" id="blog">
-    <div class="kicker">From the Blog</div>
-    <AnimTitle variant="flip" text={"Stories the records\nwere hiding."} />
-    <p class="sub">New research, written from the archive and connected to the maps, wills and parishes behind every story.</p>
-    <div class="links"><a href="https://essexfr.org/blog">Read the latest ›</a><a href="https://essexfr.org/blog">Browse all stories ›</a></div>
-  </section>
-
-  <section class="reveal" id="about">
-    <div class="kicker">About</div>
-    <AnimTitle variant="rise" text={"An archive built\nby researchers."} />
-    <p class="sub">Essex Family Research brings together parish maps, wills, learning guides and unsolved mysteries, so every family story can be traced back to the records that prove it.</p>
-    <div class="links"><a href="https://essexfr.org/about">Our story ›</a><a href="/learning/">How to research ›</a></div>
-  </section>
-
-  {(d.mapOfWeek || d.willOfWeek) && (
-    <div class="tiles">
-      {d.mapOfWeek && (
-        <div class="tile red reveal">
-          <AnimTitle as="h3" variant="sides" text="Map of the Week" />
-          <p>{d.mapOfWeek.blurb}</p>
-          <a href={d.mapOfWeek.url}>View this week's map ›</a>
+  <section class="section family">
+    <div class="wrap about-grid">
+      <figure class="about-photo reveal" tabindex="0">
+        <img src={`${HOME}/three%20gen%20of%20our%20family.webp`} alt="Group photo of three generations of the Wood family of Georgia, who sponsor the Wood Surname of Essex website" loading="lazy" decoding="async" />
+        <figcaption class="about-caption">
+          <strong>Three Generations of Our Family</strong>
+          <span>Our family in Georgia, USA — sponsors of the Wood Surname of Essex website</span>
+        </figcaption>
+      </figure>
+      <div class="reveal">
+        <p class="about-eyebrow">Family to Family</p>
+        <h2>Thank you for visiting our site</h2>
+        <p class="about-lead">Wood Surname of Essex seeks out every Wood family residing in Essex before 1852, plus the families to whom they are related by marriage.</p>
+        <p class="body">Our research project began with William Wood, born 1 May 1837 in Ostend, Burnham, Essex. In 1862 he sailed to New York, then moved West, living the rest of his life in Utah, USA and Alberta, Canada.</p>
+        <p class="body">William’s family was Catholic, which makes researching his paternal line difficult — and he was not alone: one-third of Essex was nonconformist to some degree, so many researching Wood families in Essex share our challenge. Land records and wills can prove relationships, but they are imperfect substitutes for missing birth records.</p>
+        <div class="about-stats">
+          <div class="about-stat"><b>53,347</b><span>people named Wood on the 1841 Census</span></div>
+          <div class="about-stat"><b>85%</b><span>lived in the north of England</span></div>
+          <div class="about-stat"><b>1,502</b><span>resided in Essex (6,376 in London)</span></div>
+          <div class="about-stat"><b>&lt;300</b><span>Essex households to sort into families</span></div>
         </div>
-      )}
-      {d.willOfWeek && (
-        <div class="tile dark reveal">
-          <AnimTitle as="h3" variant="blur" text="Will of the Week" />
-          <p>{d.willOfWeek.blurb}</p>
-          <a href={d.willOfWeek.url}>Read this week's will ›</a>
-        </div>
-      )}
+        <p class="body">Even three hundred households require a process of elimination to place individuals into family groups. By working together, we can prove impossible relationships and increase our knowledge of probable ones.</p>
+        <a class="about-cta" href="https://essexfr.org/blog">Please join the conversation</a>
+      </div>
     </div>
-  )}
-
-  {topics.length > 0 && (
-    <section class="popular reveal">
-      <div class="kicker">Most popular blog topic</div>
-      <AnimTitle variant="flip" text={"The conversation\neveryone is joining."} />
-      <p class="sub">The blog topic drawing the most discussion this week.</p>
-      <div class="cards">
-        {topics.map((t, i) => (
-          <div class="card">
-            <span class="tag">Blog{i === 0 ? ' · Trending' : ''}</span>
-            <h4><a href={t!.url}>{i === 0 ? `Placeholder: ${t!.title.toLowerCase()}` : `Placeholder: ${t!.title.toLowerCase()}`}</a></h4>
-            <p>{t!.blurb}</p>
-            <div class="views">{t!.commentCount7d > 0 ? `${t!.commentCount7d} comments this week` : 'Placeholder · comments this week'}</div>
-          </div>
-        ))}
-      </div>
-    </section>
-  )}
-
-  {d.activeMembers.length > 0 && (
-    <section class="reveal" id="community">
-      <div class="kicker">Community</div>
-      <AnimTitle variant="rise" text={"Researchers making\ndiscoveries now."} />
-      <p class="sub">The most active members this month, sharing records, transcriptions and breakthroughs.</p>
-      <div class="cards">
-        {d.activeMembers.map((m, i) => (
-          <div class="card member">
-            <div class="avatar" style={`background:${avatarColors[i % 3]}`} aria-hidden="true">{String.fromCharCode(65 + i)}</div>
-            <h4><a href={m.url}>{m.name}</a></h4>
-            <p>{m.blurb}</p>
-            <div class="views">Placeholder · {m.activity.toLowerCase()}</div>
-          </div>
-        ))}
-      </div>
-    </section>
-  )}
-
-  <section class="reveal dark-cta" id="join">
-    <div class="kicker">Join the research</div>
-    <AnimTitle variant="sides" text={"Your ancestors are\nwaiting to be found."} />
-    <p class="sub">Create a free account, follow your surnames and parishes, and share only what you choose, with the people you trust.</p>
-    <div class="links"><a class="cta-btn" href="https://essexfr.org/account">Create free account</a><a href="https://essexfr.org/about" style="color:#fff">See how it works ›</a></div>
   </section>
 
-  <section class="reveal" id="contact">
-    <div class="kicker">Contact</div>
-    <AnimTitle variant="blur" text="Talk to the archive." />
-    <p class="sub">Questions about a record, a parish, or your research? We would love to hear from you.</p>
-    <form class="search" action="https://essexfr.org/contact" method="get">
-      <label class="sr-only" for="contact-email">Your email address</label>
-      <input id="contact-email" name="email" type="email" placeholder="Your email address" />
-      <button type="submit">Contact us</button>
-    </form>
-    <div class="links"><a href="https://essexfr.org/contact">Email us ›</a><a href="https://essexfr.org/about">Community guidelines ›</a></div>
+  <section class="section pillars">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Where would you like to begin?</h2>
+        <p class="sub">Five ways into the archive. Pick the one that matches what you are looking for.</p>
+      </div>
+      <ul class="pillar-grid">
+        {pillars.map((p) => (
+          <li class="reveal">
+            <a class="pillar" href={p.href} style={`--card-img:url('${p.imgs[0].src}')`}>
+              <span class="pillar-media" aria-hidden="true">
+                {p.imgs.map((im, i) => (
+                  <img src={im.src} alt={im.alt} class={i === 0 ? 'active' : ''} loading={i === 0 ? 'eager' : 'lazy'} />
+                ))}
+              </span>
+              <span class="pillar-dashes" aria-hidden="true">
+                {p.imgs.map((_, i) => <i class={i === 0 ? 'active' : ''}></i>)}
+              </span>
+              <div class="pillar-body">
+                <span class="pillar-tag">{p.tag}</span>
+                <h3>{p.title}</h3>
+                <p>{p.text}</p>
+                <span class="cta">{p.cta}</span>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section how">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>How it works</h2>
+        <p class="sub">The same path we use to sort fewer than 300 Essex Wood households into families.</p>
+      </div>
+      <ol class="steps">
+        {steps.map((s) => (
+          <li class="step reveal">
+            <span class="num" aria-hidden="true">{s.n}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section featured">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Featured this week</h2>
+        <p class="sub">A parish, a voice and a story — chosen from the archive and refreshed each week.</p>
+      </div>
+      <!-- v2b: featured sets rotate with a fade-out/fade-in crossfade (750ms, no slide),
+           one fixed set at a time, cycle 5000ms. Pause: hover (desktop) · touch/focus
+           (mobile/keyboard) · hidden tab · reduced-motion. -->
+      <div class="feature-viewport reveal" role="region" aria-roledescription="carousel" aria-label="Featured this week" aria-live="off" data-cycle="5000" data-index="0">
+        {featuredSets.map((set, si) => (
+          <ul class={`feature-slide${si === 0 ? ' is-active' : ''}`}>
+            {set.map((f) => (
+              <li class="feature">
+                <figure><img src={f.img} alt={f.alt} width={f.w} height={f.h} loading="lazy" decoding="async" /></figure>
+                <h3>{f.title}</h3>
+                <p>{f.text}</p>
+                <a class="cta" href={f.href}>Read the guide →</a>
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+      <div class="feature-dots" role="group" aria-label="Choose featured set">
+        {featuredSets.map((_, i) => (
+          <button class={`feature-dot${i === 0 ? ' is-active' : ''}`} type="button"
+            aria-label={`Show featured set ${i + 1} of ${featuredSets.length}`}
+            aria-current={i === 0 ? 'true' : undefined}></button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section join">
+    <div class="wrap join-band reveal">
+      <div>
+        <p class="join-eyebrow">Join the research</p>
+        <h2>Researching a Wood family in Essex?</h2>
+        <p>Create a free account to save parishes, follow new wills and join the family-to-family conversation.</p>
+      </div>
+      <div class="cta-row">
+        <a class="btn-primary" href="https://essexfr.org/account">Create free account</a>
+        <a class="btn-secondary" href="https://essexfr.org/contact">Contact us</a>
+      </div>
+    </div>
   </section>
 
   <script is:inline>
-    // Live aggregate data with fixture snapshot fallback (Wave 3),
-    // deferred to idle so it never competes with first paint.
-    const loadAggregate = () => fetch('https://staging.essexfr.org/api/homepage-aggregate', { credentials: 'include' })
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((data) => {
-        if (!data || data.schemaVersion !== 1) return
-        const pools = { Maps: data.mostViewedMaps || [], Wills: data.mostViewedWills || [] }
-        document.querySelectorAll('[data-agg-card]').forEach((card) => {
-          const pool = pools[card.getAttribute('data-kind')] || []
-          const item = pool.shift()
-          if (!item) return
-          const a = card.querySelector('[data-agg-title]')
-          if (a) { a.textContent = item.title; a.href = item.url }
-        })
-      })
-      .catch(() => {})
-    addEventListener('load', () => setTimeout(loadAggregate, 3500))
+    // Hero heading — Style 28 "Weight Wave": split into per-letter spans (word
+    // wrappers keep wrapping intact); CSS staggers the weight swell left to
+    // right and loops it every 6s. The full heading is in the DOM (aria-label +
+    // .type-ghost) from the start and .type-ghost keeps the final height, so
+    // nothing shifts. Reduced-motion or error → full heading at once.
+    (function () {
+      var h1 = document.querySelector('.hero-title');
+      if (!h1) return;
+      var live = h1.querySelector('.type-live');
+      var full = live ? (live.getAttribute('data-text') || live.textContent || '') : '';
+      if (!live || !full) return;
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+      function finish() {
+        live.textContent = full;
+        h1.setAttribute('data-typed', 'done');
+      }
+      try {
+        if (reduce.matches) { finish(); return; }
+        live.textContent = '';
+        var idx = 0;
+        full.split(' ').forEach(function (word, wi, words) {
+          var w = document.createElement('span');
+          w.className = 'blur-word';
+          word.split('').forEach(function (ch) {
+            var s = document.createElement('span');
+            s.className = 'blur-letter';
+            s.style.setProperty('--i', idx++);
+            s.textContent = ch;
+            w.appendChild(s);
+          });
+          live.appendChild(w);
+          if (wi < words.length - 1) live.appendChild(document.createTextNode(' '));
+        });
+        h1.setAttribute('data-typed', 'done');
+        if (reduce.addEventListener) {
+          reduce.addEventListener('change', function () { if (reduce.matches) finish(); });
+        }
+      } catch (err) { finish(); }
+    })();
+  </script>
+
+  <script is:inline>
+    // Featured sets rotation — fade out/fade in crossfade (750ms CSS, no sideways
+    // slide), one fixed set of 3 cards at a time, cycle 5000ms per set. Pauses:
+    // hover (desktop), touch (until a dot is tapped), focus inside (keyboard),
+    // hidden tab. Dots navigate manually and resume the cycle.
+    // prefers-reduced-motion → no auto-rotate, no fade.
+    (function () {
+      var vp = document.querySelector('.feature-viewport');
+      if (!vp) return;
+      var slides = [].slice.call(vp.querySelectorAll('.feature-slide'));
+      var dots = [].slice.call(document.querySelectorAll('.feature-dot'));
+      if (slides.length < 2) return;
+      var CYCLE = parseInt(vp.getAttribute('data-cycle'), 10) || 5000;
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var idx = 0, timer = null, hover = false, focus = false, touched = false;
+      function show(n) {
+        idx = ((n % slides.length) + slides.length) % slides.length;
+        slides.forEach(function (s, k) { s.classList.toggle('is-active', k === idx); });
+        dots.forEach(function (d, k) {
+          d.classList.toggle('is-active', k === idx);
+          if (k === idx) d.setAttribute('aria-current', 'true');
+          else d.removeAttribute('aria-current');
+        });
+        vp.setAttribute('data-index', String(idx));
+      }
+      function sync() {
+        if (timer) { clearInterval(timer); timer = null; }
+        if (!reduce.matches && !hover && !focus && !touched && !document.hidden) {
+          timer = setInterval(function () { show(idx + 1); }, CYCLE);
+        }
+      }
+      vp.addEventListener('mouseenter', function () { hover = true; sync(); });
+      vp.addEventListener('mouseleave', function () { hover = false; sync(); });
+      vp.addEventListener('focusin', function () { focus = true; sync(); });
+      vp.addEventListener('focusout', function (e) {
+        if (!vp.contains(e.relatedTarget)) { focus = false; sync(); }
+      });
+      vp.addEventListener('touchstart', function () { touched = true; sync(); }, { passive: true });
+      // any touch on the page pauses the rotation (until a dot is tapped)
+      document.addEventListener('touchstart', function () { touched = true; sync(); }, { passive: true, capture: true });
+      document.addEventListener('visibilitychange', sync);
+      dots.forEach(function (d, k) {
+        d.addEventListener('click', function () { touched = false; show(k); sync(); });
+      });
+      if (reduce.addEventListener) reduce.addEventListener('change', sync);
+      show(0);
+      sync();
+    })();
+  </script>
+
+  <script is:inline>
+    // Pillar cards: crossfade slideshow per card, staggered starts, pauses on
+    // hover/focus, static under reduced motion.
+    (function () {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      document.querySelectorAll('.pillar').forEach(function (card, ci) {
+        var imgs = card.querySelectorAll('.pillar-media img');
+        var dashes = card.querySelectorAll('.pillar-dashes i');
+        if (imgs.length < 2) return;
+        var i = 0, timer = null;
+        function step() {
+          imgs[i].classList.remove('active'); dashes[i].classList.remove('active');
+          i = (i + 1) % imgs.length;
+          imgs[i].classList.add('active'); dashes[i].classList.add('active');
+        }
+        function start() { if (!timer) timer = setInterval(step, 5500); }
+        function stop() { clearInterval(timer); timer = null; }
+        setTimeout(start, ci * 900);
+        card.addEventListener('mouseenter', stop);
+        card.addEventListener('mouseleave', start);
+        card.addEventListener('focus', stop);
+        card.addEventListener('blur', start);
+      });
+    })();
+  </script>
+
+  <script is:inline>
+    // Hero search placeholder: style 01 "Typewriter" from the kinetic-type
+    // gallery — suggestions type in character by character, hold, delete, next.
+    // Pauses while the visitor is focused/typing; static under reduced motion.
+    (function () {
+      var input = document.getElementById('q');
+      if (!input || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var phrases = ['Surname, parish or place…', 'Try a surname, e.g. “Smith”…',
+        'Try a parish, e.g. “Coggeshall”…'];
+      var pi = 0, ci = 0, deleting = false, timer = null;
+      function tick() {
+        var text = phrases[pi];
+        ci += deleting ? -1 : 1;
+        input.placeholder = text.slice(0, ci) + '▌';
+        var delay = deleting ? 28 : 62;
+        if (!deleting && ci === text.length) { deleting = true; delay = 1900; }
+        else if (deleting && ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; delay = 420; }
+        timer = setTimeout(tick, delay);
+      }
+      function stop() { clearTimeout(timer); timer = null; input.placeholder = phrases[0]; }
+      function start() { if (!timer && !input.value) { pi = 0; ci = 0; deleting = false; tick(); } }
+      input.addEventListener('focus', stop);
+      input.addEventListener('blur', start);
+      start();
+    })();
+  </script>
+
+  <script is:inline>
+    // Hero video toggle + reduced-motion pause (no autoplay under reduced motion)
+    (function () {
+      var v = document.querySelector('.hero-bg-video');
+      var btn = document.querySelector('.hero-video-toggle');
+      if (!v || !btn) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        v.removeAttribute('autoplay'); v.pause(); btn.textContent = '▶';
+        btn.setAttribute('aria-label', 'Play hero video');
+      }
+      btn.addEventListener('click', function () {
+        if (v.paused) { v.play(); btn.textContent = '❚❚'; btn.setAttribute('aria-label', 'Pause hero video'); }
+        else { v.pause(); btn.textContent = '▶'; btn.setAttribute('aria-label', 'Play hero video'); }
+      });
+    })();
   </script>
 </Base>
