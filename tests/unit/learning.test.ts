@@ -35,7 +35,7 @@ describe('learning catalog data', () => {
       expect(a.description.length, a.slug).toBeGreaterThan(30)
       expect(a.blocks.length, a.slug).toBeGreaterThan(2)
       expect(articleToPlainText(a).length, a.slug).toBeGreaterThan(400)
-      expect(cardImage(a)?.src, a.slug).toMatch(/^https:\/\/public-media\.essexfr\.org\/media\/astro-public\/learning\/.+\.webp$/)
+      expect(cardImage(a)?.src, a.slug).toMatch(/^\/media\/astro-public\/learning\/.+\.webp$/)
     }
   })
   it('all images point at R2 learning prefix with alt text', () => {
@@ -286,13 +286,13 @@ describe('popover thumbnail data (2026-12-20 broken-thumbnail regression)', () =
     const contextLinks = JSON.parse(
       readFileSync(new URL('../../src/data/learning/context-links.json', import.meta.url), 'utf8'))
     const verifiedExceptions = new Set([
-      'https://public-media.essexfr.org/media/astro-public/learning/dengie-crops-960.webp',
-      'https://public-media.essexfr.org/media/astro-public/learning/essex-countryside-960.webp',
+      '/media/astro-public/learning/dengie-crops-960.webp',
+      '/media/astro-public/learning/essex-countryside-960.webp',
     ])
     const offenders: string[] = []
     for (const entry of Object.values<any>(contextLinks)) {
       const src = entry?.image?.src
-      if (typeof src === 'string' && src.includes('public-media.essexfr.org')
+      if (typeof src === 'string' && src.startsWith('/media/astro-public/')
           && !articlesJson.includes(src) && !verifiedExceptions.has(src)) {
         offenders.push(`${entry.title}: ${src}`)
       }

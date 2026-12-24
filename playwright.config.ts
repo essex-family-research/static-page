@@ -13,8 +13,7 @@ export default defineConfig({
     { name: 'mobile', use: { ...devices['Pixel 7'], viewport: { width: 390, height: 844 } } },
   ],
   webServer: {
-    command:
-      'pnpm build && python3 -m http.server 4321 --bind 127.0.0.1 --directory .cloudflare/output/v1/workers/default/assets',
+    command: 'pnpm build && node scripts/serve-built.mjs 4321',
     url: 'http://127.0.0.1:4321',
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,

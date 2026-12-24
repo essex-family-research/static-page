@@ -6,13 +6,19 @@ const {
   title = 'Essex Family Research',
   description = 'Explore Essex parish maps, historic wills, learning guides and unsolved mysteries. Essex Family Research helps you find the people and places behind the records.',
   canonical = 'https://essexfr.org/',
-  ogImage = 'https://public-media.essexfr.org/media/astro-public/home/og.jpg',
+  ogImage = '/media/astro-public/home/og.jpg',
   ogImageAlt = 'Essex Family Research',
   ogType = 'website',
   preloadImage,
   ogImageWidth = 1200,
   ogImageHeight = 630,
 } = Astro.props
+// Social crawlers will not follow a relative og/twitter image, so any
+// same-origin /media/... image is absolutised back to its R2 host
+// (worker.mjs proxies those paths same-origin for page subresources).
+const ogImageAbsolute = ogImage.startsWith('/media/')
+  ? `https://public-media.essexfr.org${ogImage}`
+  : ogImage
 const nav = [
   { href: 'https://essexfr.org/maps', label: 'Maps' },
   { href: 'https://essexfr.org/wills', label: 'Wills' },
@@ -29,7 +35,6 @@ const nav = [
     <meta name="robots" content="noindex, nofollow" />
     {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
     <link rel="canonical" href={canonical} />
-    <link rel="preconnect" href="https://public-media.essexfr.org" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
@@ -37,14 +42,14 @@ const nav = [
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content="Essex Family Research" />
-    <meta property="og:image" content={ogImage} />
+    <meta property="og:image" content={ogImageAbsolute} />
     <meta property="og:image:alt" content={ogImageAlt} />
     <meta property="og:image:width" content={ogImageWidth} />
     <meta property="og:image:height" content={ogImageHeight} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image" content={ogImageAbsolute} />
     <meta name="twitter:image:alt" content={ogImageAlt} />
     <title>{title}</title>
   </head>

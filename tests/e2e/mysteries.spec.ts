@@ -5,11 +5,11 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 // The 9 approved mockup images extracted into r2-assets/astro-public/mysteries/
-// await r2-upload.yml on the merge to main, so their future R2 URLs 404 on the
-// live CDN until then. Fulfil those URLs from the exact committed binaries so
-// the page renders the real approved images (DOM srcs stay the R2 URLs).
-// The hero (astro-public/home/) is a live CDN URL and is NOT intercepted.
-const MYSTERIES_R2 = 'https://public-media.essexfr.org/media/astro-public/mysteries/'
+// are fulfilled from the exact committed binaries so the page renders the real
+// approved images (DOM srcs stay the same-origin /media/astro-public/... URLs,
+// which the local server proxies to R2 like worker.mjs).
+// The hero (astro-public/home/) comes through the live proxy and is NOT intercepted.
+const MYSTERIES_R2 = '/media/astro-public/mysteries/'
 const LOCAL_MYSTERIES_IMAGES = new Set([
   'greensted-st-andrew-church.webp',
   'thorndon-hall-ring-project.webp',
@@ -24,7 +24,7 @@ const LOCAL_MYSTERIES_IMAGES = new Set([
 
 test.beforeEach(async ({ page }) => {
   await page.route('**staging.essexfr.org**', (r) => r.abort())
-  await page.route(`${MYSTERIES_R2}**`, async (route) => {
+  await page.route(`**${MYSTERIES_R2}**`, async (route) => {
     const name = new URL(route.request().url()).pathname.split('/').pop() ?? ''
     const file = fileURLToPath(new URL(`../../r2-assets/astro-public/mysteries/${name}`, import.meta.url))
     if (LOCAL_MYSTERIES_IMAGES.has(name) && existsSync(file)) {
@@ -70,7 +70,7 @@ test('mysteries v43: hero — breadcrumb, R2 hero image, ON THIS PAGE toc, paddi
   await expect(page.locator('nav[aria-label="Breadcrumb"]')).toContainText('Mysteries')
   const heroImg = page.locator('.m-hero-figure img')
   await expect(heroImg).toHaveAttribute(
-    'src', 'https://public-media.essexfr.org/media/astro-public/home/mysteries-hero.webp')
+    'src', '/media/astro-public/home/mysteries-hero.webp')
   await expect(heroImg).toHaveAttribute('alt', 'Mysteries')
   await expect
     .poll(() => heroImg.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0))
@@ -225,7 +225,7 @@ test('mysteries v43: parish cards are whole-card links with glass eyebrow and cr
   // with its verbatim alt/title credit; it loads (served from r2-assets here)
   const greensted = cards.nth(0).locator('img')
   await expect(greensted).toHaveAttribute(
-    'src', 'https://public-media.essexfr.org/media/astro-public/mysteries/greensted-st-andrew-church.webp')
+    'src', '/media/astro-public/mysteries/greensted-st-andrew-church.webp')
   await expect(greensted).toHaveAttribute('alt', "St Andrew's Church, Greensted, Ongar, Essex")
   await expect(greensted).toHaveAttribute(
     'title', "Photo: St Andrew's, Greensted, Ongar — Acabashi, CC BY-SA 4.0, via Wikimedia Commons")
@@ -236,7 +236,7 @@ test('mysteries v43: parish cards are whole-card links with glass eyebrow and cr
   // card — NOT the Neale engraving previously reused from Learning — and it loads
   const ring = cards.nth(1).locator('img')
   await expect(ring).toHaveAttribute(
-    'src', 'https://public-media.essexfr.org/media/astro-public/mysteries/thorndon-hall-ring-project.webp')
+    'src', '/media/astro-public/mysteries/thorndon-hall-ring-project.webp')
   await expect(ring).toHaveAttribute(
     'alt', 'Thorndon Hall, the Palladian seat of Lord Petre, seen across its park in Ingrave, Essex')
   expect(await ring.getAttribute('src')).not.toContain('petre-thorndon-hall-720')
@@ -257,17 +257,17 @@ test('mysteries v43: every image renders a real bitmap (9 mockup assets + live h
     scrollTo(0, 0)
   })
   const srcs = await page.locator('.mysteries-page img')
-    .evaluateAll((els) => els.map((e) => (e as HTMLImageElement).src))
+    .evaluateAll((els) => els.map((e) => e.getAttribute('src')))
   expect(srcs).toEqual([
-    'https://public-media.essexfr.org/media/astro-public/home/mysteries-hero.webp',
-    'https://public-media.essexfr.org/media/astro-public/mysteries/greensted-st-andrew-church.webp',
-    'https://public-media.essexfr.org/media/astro-public/mysteries/thorndon-hall-ring-project.webp',
-    'https://public-media.essexfr.org/media/astro-public/mysteries/wm-wood-portrait.webp',
-    'https://public-media.essexfr.org/media/astro-public/mysteries/census-1851-heybridge.webp',
-    'https://public-media.essexfr.org/media/astro-public/mysteries/millar-family-group.webp',
-    'https://public-media.essexfr.org/media/astro-public/mysteries/buttsbury-st-mary-church.webp',
-    'https://public-media.essexfr.org/media/astro-public/mysteries/wives-victorian-walking-dress.webp',
-    'https://public-media.essexfr.org/media/astro-public/mysteries/hutton-all-saints-church.webp',
+    '/media/astro-public/home/mysteries-hero.webp',
+    '/media/astro-public/mysteries/greensted-st-andrew-church.webp',
+    '/media/astro-public/mysteries/thorndon-hall-ring-project.webp',
+    '/media/astro-public/mysteries/wm-wood-portrait.webp',
+    '/media/astro-public/mysteries/census-1851-heybridge.webp',
+    '/media/astro-public/mysteries/millar-family-group.webp',
+    '/media/astro-public/mysteries/buttsbury-st-mary-church.webp',
+    '/media/astro-public/mysteries/wives-victorian-walking-dress.webp',
+    '/media/astro-public/mysteries/hutton-all-saints-church.webp',
   ])
   // the Ring Project card is its own approved asset, never the Learning engraving
   expect(srcs.join('\n')).not.toContain('petre-thorndon-hall-720')
@@ -287,7 +287,7 @@ test('mysteries v43: every image renders a real bitmap (9 mockup assets + live h
   const wivesImg = page.locator('#wives .fig-frame img')
   await expect(wivesImg).toHaveCount(1)
   await expect(wivesImg).toHaveAttribute(
-    'src', 'https://public-media.essexfr.org/media/astro-public/mysteries/wives-victorian-walking-dress.webp')
+    'src', '/media/astro-public/mysteries/wives-victorian-walking-dress.webp')
   await expect(wivesImg).toHaveAttribute('alt', 'Engraving of two women in Victorian walking dress')
   // mockup v43's exact crop hint is preserved verbatim
   await expect(wivesImg).toHaveAttribute('style', /object-position:\s*center 14%/)
@@ -306,7 +306,7 @@ test('mysteries v43: Mountnessing place popover shows its approved thumbnail', a
   await expect(term).toHaveCount(1)
   await expect(term).toHaveAttribute('data-pop-eyebrow', 'Place')
   await expect(term).toHaveAttribute(
-    'data-pop-img', 'https://public-media.essexfr.org/media/astro-public/mysteries/mountnessing-st-giles.webp')
+    'data-pop-img', '/media/astro-public/mysteries/mountnessing-st-giles.webp')
   await term.scrollIntoViewIfNeeded()
   await term.hover()
   const pop = page.locator('#term-popover')
@@ -316,7 +316,7 @@ test('mysteries v43: Mountnessing place popover shows its approved thumbnail', a
     .toHaveText('Parish between Ingrave and Chelmsford. Joseph Wood and Ann Nash met in service here; William’s children were born here too.')
   const thumb = pop.locator('img.pop-thumb')
   await expect(thumb).toHaveAttribute(
-    'src', 'https://public-media.essexfr.org/media/astro-public/mysteries/mountnessing-st-giles.webp')
+    'src', '/media/astro-public/mysteries/mountnessing-st-giles.webp')
   await expect
     .poll(() => thumb.evaluate((el: HTMLImageElement) => el.naturalWidth))
     .toBeGreaterThan(0)
@@ -381,13 +381,13 @@ test('mysteries v43: no base64/data-URI images in page or built assets', async (
     [...document.querySelectorAll('style')].map((s) => s.textContent ?? '').join('\n'))
   expect(inlineCss.length).toBeGreaterThan(10_000)
   expect(inlineCss).not.toContain('data:image/')
-  // no data-URI images anywhere; content images are real https URLs
+  // no data-URI images anywhere; content images are same-origin /media/ URLs
   // (the site chrome logo /logo-wood.svg is the pre-existing local asset)
   const srcs = await page.locator('img').evaluateAll((els) => els.map((e) => (e as HTMLImageElement).src))
   for (const s of srcs) expect(s).not.toMatch(/^data:/i)
   const contentSrcs = await page.locator('.mysteries-page img')
-    .evaluateAll((els) => els.map((e) => (e as HTMLImageElement).src))
-  for (const s of contentSrcs) expect(s).toMatch(/^https:\/\//)
+    .evaluateAll((els) => els.map((e) => e.getAttribute('src')))
+  for (const s of contentSrcs) expect(s).toMatch(/^\/media\/astro-public\//)
 })
 
 test('mysteries v43: no horizontal overflow at 768px and popovers fit', async ({ page }) => {

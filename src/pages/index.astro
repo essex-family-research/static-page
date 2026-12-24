@@ -1,12 +1,15 @@
 ---
 // Homepage — approved mockup (impl-evidence/mockup-approved.html, 2026-12-22).
 // Copy, structure, animations and links follow the mockup exactly; all imagery
-// is served from R2 (public-media.essexfr.org), never inlined.
+// is served as same-origin /media/astro-public/... URLs — proxied by worker.mjs
+// to R2 public-media.essexfr.org — never inlined.
 import Base from '../layouts/Base.astro'
 import Breadcrumb from '../components/Breadcrumb.astro'
 import '../styles/home.css'
 
-const R2 = 'https://public-media.essexfr.org/media/astro-public'
+// Same-origin media base: worker.mjs proxies /media/astro-public/ to R2
+// public-media.essexfr.org, so the page loads no cross-origin images.
+const R2 = '/media/astro-public'
 const HOME = `${R2}/home`
 const LEARN = `${R2}/learning`
 
@@ -154,7 +157,7 @@ const H1 = 'Find your ancestors behind the records.'
   title="Essex Family Research — Find your ancestors behind the records."
   description="Explore Essex parish maps, historic wills, learning guides and unsolved mysteries. Essex Family Research helps you find the people and places behind the records."
   canonical="https://essexfr.org/"
-  ogImage="https://public-media.essexfr.org/media/astro-public/home/og.jpg"
+  ogImage="/media/astro-public/home/og.jpg"
   ogImageAlt="Historic Essex map"
 >
   <section class="hero">

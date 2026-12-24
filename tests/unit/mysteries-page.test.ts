@@ -3,7 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createHash } from 'node:crypto'
-import { verifyManifest, publicUrl } from '../../scripts/verify-r2-manifest.mjs'
+import { verifyManifest, publicUrl, PUBLIC_BASE } from '../../scripts/verify-r2-manifest.mjs'
 import {
   HERO_IMAGE, RING_PROJECT_IMAGE, heroTitle, heroIntro, tocLinks, heroFigure,
   districts, districtsParagraph, chartLegend, chartSummary, MAX_DISTRICT_VALUE,
@@ -92,24 +92,24 @@ describe('mysteries v43 popovers (terms/places + image details)', () => {
 
 describe('mysteries v43 images', () => {
   it('hero uses the approved R2 URL', () => {
-    expect(HERO_IMAGE).toBe('https://public-media.essexfr.org/media/astro-public/home/mysteries-hero.webp')
+    expect(HERO_IMAGE).toBe('/media/astro-public/home/mysteries-hero.webp')
     expect(heroFigure.src).toBe(HERO_IMAGE)
   })
-  it('every image src is a real https URL — never base64/data URIs', () => {
+  it('every image src is a real same-origin media URL — never base64/data URIs', () => {
     for (const f of allFigures()) {
       expect(f.src.length, f.alt).toBeGreaterThan(0)
-      expect(f.src).toMatch(/^https:\/\//)
+      expect(f.src).toMatch(/^\/media\/astro-public\//)
       expect(f.src).not.toMatch(/^data:/i)
     }
     for (const t of allTerms(heroIntro, districtsParagraph, ...reportBlocks.map((r) => r.paragraphs))) {
-      if (t.img) expect(t.img).toMatch(/^https:\/\//)
+      if (t.img) expect(t.img).toMatch(/^\/media\/astro-public\//)
     }
   })
   it('Ring Project card uses its OWN approved mockup image, not the Learning engraving', () => {
     expect(RING_PROJECT_IMAGE)
-      .toBe('https://public-media.essexfr.org/media/astro-public/mysteries/thorndon-hall-ring-project.webp')
+      .toBe('/media/astro-public/mysteries/thorndon-hall-ring-project.webp')
     expect(WIVES_IMAGE)
-      .toBe('https://public-media.essexfr.org/media/astro-public/mysteries/wives-victorian-walking-dress.webp')
+      .toBe('/media/astro-public/mysteries/wives-victorian-walking-dress.webp')
     expect(RING_PROJECT_IMAGE).not.toContain('petre-thorndon-hall-720')
     expect(RING_PROJECT_IMAGE).not.toContain('/learning/')
     // the Ring card points at its own asset; the Wives figure is no longer empty
@@ -225,7 +225,7 @@ describe('mysteries v43 hosted images (r2-assets + docs/r2-upload-manifest.json)
   const mountnessingTerm = allTerms(...reportBlocks.map((r) => r.paragraphs))
     .find((t) => t.term === 'Mountnessing')!
 
-  it('the 9 extracted mockup images map 1:1 to manifest keys and future R2 URLs', () => {
+  it('the 9 extracted mockup images map 1:1 to manifest keys and same-origin media URLs', () => {
     const urls = [
       toolCards.find((c) => c.title === 'Core Parishes')!.src,
       toolCards.find((c) => c.title === 'Ring Project')!.src,
@@ -245,7 +245,9 @@ describe('mysteries v43 hosted images (r2-assets + docs/r2-upload-manifest.json)
     expect(manifest.assets).toHaveLength(9)
     expect(manifest.assets.map((a) => a.key).sort()).toEqual([...EXPECTED_KEYS].sort())
     for (const a of manifest.assets) {
-      expect(publicUrl(a.key), a.key).toBe(urls[EXPECTED_KEYS.indexOf(a.key)])
+      // publicUrl stays the absolute R2 object URL; page srcs are the
+      // same-origin /media/... form of that same object path
+      expect(publicUrl(a.key), a.key).toBe(`${PUBLIC_BASE}${urls[EXPECTED_KEYS.indexOf(a.key)]}`)
     }
   })
 
@@ -299,8 +301,8 @@ describe('mysteries v43 hosted images (r2-assets + docs/r2-upload-manifest.json)
     expect(wives.source).toBe('Source: to be verified')
     expect(wives.desc).toBe('Period fashion plate. A verified public-domain scan will replace this at implementation.')
     // both parish cards and every figure carry a hosted/R2 URL
-    for (const c of toolCards) expect(c.src).toMatch(/^https:\/\/public-media\.essexfr\.org\/media\/astro-public\//)
-    for (const f of figs) expect(f.src).toMatch(/^https:\/\/public-media\.essexfr\.org\/media\/astro-public\//)
+    for (const c of toolCards) expect(c.src).toMatch(/^\/media\/astro-public\//)
+    for (const f of figs) expect(f.src).toMatch(/^\/media\/astro-public\//)
     expect(mountnessingTerm.img).toBe(MOUNTNESSING_IMAGE)
   })
 
