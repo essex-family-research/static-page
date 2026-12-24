@@ -6,11 +6,12 @@
 // docs/r2-upload-manifest.json for sha256/bytes/licence/attribution per file).
 // Their `src` values are the future R2 URLs under media/astro-public/mysteries/
 // — these return 404 on the live CDN until .github/workflows/r2-upload.yml
-// runs on the merge to main (agents make no direct R2 writes). The Wives
-// figure is the single flagged honest frame: mockup v43 states no licence or
-// rights for its fashion plate ("Source: to be verified"), so no image is
-// shown and its popover text stays verbatim — see the round 2 implementation
-// report for task mysteries-v43-impl-2026-12-23.
+// runs on the merge to main (agents make no direct R2 writes). All nine
+// approved images are shown, including the Wives fashion plate and the Ring
+// Project card photograph (task mysteries-images-fix-2026-12-23): where the
+// mockup states no licence/credit — Wives ("Source: to be verified") and the
+// Ring Project card (none at all) — the popover text stays verbatim and the
+// manifest says so honestly instead of inventing a credit.
 
 export type TermDef = {
   /** visible term text — placed at its first occurrence only */
@@ -32,24 +33,25 @@ export interface FigureDef {
   desc: string
   /** exact popover source line incl. its "Source:" / "Photo:" prefix */
   source: string
-  /** real hosted/R2 image URL; absent only for the Wives flagged frame */
-  src?: string
+  /** real hosted/R2 image URL — every v43 figure carries one */
+  src: string
   objectPosition?: string
 }
 
 export const HERO_IMAGE = 'https://public-media.essexfr.org/media/astro-public/home/mysteries-hero.webp'
-export const THORNDON_IMAGE = 'https://public-media.essexfr.org/media/astro-public/learning/petre-thorndon-hall-720.webp'
 
 // Approved mockup v43 images extracted from its base64 data URIs (exact
 // assets, nothing substituted). Committed under r2-assets/astro-public/
 // mysteries/ with manifest entries in docs/r2-upload-manifest.json; these
 // future R2 URLs 404 until r2-upload.yml runs on the merge to main.
 export const GREENSTED_IMAGE = 'https://public-media.essexfr.org/media/astro-public/mysteries/greensted-st-andrew-church.webp'
+export const RING_PROJECT_IMAGE = 'https://public-media.essexfr.org/media/astro-public/mysteries/thorndon-hall-ring-project.webp'
 export const WM_WOOD_IMAGE = 'https://public-media.essexfr.org/media/astro-public/mysteries/wm-wood-portrait.webp'
 export const CENSUS_1851_IMAGE = 'https://public-media.essexfr.org/media/astro-public/mysteries/census-1851-heybridge.webp'
 export const MILLAR_FAMILY_IMAGE = 'https://public-media.essexfr.org/media/astro-public/mysteries/millar-family-group.webp'
 export const MOUNTNESSING_IMAGE = 'https://public-media.essexfr.org/media/astro-public/mysteries/mountnessing-st-giles.webp'
 export const BUTTSBURY_IMAGE = 'https://public-media.essexfr.org/media/astro-public/mysteries/buttsbury-st-mary-church.webp'
+export const WIVES_IMAGE = 'https://public-media.essexfr.org/media/astro-public/mysteries/wives-victorian-walking-dress.webp'
 export const HUTTON_IMAGE = 'https://public-media.essexfr.org/media/astro-public/mysteries/hutton-all-saints-church.webp'
 
 export const heroTitle = 'Mysteries'
@@ -217,7 +219,7 @@ export const toolCards: ToolCardDef[] = [
     cta: 'Explore the Ring Project ›',
     href: 'https://woodsurnameofessex.com/ring-project/',
     alt: 'Thorndon Hall, the Palladian seat of Lord Petre, seen across its park in Ingrave, Essex',
-    src: THORNDON_IMAGE,
+    src: RING_PROJECT_IMAGE,
   },
 ]
 
@@ -417,13 +419,15 @@ export const reportBlocks: ReportBlockDef[] = [
     id: 'wives',
     title: 'Wives',
     figure: {
-      // The single flagged honest frame: mockup v43 states NO licence or
-      // rights for this fashion plate ("Source: to be verified"), so it is not
-      // extracted/hosted and no image is shown. Popover text stays verbatim.
+      // The exact approved mockup v43 fashion plate, extracted and hosted like
+      // every other v43 asset. Mockup v43 states NO licence or rights for it
+      // ("Source: to be verified"), so the popover text stays verbatim and the
+      // manifest records the licence honestly rather than inventing one.
       alt: 'Engraving of two women in Victorian walking dress',
       title: 'Victorian walking dress',
       desc: 'Period fashion plate. A verified public-domain scan will replace this at implementation.',
       source: 'Source: to be verified',
+      src: WIVES_IMAGE,
       objectPosition: 'center 14%',
     },
     figureClass: 'm-fig-wide',

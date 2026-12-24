@@ -127,9 +127,11 @@
 }
 .mysteries-page .fig .fig-overlay { border-radius: 0 0 22px 22px; }
 .mysteries-page .fig figcaption { display: none; }
-/* Flagged honest figure (Wives only: mockup v43 states no licence/rights for
-   its fashion plate, "Source: to be verified"): keep the figure + popover
-   structure, show an honest empty frame — no fake photo, no invented credit. */
+/* Figure frame for every report/portrait figure (Wives included — it now shows
+   the approved mockup v43 fashion plate like the rest). min-height keeps the
+   frame from collapsing while an image loads or when a short source is
+   letterboxed; #f4f2ee is the site's standard image placeholder fill (same
+   value as learning.css), so a slow load never reads as a gap. */
 .mysteries-page .m-fig .fig-frame {
   min-height: 220px;
   background: #f4f2ee;

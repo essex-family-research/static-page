@@ -5,13 +5,13 @@ import { fileURLToPath } from 'node:url'
 import { createHash } from 'node:crypto'
 import { verifyManifest, publicUrl } from '../../scripts/verify-r2-manifest.mjs'
 import {
-  HERO_IMAGE, THORNDON_IMAGE, heroTitle, heroIntro, tocLinks, heroFigure,
+  HERO_IMAGE, RING_PROJECT_IMAGE, heroTitle, heroIntro, tocLinks, heroFigure,
   districts, districtsParagraph, chartLegend, chartSummary, MAX_DISTRICT_VALUE,
   toolCards, referenceParagraphs, deepDive, referencePortrait,
   reportChips, reportBlocks, familyTree, familyTreeLabel,
   greenstedCredit, sectionBackgrounds,
   GREENSTED_IMAGE, WM_WOOD_IMAGE, CENSUS_1851_IMAGE, MILLAR_FAMILY_IMAGE,
-  MOUNTNESSING_IMAGE, BUTTSBURY_IMAGE, HUTTON_IMAGE,
+  MOUNTNESSING_IMAGE, BUTTSBURY_IMAGE, WIVES_IMAGE, HUTTON_IMAGE,
   type Seg, type FigureDef, type TermDef,
 } from '../../src/data/mysteries-page'
 
@@ -97,17 +97,26 @@ describe('mysteries v43 images', () => {
   })
   it('every image src is a real https URL — never base64/data URIs', () => {
     for (const f of allFigures()) {
-      if (f.src) {
-        expect(f.src).toMatch(/^https:\/\//)
-        expect(f.src).not.toMatch(/^data:/i)
-      }
+      expect(f.src.length, f.alt).toBeGreaterThan(0)
+      expect(f.src).toMatch(/^https:\/\//)
+      expect(f.src).not.toMatch(/^data:/i)
     }
     for (const t of allTerms(heroIntro, districtsParagraph, ...reportBlocks.map((r) => r.paragraphs))) {
       if (t.img) expect(t.img).toMatch(/^https:\/\//)
     }
   })
-  it('Thorndon card reuses an existing repo R2 asset', () => {
-    expect(THORNDON_IMAGE).toMatch(/public-media\.essexfr\.org\/media\/astro-public\//)
+  it('Ring Project card uses its OWN approved mockup image, not the Learning engraving', () => {
+    expect(RING_PROJECT_IMAGE)
+      .toBe('https://public-media.essexfr.org/media/astro-public/mysteries/thorndon-hall-ring-project.webp')
+    expect(WIVES_IMAGE)
+      .toBe('https://public-media.essexfr.org/media/astro-public/mysteries/wives-victorian-walking-dress.webp')
+    expect(RING_PROJECT_IMAGE).not.toContain('petre-thorndon-hall-720')
+    expect(RING_PROJECT_IMAGE).not.toContain('/learning/')
+    // the Ring card points at its own asset; the Wives figure is no longer empty
+    expect(toolCards[1].src).toBe(RING_PROJECT_IMAGE)
+    expect(toolCards[1].src).not.toContain('petre-thorndon-hall-720')
+    const wives = reportBlocks.find((r) => r.id === 'wives')!.figure!
+    expect(wives.src).toBe(WIVES_IMAGE)
   })
   it('mysteries page sources carry no data: images', () => {
     const SRC = fileURLToPath(new URL('../../src/', import.meta.url))
@@ -197,36 +206,43 @@ describe('mysteries v43 hosted images (r2-assets + docs/r2-upload-manifest.json)
     assets: {
       localPath: string; key: string; sha256: string; bytes: number
       sourceUrl: string; licence: string; attribution: string; notes?: string
+      mockupSha256: string
     }[]
   }
-  // the 7 approved mockup assets extracted from its base64 data URIs, in
-  // page order (Wives is deliberately absent: no licence stated in mockup v43)
+  // the 9 approved mockup assets extracted from its base64 data URIs, in
+  // page order (incl. the Wives fashion plate and the Ring Project card photo)
   const EXPECTED_KEYS = [
     'astro-public/mysteries/greensted-st-andrew-church.webp',
+    'astro-public/mysteries/thorndon-hall-ring-project.webp',
     'astro-public/mysteries/wm-wood-portrait.webp',
     'astro-public/mysteries/census-1851-heybridge.webp',
     'astro-public/mysteries/millar-family-group.webp',
     'astro-public/mysteries/mountnessing-st-giles.webp',
     'astro-public/mysteries/buttsbury-st-mary-church.webp',
+    'astro-public/mysteries/wives-victorian-walking-dress.webp',
     'astro-public/mysteries/hutton-all-saints-church.webp',
   ]
   const mountnessingTerm = allTerms(...reportBlocks.map((r) => r.paragraphs))
     .find((t) => t.term === 'Mountnessing')!
 
-  it('the 7 extracted mockup images map 1:1 to manifest keys and future R2 URLs', () => {
+  it('the 9 extracted mockup images map 1:1 to manifest keys and future R2 URLs', () => {
     const urls = [
       toolCards.find((c) => c.title === 'Core Parishes')!.src,
+      toolCards.find((c) => c.title === 'Ring Project')!.src,
       referencePortrait.src,
       reportBlocks.find((r) => r.id === 'first-looks')!.figure!.src,
       reportBlocks.find((r) => r.id === 'children')!.figure!.src,
       mountnessingTerm.img,
       reportBlocks.find((r) => r.id === 'inlaws')!.figure!.src,
+      reportBlocks.find((r) => r.id === 'wives')!.figure!.src,
       reportBlocks.find((r) => r.id === 'hutton')!.figure!.src,
     ]
     expect(urls).toEqual([
-      GREENSTED_IMAGE, WM_WOOD_IMAGE, CENSUS_1851_IMAGE, MILLAR_FAMILY_IMAGE,
-      MOUNTNESSING_IMAGE, BUTTSBURY_IMAGE, HUTTON_IMAGE,
+      GREENSTED_IMAGE, RING_PROJECT_IMAGE, WM_WOOD_IMAGE, CENSUS_1851_IMAGE,
+      MILLAR_FAMILY_IMAGE, MOUNTNESSING_IMAGE, BUTTSBURY_IMAGE, WIVES_IMAGE,
+      HUTTON_IMAGE,
     ])
+    expect(manifest.assets).toHaveLength(9)
     expect(manifest.assets.map((a) => a.key).sort()).toEqual([...EXPECTED_KEYS].sort())
     for (const a of manifest.assets) {
       expect(publicUrl(a.key), a.key).toBe(urls[EXPECTED_KEYS.indexOf(a.key)])
@@ -239,7 +255,7 @@ describe('mysteries v43 hosted images (r2-assets + docs/r2-upload-manifest.json)
     expect(errors).toEqual([])
   })
 
-  it('the 7 files are real non-trivial WebP binaries matching their manifest hashes', () => {
+  it('the 9 files are real non-trivial WebP binaries matching their manifest hashes', () => {
     for (const key of EXPECTED_KEYS) {
       const buf = readFileSync(join(ROOT, 'r2-assets', key))
       expect(buf.subarray(0, 4).toString('latin1'), key).toBe('RIFF')
@@ -265,20 +281,26 @@ describe('mysteries v43 hosted images (r2-assets + docs/r2-upload-manifest.json)
     expect(manifestText).not.toMatch(/;base64,/)
   })
 
-  it('Wives is the ONLY flagged figure; Mountnessing popover carries its image', () => {
+  it('no figure is a flagged empty frame; Wives shows its approved image with verbatim text', () => {
     const figs = [
       ...reportBlocks.map((r) => r.figure).filter((f): f is FigureDef => Boolean(f)),
       referencePortrait,
     ]
-    expect(figs.filter((f) => !f.src).map((f) => f.alt))
-      .toEqual(['Engraving of two women in Victorian walking dress'])
-    // Wives keeps its exact mockup popover text — no licence invented
+    // every figure carries a real image — no empty/flagged frame remains
+    expect(figs).toHaveLength(6)
+    expect(figs.filter((f) => !f.src).map((f) => f.alt)).toEqual([])
+    // Wives shows the exact approved mockup plate and keeps its mockup popover
+    // text verbatim — no licence invented
     const wives = reportBlocks.find((r) => r.id === 'wives')!.figure!
+    expect(wives.src).toBe(WIVES_IMAGE)
+    expect(wives.alt).toBe('Engraving of two women in Victorian walking dress')
+    expect(wives.title).toBe('Victorian walking dress')
+    expect(wives.objectPosition).toBe('center 14%')
     expect(wives.source).toBe('Source: to be verified')
     expect(wives.desc).toBe('Period fashion plate. A verified public-domain scan will replace this at implementation.')
-    // both parish cards and every other figure carry a hosted/R2 URL
+    // both parish cards and every figure carry a hosted/R2 URL
     for (const c of toolCards) expect(c.src).toMatch(/^https:\/\/public-media\.essexfr\.org\/media\/astro-public\//)
-    for (const f of figs.filter((f) => f.src)) expect(f.src).toMatch(/^https:\/\/public-media\.essexfr\.org\/media\/astro-public\//)
+    for (const f of figs) expect(f.src).toMatch(/^https:\/\/public-media\.essexfr\.org\/media\/astro-public\//)
     expect(mountnessingTerm.img).toBe(MOUNTNESSING_IMAGE)
   })
 
@@ -313,7 +335,32 @@ describe('mysteries v43 hosted images (r2-assets + docs/r2-upload-manifest.json)
     const mountnessing = byKey.get('astro-public/mysteries/mountnessing-st-giles.webp')!
     expect(mountnessing.attribution).toContain('no individual credit stated')
     expect(mountnessing.notes).toContain('NO credit, source or licence')
-    // Wives is not extracted/uploaded at all
-    expect([...byKey.keys()].some((k) => k.includes('wives'))).toBe(false)
+    // Wives: mockup says only "Source: to be verified" — no licence, no creator
+    const wivesAsset = byKey.get('astro-public/mysteries/wives-victorian-walking-dress.webp')!
+    expect(wivesAsset.licence).toContain('Not stated in approved mockup v43')
+    expect(wivesAsset.licence).toContain('to be verified')
+    expect(wivesAsset.attribution).toContain('No creator stated in approved mockup v43')
+    expect(wivesAsset.attribution).toContain('to be verified')
+    // Ring Project card: mockup states no credit or licence at all
+    const ringAsset = byKey.get('astro-public/mysteries/thorndon-hall-ring-project.webp')!
+    expect(ringAsset.licence).toContain('Not stated in approved mockup v43')
+    expect(ringAsset.licence).toContain('no credit or licence')
+    expect(ringAsset.attribution).toContain('No creator stated in approved mockup v43')
+    expect(ringAsset.attribution).toContain('no individual credit stated')
+    // neither may invent a creator or reuse a real credit from another asset
+    for (const [label, a] of [['wives', wivesAsset], ['ring', ringAsset]] as const) {
+      expect(a.attribution, label).not.toMatch(/Acabashi|Tipper|Lucas|Millar|Yale|Geograph|Wikimedia/)
+      expect(a.licence, label).not.toMatch(/CC BY|CC0|Public domain/)
+      // both disclose provenance honestly: extracted from mockup v43, nothing more claimed
+      expect(a.notes, label).toContain('extracted from the approved mockup v43 data URI')
+      expect(a.notes, label).toContain('nothing has been invented')
+      expect(a.notes, label).toContain('NOT a verified origin')
+      expect(a.sourceUrl, label).toMatch(/^https:\/\//)
+    }
+    // every entry is traced back to the same approved mockup v43
+    for (const a of manifest.assets) {
+      expect(a.mockupSha256, a.key)
+        .toBe('5a903e2ef7bc0a414e887c37e03447c59f69907eba2c05af911025d78922fa32')
+    }
   })
 })
