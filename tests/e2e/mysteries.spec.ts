@@ -373,11 +373,14 @@ test('mysteries v43: no base64/data-URI images in page or built assets', async (
   await page.goto('/mysteries/')
   const html = await page.content()
   expect(html).not.toContain('data:image/')
-  const cssHrefs = await page.locator('link[rel="stylesheet"]').evaluateAll((els) => els.map((e) => (e as HTMLLinkElement).href))
-  for (const href of cssHrefs) {
-    const res = await page.request.get(href)
-    if (res.ok()) expect(await res.text(), href).not.toContain('data:image/')
-  }
+  // CSS is inlined (build.inlineStylesheets: 'always') so Brave Shields /
+  // Cloudflare Access cannot strand the page unstyled; there must be no
+  // external stylesheet left, and the inline styles carry no data-URI images.
+  await expect(page.locator('link[rel="stylesheet"]')).toHaveCount(0)
+  const inlineCss = await page.evaluate(() =>
+    [...document.querySelectorAll('style')].map((s) => s.textContent ?? '').join('\n'))
+  expect(inlineCss.length).toBeGreaterThan(10_000)
+  expect(inlineCss).not.toContain('data:image/')
   // no data-URI images anywhere; content images are real https URLs
   // (the site chrome logo /logo-wood.svg is the pre-existing local asset)
   const srcs = await page.locator('img').evaluateAll((els) => els.map((e) => (e as HTMLImageElement).src))
