@@ -669,3 +669,188 @@
 @media (prefers-reduced-motion: reduce) {
   .mysteries-page * { transition: none !important; }
 }
+
+/* ==== MOBILE ≤640px — real phone layout (task mysteries-mobile-fix-2026-12-23).
+   Everything below is phone-scoped: at 641px+ the v43 desktop/tablet layouts are
+   byte-identical to before. Breakpoint numbers (evidence/root-causes.txt): at
+   641px the report-card inner width is 541.7px — already >= table.dl's 520px
+   min-width and >= the 472px parents row — while the hard breakage sits below it
+   (Download column clipped at <=617px, parents row overflow <=609px, children
+   rendering as couples <=560px). 640px is the repo's existing phone breakpoint.
+   New rules only — no existing rule is modified; these come last so they win at
+   equal specificity. DOM, text, names, hrefs and aria wording are untouched. */
+@media (max-width: 640px) {
+  /* ---- (1) Family tree: vertical indented tree ----
+     Couple stacked and joined by the heart (flex `order` — DOM order/text
+     unchanged), then the parents' stem elbowing into a continuous left rail that
+     feeds all six children in ONE column (Susannah … Eliza), then the son-in-law
+     as a separate captioned group below — not a 7th child, joined to no
+     daughter. Icons, v43 colours (#f5f5f7 figure, #f0f0f3 cards) and radii stay. */
+  .mysteries-page .ft-parents {
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .mysteries-page .ft-parent {
+    min-width: 0;
+    width: 100%;
+    padding: 18px 16px;
+  }
+  .mysteries-page .ft-parent + .ft-parent { order: 2; }
+  .mysteries-page .ft-heart {
+    order: 1;
+    margin: 2px 0;
+    transform: none;
+  }
+  .mysteries-page .ft-stem {
+    height: 26px;
+    margin: 10px auto 0;
+  }
+  .mysteries-page .ft-kids {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-left: 30px;
+  }
+  /* continuous rail: parents' stem (elbow above) down to the last child's tick */
+  .mysteries-page .ft-kids::before {
+    content: "";
+    position: absolute;
+    left: 8px;
+    top: 0;
+    bottom: 30px;
+    width: 2px;
+    background: #c7c7cc;
+  }
+  .mysteries-page .ft-kids::after {
+    content: "";
+    position: absolute;
+    left: 8px;
+    top: 0;
+    width: calc(50% - 7px);
+    height: 2px;
+    background: #c7c7cc;
+  }
+  .mysteries-page .ft-kid {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    text-align: left;
+  }
+  /* tick rail → card (replaces the desktop top stub, which pointed at the
+     hidden bus and dangled) */
+  .mysteries-page .ft-kid::before {
+    top: 50%;
+    left: -22px;
+    width: 22px;
+    height: 2px;
+    transform: translateY(-1px);
+  }
+  .mysteries-page .ft-kid .ft-icon {
+    width: 36px;
+    height: 36px;
+    margin-bottom: 0;
+    flex: none;
+  }
+  .mysteries-page .ft-kidname { font-size: 16.5px; }
+  /* son-in-law: separate captioned group outside the children's rail */
+  .mysteries-page .ft-inlaw {
+    margin-top: 24px;
+    text-align: left;
+  }
+  .mysteries-page .ft-inlaw > div {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .mysteries-page p.ft-inlaw-label {
+    order: -1;
+    margin: 0 0 8px;
+    font-size: 13px;
+    font-weight: 650;
+    color: #636366;
+  }
+  .mysteries-page .ft-inlaw .ft-kid {
+    display: flex;
+    min-width: 0;
+    width: 100%;
+    padding: 12px 14px;
+  }
+
+  /* ---- (2) Download table: one stacked mini-card per row ----
+     learning.css's global `table{min-width:520px}` leaked onto table.dl (no
+     min-width reset existed) and pushed the Download column outside the card at
+     phone widths — clipped by .report-block{overflow:hidden}, invisible. Reset
+     min-width and stack each row: title, labelled update date (the thead's
+     "Update Date" label carried onto the card), full-width Download button with
+     a >=44px tap target. <table>, its cells, hrefs and copy are unchanged; the
+     Categories cell stays hidden as the existing <=720px rule does. */
+  .mysteries-page table.dl {
+    min-width: 0;
+    width: 100%;
+    display: block;
+    background: transparent;
+    border-radius: 0;
+    overflow: visible;
+    margin-top: 14px;
+  }
+  .mysteries-page table.dl thead { display: none; }
+  .mysteries-page table.dl tbody { display: block; }
+  .mysteries-page table.dl tr {
+    display: block;
+    background: #f5f5f7;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: 16px;
+    padding: 14px 16px 16px;
+    margin-top: 10px;
+  }
+  .mysteries-page table.dl td {
+    display: block;
+    border: 0;
+    padding: 0;
+  }
+  .mysteries-page table.dl td:first-child {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .mysteries-page table.dl td:nth-child(3) {
+    font-size: 14px;
+    color: #636366;
+    margin-bottom: 12px;
+  }
+  .mysteries-page table.dl td:nth-child(3)::before {
+    content: "Update Date";
+    display: block;
+    font-size: 11.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #636366;
+    margin-bottom: 2px;
+  }
+  .mysteries-page .dl-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 11px 18px;
+    font-size: 15.5px;
+    text-align: center;
+  }
+
+  /* ---- (3) Bottom spacing: the page ends cleanly at the footer ----
+     The 390px stack was 22px last-card margin + 14px credit top margin + ~38px
+     credit + 56px .m-reports bottom padding + 56px footer top padding, plus 36px
+     of footer padding under the copyright (evidence/root-causes.txt). Tighten
+     those paddings/whitespace only — the footer's colours, columns, links and
+     typography are untouched (page-scoped: mysteries.css is loaded only by the
+     Mysteries page). */
+  .mysteries-page .m-reports { padding-bottom: 16px; }
+  .mysteries-page p.m-credit { margin: 10px 0 0; }
+  footer { padding-top: 24px; padding-bottom: 18px; }
+}
