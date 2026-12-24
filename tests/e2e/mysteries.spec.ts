@@ -4,18 +4,21 @@ import { readFileSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-// The 7 approved mockup images extracted into r2-assets/astro-public/mysteries/
+// The 9 approved mockup images extracted into r2-assets/astro-public/mysteries/
 // await r2-upload.yml on the merge to main, so their future R2 URLs 404 on the
 // live CDN until then. Fulfil those URLs from the exact committed binaries so
 // the page renders the real approved images (DOM srcs stay the R2 URLs).
+// The hero (astro-public/home/) is a live CDN URL and is NOT intercepted.
 const MYSTERIES_R2 = 'https://public-media.essexfr.org/media/astro-public/mysteries/'
 const LOCAL_MYSTERIES_IMAGES = new Set([
   'greensted-st-andrew-church.webp',
+  'thorndon-hall-ring-project.webp',
   'wm-wood-portrait.webp',
   'census-1851-heybridge.webp',
   'millar-family-group.webp',
   'mountnessing-st-giles.webp',
   'buttsbury-st-mary-church.webp',
+  'wives-victorian-walking-dress.webp',
   'hutton-all-saints-church.webp',
 ])
 
@@ -219,13 +222,22 @@ test('mysteries v43: parish cards are whole-card links with glass eyebrow and cr
   await expect
     .poll(() => greensted.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0))
     .toBe(true)
-  // Thorndon card reuses an existing repo asset and it loads
+  // Ring Project card carries the exact approved mockup photograph for this
+  // card — NOT the Neale engraving previously reused from Learning — and it loads
+  const ring = cards.nth(1).locator('img')
+  await expect(ring).toHaveAttribute(
+    'src', 'https://public-media.essexfr.org/media/astro-public/mysteries/thorndon-hall-ring-project.webp')
+  await expect(ring).toHaveAttribute(
+    'alt', 'Thorndon Hall, the Palladian seat of Lord Petre, seen across its park in Ingrave, Essex')
+  expect(await ring.getAttribute('src')).not.toContain('petre-thorndon-hall-720')
+  // mockup v43 states no credit for this image — no title/credit invented
+  expect(await ring.getAttribute('title')).toBeNull()
   await expect
-    .poll(() => cards.nth(1).locator('img').evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0))
+    .poll(() => ring.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0))
     .toBe(true)
 })
 
-test('mysteries v43: every image renders a real bitmap (mockup assets + live hero/Thorndon)', async ({ page }) => {
+test('mysteries v43: every image renders a real bitmap (9 mockup assets + live hero)', async ({ page }) => {
   await page.goto('/mysteries/')
   // scroll the full page so lazy images load
   await page.evaluate(async () => {
@@ -239,13 +251,16 @@ test('mysteries v43: every image renders a real bitmap (mockup assets + live her
   expect(srcs).toEqual([
     'https://public-media.essexfr.org/media/astro-public/home/mysteries-hero.webp',
     'https://public-media.essexfr.org/media/astro-public/mysteries/greensted-st-andrew-church.webp',
-    'https://public-media.essexfr.org/media/astro-public/learning/petre-thorndon-hall-720.webp',
+    'https://public-media.essexfr.org/media/astro-public/mysteries/thorndon-hall-ring-project.webp',
     'https://public-media.essexfr.org/media/astro-public/mysteries/wm-wood-portrait.webp',
     'https://public-media.essexfr.org/media/astro-public/mysteries/census-1851-heybridge.webp',
     'https://public-media.essexfr.org/media/astro-public/mysteries/millar-family-group.webp',
     'https://public-media.essexfr.org/media/astro-public/mysteries/buttsbury-st-mary-church.webp',
+    'https://public-media.essexfr.org/media/astro-public/mysteries/wives-victorian-walking-dress.webp',
     'https://public-media.essexfr.org/media/astro-public/mysteries/hutton-all-saints-church.webp',
   ])
+  // the Ring Project card is its own approved asset, never the Learning engraving
+  expect(srcs.join('\n')).not.toContain('petre-thorndon-hall-720')
   // every image on the page decodes (content + site chrome logo)
   const states = await page.locator('img').evaluateAll((els) =>
     els.map((e) => {
@@ -253,8 +268,23 @@ test('mysteries v43: every image renders a real bitmap (mockup assets + live her
       return { src: i.src, ok: i.complete && i.naturalWidth > 0 }
     }))
   for (const s of states) expect(s.ok, `${s.src} should decode`).toBe(true)
-  // Wives stays the single flagged honest frame (no licence in mockup v43)
-  await expect(page.locator('#wives .fig-frame img')).toHaveCount(0)
+  // no flagged/empty frame remains: every figure frame holds a real <img>
+  expect(await page.locator('.mysteries-page .fig-frame').count()).toBe(6)
+  const emptyFrames = await page.locator('.mysteries-page .fig-frame').evaluateAll(
+    (els) => els.filter((e) => e.querySelector('img') === null).length)
+  expect(emptyFrames).toBe(0)
+  // Wives shows the approved mockup fashion plate and decodes
+  const wivesImg = page.locator('#wives .fig-frame img')
+  await expect(wivesImg).toHaveCount(1)
+  await expect(wivesImg).toHaveAttribute(
+    'src', 'https://public-media.essexfr.org/media/astro-public/mysteries/wives-victorian-walking-dress.webp')
+  await expect(wivesImg).toHaveAttribute('alt', 'Engraving of two women in Victorian walking dress')
+  // mockup v43's exact crop hint is preserved verbatim
+  await expect(wivesImg).toHaveAttribute('style', /object-position:\s*center 14%/)
+  await expect
+    .poll(() => wivesImg.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0))
+    .toBe(true)
+  // Wives keeps its exact mockup popover text — no licence invented
   await expect(page.locator('#wives .fig-details-source')).toHaveText('Source: to be verified')
   await expect(page.locator('#wives .fig-details-context'))
     .toHaveText('Period fashion plate. A verified public-domain scan will replace this at implementation.')

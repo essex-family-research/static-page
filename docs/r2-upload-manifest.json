@@ -13,6 +13,17 @@
       "mockupSha256": "5a903e2ef7bc0a414e887c37e03447c59f69907eba2c05af911025d78922fa32"
     },
     {
+      "localPath": "r2-assets/astro-public/mysteries/thorndon-hall-ring-project.webp",
+      "key": "astro-public/mysteries/thorndon-hall-ring-project.webp",
+      "sha256": "8f1059360738755dd4afee13db83e61aaadc7931a5316d5b7bf382fb9c42d450",
+      "bytes": 158730,
+      "sourceUrl": "https://woodsurnameofessex.com/",
+      "licence": "Not stated in approved mockup v43 (no credit or licence stated for this image)",
+      "attribution": "No creator stated in approved mockup v43 (no individual credit stated)",
+      "notes": "Ring Project card image (the whole-card link to the Ring Project page), extracted from the approved mockup v43 data URI (task mysteries-images-fix-2026-12-23). IMPORTANT: mockup v43 gives NO credit, source or licence for this image — no origin or rights are claimed beyond what the mockup states, and nothing has been invented. sourceUrl is only the surrounding Mysteries content site root (the same fallback used for the unstated-credit Mountnessing thumbnail), NOT a verified origin for this image; no photographer, archive or file URL is known. Content is a photograph of Thorndon Hall seen across its park, matching its mockup alt text. This is NOT the Neale engraving astro-public/learning/petre-thorndon-hall-720.webp that this card previously reused from Learning.",
+      "mockupSha256": "5a903e2ef7bc0a414e887c37e03447c59f69907eba2c05af911025d78922fa32"
+    },
+    {
       "localPath": "r2-assets/astro-public/mysteries/wm-wood-portrait.webp",
       "key": "astro-public/mysteries/wm-wood-portrait.webp",
       "sha256": "825d5a489ebfaf4e1ef3d1bd929254b1fb98a7cf597fc6422cbfd50203880ba0",
@@ -65,6 +76,17 @@
       "licence": "CC BY-SA 2.0",
       "attribution": "Martin Tipper, via Geograph",
       "notes": "Extracted from approved mockup v43 data URI (In-Laws figure). Popover source line is \"Photo: Martin Tipper, CC BY-SA 2.0, via Geograph\". Mockup v43 gives no specific Geograph photo URL, so sourceUrl is the Geograph site root — no photo URL invented.",
+      "mockupSha256": "5a903e2ef7bc0a414e887c37e03447c59f69907eba2c05af911025d78922fa32"
+    },
+    {
+      "localPath": "r2-assets/astro-public/mysteries/wives-victorian-walking-dress.webp",
+      "key": "astro-public/mysteries/wives-victorian-walking-dress.webp",
+      "sha256": "a358d2b6e85221397cfbc1940bc8924bf8d3ca9f268e037a561966ef07d9f51e",
+      "bytes": 247122,
+      "sourceUrl": "https://woodsurnameofessex.com/",
+      "licence": "Not stated in approved mockup v43 (source: to be verified; no licence given)",
+      "attribution": "No creator stated in approved mockup v43 (source: to be verified)",
+      "notes": "Wives figure image, extracted from the approved mockup v43 data URI (task mysteries-images-fix-2026-12-23). IMPORTANT: mockup v43 states the source only as \"Source: to be verified\" and names no creator and no licence — no origin or rights are claimed beyond what the mockup states, and nothing has been invented. sourceUrl is only the surrounding Mysteries content site root (the same fallback used for the unstated-credit Mountnessing thumbnail), NOT a verified origin for this image. Mockup v43's own figure description says a verified public-domain scan is intended to replace this plate; this file is the exact image Michael approved in mockup v43.",
       "mockupSha256": "5a903e2ef7bc0a414e887c37e03447c59f69907eba2c05af911025d78922fa32"
     },
     {

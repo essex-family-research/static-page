@@ -18,15 +18,18 @@ import {
 
 // Shared ArticleFigure for every figure popover (Michael's rule: one figure
 // component). Mockup v43 popover lines are kept verbatim: the exact line is
-// split into prefix + label ("Source: …" / "Photo: …"). All figures carry the
-// exact approved mockup assets (r2-assets/astro-public/mysteries/, future R2
-// URLs that 404 until r2-upload.yml runs on the merge to main). The Wives
-// figure alone renders as the honest flagged frame — mockup v43 states no
-// licence/rights for its fashion plate ("Source: to be verified").
+// split into prefix + label ("Source: …" / "Photo: …"). All nine figures carry
+// the exact approved mockup assets (r2-assets/astro-public/mysteries/, future
+// R2 URLs that 404 until r2-upload.yml runs on the merge to main) — including
+// the Wives fashion plate and the Ring Project card photograph. Where mockup
+// v43 states no licence/credit for an image (Wives: "Source: to be verified";
+// Ring Project card: none at all) the popover text is left verbatim and
+// docs/r2-upload-manifest.json records the gap honestly instead of inventing a
+// credit.
 const toCatalogImage = (f: FigureDef): CatalogImage => {
   const i = f.source.indexOf(': ')
   return {
-    src: f.src ?? '',
+    src: f.src,
     alt: f.alt,
     title: f.title,
     context: f.desc || undefined,
