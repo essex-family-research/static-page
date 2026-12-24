@@ -4,9 +4,9 @@
 // Images are the EXACT approved mockup v43 assets, extracted from its base64
 // data URIs into r2-assets/astro-public/mysteries/ (see
 // docs/r2-upload-manifest.json for sha256/bytes/licence/attribution per file).
-// Their `src` values are the future R2 URLs under media/astro-public/mysteries/
-// — these return 404 on the live CDN until .github/workflows/r2-upload.yml
-// runs on the merge to main (agents make no direct R2 writes). All nine
+// Their `src` values are same-origin /media/astro-public/... URLs, proxied
+// by worker.mjs to R2 public-media.essexfr.org (agents make no direct R2
+// writes). All nine
 // approved images are shown, including the Wives fashion plate and the Ring
 // Project card photograph (task mysteries-images-fix-2026-12-23): where the
 // mockup states no licence/credit — Wives ("Source: to be verified") and the
@@ -38,21 +38,21 @@ export interface FigureDef {
   objectPosition?: string
 }
 
-export const HERO_IMAGE = 'https://public-media.essexfr.org/media/astro-public/home/mysteries-hero.webp'
+export const HERO_IMAGE = '/media/astro-public/home/mysteries-hero.webp'
 
 // Approved mockup v43 images extracted from its base64 data URIs (exact
 // assets, nothing substituted). Committed under r2-assets/astro-public/
-// mysteries/ with manifest entries in docs/r2-upload-manifest.json; these
-// future R2 URLs 404 until r2-upload.yml runs on the merge to main.
-export const GREENSTED_IMAGE = 'https://public-media.essexfr.org/media/astro-public/mysteries/greensted-st-andrew-church.webp'
-export const RING_PROJECT_IMAGE = 'https://public-media.essexfr.org/media/astro-public/mysteries/thorndon-hall-ring-project.webp'
-export const WM_WOOD_IMAGE = 'https://public-media.essexfr.org/media/astro-public/mysteries/wm-wood-portrait.webp'
-export const CENSUS_1851_IMAGE = 'https://public-media.essexfr.org/media/astro-public/mysteries/census-1851-heybridge.webp'
-export const MILLAR_FAMILY_IMAGE = 'https://public-media.essexfr.org/media/astro-public/mysteries/millar-family-group.webp'
-export const MOUNTNESSING_IMAGE = 'https://public-media.essexfr.org/media/astro-public/mysteries/mountnessing-st-giles.webp'
-export const BUTTSBURY_IMAGE = 'https://public-media.essexfr.org/media/astro-public/mysteries/buttsbury-st-mary-church.webp'
-export const WIVES_IMAGE = 'https://public-media.essexfr.org/media/astro-public/mysteries/wives-victorian-walking-dress.webp'
-export const HUTTON_IMAGE = 'https://public-media.essexfr.org/media/astro-public/mysteries/hutton-all-saints-church.webp'
+// mysteries/ with manifest entries in docs/r2-upload-manifest.json; the
+// same-origin /media/astro-public/... URLs are proxied by worker.mjs to R2.
+export const GREENSTED_IMAGE = '/media/astro-public/mysteries/greensted-st-andrew-church.webp'
+export const RING_PROJECT_IMAGE = '/media/astro-public/mysteries/thorndon-hall-ring-project.webp'
+export const WM_WOOD_IMAGE = '/media/astro-public/mysteries/wm-wood-portrait.webp'
+export const CENSUS_1851_IMAGE = '/media/astro-public/mysteries/census-1851-heybridge.webp'
+export const MILLAR_FAMILY_IMAGE = '/media/astro-public/mysteries/millar-family-group.webp'
+export const MOUNTNESSING_IMAGE = '/media/astro-public/mysteries/mountnessing-st-giles.webp'
+export const BUTTSBURY_IMAGE = '/media/astro-public/mysteries/buttsbury-st-mary-church.webp'
+export const WIVES_IMAGE = '/media/astro-public/mysteries/wives-victorian-walking-dress.webp'
+export const HUTTON_IMAGE = '/media/astro-public/mysteries/hutton-all-saints-church.webp'
 
 export const heroTitle = 'Mysteries'
 

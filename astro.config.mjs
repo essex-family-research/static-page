@@ -15,5 +15,20 @@ export default defineConfig({
   // already-authenticated document, so there is no stylesheet
   // request left to block or redirect.
   build: { inlineStylesheets: 'always' },
-  vite: { plugins: [tailwindcss()] },
+  // Dev/preview parity with the Worker's same-origin media proxy: forward
+  // /media/astro-public to R2 (public-media.essexfr.org) so local runs load
+  // images the same same-origin way the preview does.
+  vite: {
+    plugins: [tailwindcss()],
+    server: {
+      proxy: {
+        '/media/astro-public': { target: 'https://public-media.essexfr.org', changeOrigin: true },
+      },
+    },
+    preview: {
+      proxy: {
+        '/media/astro-public': { target: 'https://public-media.essexfr.org', changeOrigin: true },
+      },
+    },
+  },
 })

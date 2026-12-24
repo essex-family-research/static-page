@@ -719,7 +719,7 @@ test('every R2 term-popover thumbnail actually loads (no broken "?" box)', async
     await page.goto(`/learning/${slug}/`)
     for (const src of await page.locator('[data-pop-img]').evaluateAll(
       (els) => els.map((e) => e.getAttribute('data-pop-img')!))) {
-      if (src.includes('public-media.essexfr.org')) srcs.add(src)
+      if (src.startsWith('/media/')) srcs.add(src)
     }
   }
   expect(srcs.size).toBeGreaterThan(20)
