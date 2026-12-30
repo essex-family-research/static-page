@@ -41,10 +41,10 @@ test('article renders body, figures, references and OG tags', async ({ page }) =
   ).toBe(true)
 })
 
-test('acts of parliament page is flagged and sourced', async ({ page }) => {
+test('acts of parliament page renders portraits without the editorial note', async ({ page }) => {
   await page.goto('/learning/acts-of-parliament/')
   await expect(page.locator('h1')).toContainText('Acts of Parliament')
-  await expect(page.locator('.source-note')).toContainText('Payload CMS')
+  await expect(page.locator('.source-note')).toHaveCount(0)
   await expect(page.locator('.fig-pair img')).toHaveCount(4)
 })
 
