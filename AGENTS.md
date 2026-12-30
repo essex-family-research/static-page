@@ -91,5 +91,6 @@ widening the `format` / `format:check` globs.
 
 - Visual/UX rules: `openspec/design-system.md` (see "Coding standards").
 - Change proposals and plans: `openspec/changes/`.
+- CSS architecture audit and proposed refactor changes: `docs/css-architecture-audit.md`.
 - Follow OpenSpec changes for CSS refactors instead of mixing them with
   formatting or functional fixes.
