@@ -144,6 +144,30 @@ off-system styles.
   keep their page rules in `src/styles/learning.css`. Unit tests in
   `tests/unit/components.test.ts` enforce the consolidation.
 
+## Coding standards (2026-12-30, mandatory for every human and AI agent)
+- Source code MUST be human-readable: one CSS declaration per line, normal
+  indentation and spacing. Production minification is done by Vite/Astro at
+  build time — never commit minified or one-line CSS/JS.
+- Prettier owns formatting (`.prettierrc.json`: 2 spaces, printWidth 100,
+  singleQuote true, no semicolons, `prettier-plugin-astro`); Stylelint owns CSS
+  correctness/conventions (`stylelint.config.mjs` extends
+  `stylelint-config-standard`). Only the three Prettier-conflicting blank-line
+  rules are disabled; never disable other Stylelint rules to pass.
+- Zed uses Prettier for CSS and other supported languages via
+  `.zed/settings.json` (format on save). CSS MUST use `"formatter": "prettier"`,
+  never the CSS language server formatter.
+- Formatting-only changes MUST be separate commits and MUST NOT reorder
+  selectors/declarations or change cascade, specificity or breakpoints.
+- `pnpm format`, `pnpm format:check` and `pnpm lint:css` are required; CI runs
+  `format:check` and `lint:css` alongside typecheck, unit tests and build. Never
+  bypass or weaken a quality gate.
+- Existing Stylelint findings are tracked in `stylelint-suppressions.json`
+  (report and per-rule plan in `docs/stylelint-baseline.md`). Never add new
+  findings to that baseline; fix them or open a separate OpenSpec change. Do not
+  auto-fix findings that can change rendering without before/after Playwright
+  visual QA.
+- `AGENTS.md` is the shared coding-standard contract for AI agents.
+
 ## QA gate
 - Self-review rendered pages (desktop, tablet, mobile) for balance,
   proportion and readability like a professional designer before
