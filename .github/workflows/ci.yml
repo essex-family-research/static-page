@@ -38,6 +38,12 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Formatting check
+        run: pnpm format:check
+
+      - name: CSS lint
+        run: pnpm lint:css
+
       - name: Typecheck
         run: pnpm typecheck
 
