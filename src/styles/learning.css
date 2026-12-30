@@ -172,7 +172,7 @@ sup.cite a{text-decoration:none}
 .article-column{max-width:none;margin:0;padding:0}
 .article-body,.references-section .article-column{max-width:752px}
 .article-head{background:linear-gradient(180deg,#fff 0%,#fdf8f4 70%,#fbf1ec 100%);padding:var(--shell-top) 0 38px;text-align:center}
-.article-head .fig{text-align:left}
+.article-head .fig{max-width:640px;margin:20px auto;text-align:left}
 .article-section{padding:20px 0;text-align:left}
 .article-section.related{padding:56px 0 0}
 .article-section.band-white{background:#fff}
