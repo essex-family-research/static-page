@@ -1,0 +1,45 @@
+{
+  "format_on_save": "on",
+  "prettier": {
+    "allowed": true
+  },
+  "languages": {
+    "CSS": {
+      "formatter": "prettier"
+    },
+    "SCSS": {
+      "formatter": "prettier"
+    },
+    "Less": {
+      "formatter": "prettier"
+    },
+    "Astro": {
+      "formatter": "prettier",
+      "prettier": {
+        "allowed": true,
+        "plugins": ["prettier-plugin-astro"]
+      }
+    },
+    "JSON": {
+      "formatter": "prettier"
+    },
+    "JSONC": {
+      "formatter": "prettier"
+    },
+    "Markdown": {
+      "formatter": "prettier"
+    },
+    "TypeScript": {
+      "formatter": "prettier"
+    },
+    "JavaScript": {
+      "formatter": "prettier"
+    },
+    "TSX": {
+      "formatter": "prettier"
+    },
+    "JSX": {
+      "formatter": "prettier"
+    }
+  }
+}

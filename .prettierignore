@@ -1,0 +1,19 @@
+# Dependencies and build output
+node_modules/
+dist/
+.astro/
+.cloudflare/
+.wrangler/
+test-results/
+playwright-report/
+
+# Lockfile is managed by pnpm
+pnpm-lock.yaml
+
+# Generated content/manifests (written by scripts with their own formatting)
+docs/content-manifest.json
+docs/r2-upload-manifest.json
+docs/wave0/
+src/data/learning/articles.json
+src/data/learning/context-links.json
+src/data/mysteries.json
