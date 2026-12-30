@@ -12,11 +12,17 @@
   --body: #333336;
 }
 
-/* ---- Layout: .wrap 1120px, 24px horizontal padding, full-wrap paragraphs ---- */
+/* ---- Layout: shared v11 shell standard (1280px / 22px, 16px <=760px) ----
+   Visible page edges (breadcrumb, titles, charts, cards, tables, figures)
+   all align to the same container as Home/Learning (content edge 102px at
+   1440px viewports). ---- */
 .mysteries-page .wrap {
-  max-width: 1120px;
+  max-width: var(--shell-max);
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 var(--shell-pad);
+}
+@media (max-width: 760px) {
+  .mysteries-page .wrap { padding-inline: var(--shell-pad-sm); }
 }
 
 /* ---- Sections: five flat backgrounds, boundary by colour only, no borders ---- */
@@ -27,11 +33,13 @@
 @media (max-width: 760px) {
   .mysteries-page .m-sec { padding: clamp(56px, 10vw, 80px) 0; }
 }
-.mysteries-page .m-hero { background: #fbfbfd; padding-top: 26px; }
+.mysteries-page .m-hero { background: #fbfbfd; padding-top: var(--shell-top); }
 .mysteries-page .m-districts { background: #e9ebef; }
 .mysteries-page .m-parish { background: #f4f0e9; }
 .mysteries-page .m-reference { background: #e8e3df; }
 .mysteries-page .m-reports { background: #f0f1f3; }
+/* shell bottom: last band meets the footer at 22px (16px <=760px) */
+.mysteries-page > .m-sec:last-child { padding-bottom: 0; }
 
 /* ---- Typography ---- */
 .mysteries-page h1 {

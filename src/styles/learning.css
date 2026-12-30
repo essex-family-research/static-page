@@ -5,13 +5,13 @@
    live in global.css — see openspec/design-system.md. */
 /* --- Learning + Mysteries (same design language as the homepage mockup) --- */
 section.alt{background:#f5f5f7}
-.page-hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#fff 0%,#fdf8f4 70%,#fbf1ec 100%);border-top:0;padding-top:78px;padding-bottom:72px}
+.page-hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#fff 0%,#fdf8f4 70%,#fbf1ec 100%);border-top:0;padding-top:var(--shell-top);padding-bottom:72px}
 .page-hero:before{content:"";position:absolute;width:720px;height:720px;border-radius:50%;background:radial-gradient(circle,rgba(139,7,28,.14),transparent 65%);top:-340px;right:-180px;pointer-events:none}
 .page-hero>*{position:relative;z-index:1}
 .kicker a{color:inherit;text-decoration:none}
 .kicker a:hover{text-decoration:underline}
 .learning-section .learn-cards,.related .learn-cards{margin-top:44px}
-.learn-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1080px;margin:0 auto;text-align:left}
+.learn-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0;text-align:left}
 .learn-card{background:#fff;border:1px solid rgba(29,29,31,.08);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .4s,box-shadow .4s}
 .learn-card:hover{transform:translateY(-5px);box-shadow:0 18px 38px rgba(60,30,20,.12)}
 .learn-card-img{display:block;aspect-ratio:16/10;overflow:hidden;background:var(--tile)}
@@ -28,8 +28,8 @@ section.alt{background:#f5f5f7}
 .learn-card .views{margin-top:auto;padding-top:14px;font-size:13px;color:#424245}
 
 /* Article */
-.article{max-width:820px;margin:0 auto;padding:0 24px 90px}
-.article-head{text-align:center;padding:72px 0 8px}
+.article{max-width:var(--shell-max);margin:0 auto;padding:0 var(--shell-pad)}
+.article-head{text-align:center;padding:var(--shell-top) 0 8px}
 .article-head h1{font-size:clamp(32px,6vw,58px)}
 .article-meta{color:var(--gray);font-size:14px;margin-top:18px}
 .source-note{background:#fdf6f2;border:1px solid rgba(139,7,28,.25);border-radius:14px;padding:16px 20px;font-size:14.5px;line-height:1.6;color:#5b2330;margin:28px 0}
@@ -55,7 +55,7 @@ sup.cite a{text-decoration:none}
 .fig-pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0}
 .fig-pair .fig{margin:0}
 .fig-pair .fig-frame img{aspect-ratio:4/5;object-fit:cover}
-.wide-pair{max-width:1080px;margin:44px auto 0;text-align:left}
+.wide-pair{max-width:none;margin:44px 0 0;text-align:left}
 .wide-pair img{aspect-ratio:16/10}
 /* Lightbox + sr-only: shared ArticleFigure behaviour styles moved to
    global.css (component consolidation). */
@@ -97,7 +97,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .stat-line{margin-top:26px;font-size:17px;color:var(--gray)}
 .stat-line strong{color:var(--red);font-size:26px}
 .quote-band{background:#fdf6f2}
-.quote-band blockquote{font-size:clamp(21px,3.4vw,30px);line-height:1.45;font-weight:600;letter-spacing:-.01em;max-width:820px;margin:0 auto 26px;color:#2a1218}
+.quote-band blockquote{font-size:clamp(21px,3.4vw,30px);line-height:1.45;font-weight:600;letter-spacing:-.01em;max-width:820px;margin:0 0 26px;color:#2a1218}
 .split-section{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center;text-align:left;max-width:1180px;margin:0 auto}
 .split-section h2{text-align:left}
 .body-copy{font-size:16.5px;line-height:1.7;color:#333338}
@@ -133,12 +133,12 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
   .split-section h2{font-size:clamp(26px,5vw,40px)}
 }
 @media(max-width:760px){
-  .page-hero{padding:52px 20px 56px}
+  .page-hero{padding:var(--shell-top) 0 56px}
   .learn-cards,.case-list{grid-template-columns:1fr}
   .case-wide{flex-direction:column}
   .case-wide img{width:100%;aspect-ratio:16/9}
-  .article{padding:0 20px 64px}
-  .article-head{padding:48px 0 4px}
+  .article{padding:0 var(--shell-pad-sm)}
+  .article-head{padding:var(--shell-top) 0 4px}
   .article-head h1{font-size:clamp(29px,8.4vw,36px);line-height:1.14}
   .article-body{font-size:16.5px}
   .article-body p.lede{font-size:18px}
@@ -163,12 +163,18 @@ sup.cite a{text-decoration:none}
 @media(max-width:760px){.bio-fig{width:100%}}
 
 /* --- Readability audit + design-system pass --- */
-.article{max-width:none;margin:0;padding:0}
-.article-column{max-width:800px;margin:0 auto;padding:0 24px}
-.article-head{background:linear-gradient(180deg,#fff 0%,#fdf8f4 70%,#fbf1ec 100%);padding:30px 0 38px;text-align:center}
+/* Article columns keep the shared container's LEFT edge (Michael's
+   side-margin standard 2026-12-30): the header column (breadcrumb/title/
+   hero/toc) spans the full 1280/22 container, while prose — body and the
+   references end-matter — uses the pre-v11 752px measure LEFT-aligned to
+   that same edge, so floated figures still wrap the text column exactly as
+   before. Related cards and the section bands span the container. */
+.article-column{max-width:none;margin:0;padding:0}
+.article-body,.references-section .article-column{max-width:752px}
+.article-head{background:linear-gradient(180deg,#fff 0%,#fdf8f4 70%,#fbf1ec 100%);padding:var(--shell-top) 0 38px;text-align:center}
 .article-head .fig{text-align:left}
 .article-section{padding:20px 0;text-align:left}
-.article-section.related{padding:56px 0}
+.article-section.related{padding:56px 0 0}
 .article-section.band-white{background:#fff}
 .article-section.band-alt{background:var(--tile)}
 .article-section .article-h2:first-child{margin-top:0}
@@ -230,16 +236,17 @@ sup.cite a:hover{color:#5c1218}
 .related.after-references{margin-top:0;border-top:0;padding-top:clamp(32px,3.6vw,48px)}
 @media(max-width:760px){.references-title{font-size:26px}}
 /* Related articles slideshow: 3 visible, auto-rotate, pause on hover/tap */
-.related-inner{max-width:1080px;margin:0 auto;padding:0 24px;text-align:center}
+.related-inner{max-width:none;margin:0;padding:0;text-align:center}
 .related-slideshow{overflow:hidden;margin-top:44px}
 .related-track{display:flex;gap:16px;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
 .related-card{flex:0 0 calc((100% - 32px)/3);text-align:left}
 @media(prefers-reduced-motion:reduce){.related-track{transition:none}}
 @media(max-width:1100px){.related-card{flex-basis:calc((100% - 16px)/2)}}
 @media(max-width:760px){
-  .article-column{padding:0 20px}
+  .article-column{padding:0}
+  .article{padding-inline:var(--shell-pad-sm)}
   .article-body{font-size:17.5px}
-  .article-head{padding-top:22px}
+  .article-head{padding-top:var(--shell-top)}
   /* Mobile related: horizontal rows, small circular thumbnail before title */
   .related-track{flex-direction:column;transform:none!important}
   .related-card{display:none;flex:none;flex-direction:row;align-items:center;gap:14px;padding:14px 16px}

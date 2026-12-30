@@ -14,9 +14,11 @@ test('learning index lists 21 articles across 3 sections', async ({ page }) => {
   await expect(page.locator('a[href="/learning/acts-of-parliament/"]').first()).toBeAttached()
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/)
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://essexfr.org/learning/')
-  // menubar Learning/Mysteries are internal now
-  await expect(page.locator('nav.site-nav a[href="/learning/"]')).toBeAttached()
-  await expect(page.locator('nav.site-nav a[href="/mysteries/"]')).toBeAttached()
+  // menubar Learning/Mysteries are internal now (v11: Mysteries is a
+  // dropdown trigger whose panel carries the /mysteries/ link)
+  await expect(page.locator('header.site-header nav a[href="/learning/"]')).toBeAttached()
+  await expect(page.locator('header.site-header nav button[data-menu="mysteries"]')).toBeAttached()
+  await expect(page.locator('header.site-header a[href="/mysteries/"]').first()).toBeAttached()
 })
 
 test('article renders body, figures, references and OG tags', async ({ page }) => {
