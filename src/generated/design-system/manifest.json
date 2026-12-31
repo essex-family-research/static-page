@@ -3,82 +3,82 @@
     {
       "bytes": 1356,
       "path": "adapters/astro.mjs",
-      "sha256": "aa902cd2aaed189f1fa769e4da38a1404efbbe1681c97b5b6a4fc5c08bf2f058"
+      "sha256": "3e8a6bbdb3b2652e59b550e71027f195ccfa9f8c2dd556e9de6379fadc92cb85"
     },
     {
       "bytes": 1361,
       "path": "adapters/worker.mjs",
-      "sha256": "d331c8f641d89f6f540d7bd313eab9d3508b80c129d2631d878facb66f9e5535"
+      "sha256": "38bf70a1e62427b3e69f99bf7b2052c7c422a495807b823fed388614a9b84fef"
     },
     {
       "bytes": 20066,
       "path": "check-design-system.mjs",
-      "sha256": "f0b604e12a563cb2fa3b95d4c23e296a60543f8018d2b374d8d6d9103c9e8dcc"
+      "sha256": "17b00253742e360e9df08906803bbed74c242087f517e881834cea54a483ab6d"
     },
     {
       "bytes": 4244,
       "path": "editorial.css",
-      "sha256": "1b69580e23ed5e47f42ce9a43e53c03282778c73039a840598e577ad052d182b"
+      "sha256": "eec03273176ff91d57da07168db6966e8ad029fefb67aeff999c0b51937e961a"
     },
     {
       "bytes": 1158,
       "path": "engineering-standards.manifest.json",
-      "sha256": "0c1f1aadcb5da0797b3d33d2fbeac37348387a74510549c74b92eaf826c857a3"
+      "sha256": "fb15b94f48d3c36e96f241cebd7201eec7e71d243343698d8ae3483593eee007"
     },
     {
       "bytes": 11705,
       "path": "engineering-standards.md",
-      "sha256": "8de6711984346907c97c2bcb94815022a585e8b009e543488a2280cdc39d9793"
+      "sha256": "74a3df8af57d9291f21e7c5701944d2853b7574532e0e6245cbcaa12d7c28c5e"
     },
     {
       "bytes": 3034,
       "path": "footer.css",
-      "sha256": "8f0428c782bab83762c4700e8dc85ae06b1e2978028b5eafb3dae5fb79b8cef0"
+      "sha256": "312c7f794fd56c57b0538e5e68b9f358ce8ae9cd26179dfdb029993004a7aa41"
     },
     {
       "bytes": 11827,
       "path": "footer.mjs",
-      "sha256": "c16c0e228a260a66d29b5f39ab2f8f840aea1a00d20d6a838553b0e915fd5d62"
+      "sha256": "c9c66e45e5e2e52d1c99217471dfd43a6eee791634a96e9228ef64b2d0309b8a"
     },
     {
-      "bytes": 2933,
+      "bytes": 3328,
       "path": "icons.json",
-      "sha256": "26d625e75c7520213bd89dacf30f1f0cc32742d340688f57f9c6ce2df671eb1b"
+      "sha256": "169ddc28480d3eca4be1b580365bbe42a6adcc68af3fc89d655e0b1eaef7be93"
     },
     {
       "bytes": 9848,
       "path": "icons.mjs",
-      "sha256": "8ce383e9957394869fa88ff0c94bf6792575266cde3042360f1cf942b95e8c30"
+      "sha256": "e6a76fe6a1c8ab735009c1f8d5d6d8e50a6bc165c1f6cd5598a71a7be4868ff5"
     },
     {
       "bytes": 5314,
       "path": "menubar-behaviour.mjs",
-      "sha256": "f3c568564cd1b7fc5c57d7b2389073e3927b30519f6016720d9df2de4b8e7d81"
+      "sha256": "05954e755b67f648609660f5a5082c3e4e2252fb4bc1e3fb72f26b14a11530bc"
     },
     {
       "bytes": 7176,
       "path": "menubar.css",
-      "sha256": "bb6de9c63eddd09a4105528f9caf0841821af50ed8116cbc64d3fbc5a4c62b2b"
+      "sha256": "7444991407184631eeac36fa005f01f526e81318fd7ee9b65255c911a165531d"
     },
     {
-      "bytes": 27585,
+      "bytes": 27686,
       "path": "menubar.mjs",
-      "sha256": "76fc2a574abbb9f7b1ac9fdbcb32ee7127854e1a0c40d950569ab518763f54c1"
+      "sha256": "298881762ac088a346ea7bf69da6bd86d3d30fc1fb3e9ab4bca74a177ad73cd7"
     },
     {
-      "bytes": 6514,
+      "bytes": 6943,
       "path": "navigation.json",
-      "sha256": "80fd9bdf584030bf15398db71b5c91b4814947698240d7332c770a858dced636"
+      "sha256": "5501c4f244982dd80ba8a18dc6d72c2254ac634162341181f4eacfc72add28e2"
     },
     {
       "bytes": 3120,
       "path": "tokens.css",
-      "sha256": "7589eaa7bf829ee20322e5f188aa3a8f2475926a2d8927534851c868152541f8"
+      "sha256": "8b05a8a92ff0f91cc23c9d320b49fbe54b5bb2456312bd9ebd4d8b3e3da578c9"
     },
     {
-      "bytes": 10785,
+      "bytes": 11180,
       "path": "tokens.json",
-      "sha256": "9d4191bea64394e84b8b52911a6db25c973120abe49fdfb1ac4ba82c3b096a8b"
+      "sha256": "4b0702ac4958004eff50b22c20199efd658cb640fa1530fb537065d95723b68e"
     }
   ],
   "designSystemVersion": "1.0.0",
@@ -91,8 +91,8 @@
   "layoutContractVersion": "1.0.0",
   "package": "design-system",
   "schemaVersion": 1,
-  "sourceRef": "1.0.0+tree.d32e2bbd8466a3529b29b6ac3f8e28a30de8172da61436d155b1c8c6b94e46f4",
-  "sourceTreeSha256": "d32e2bbd8466a3529b29b6ac3f8e28a30de8172da61436d155b1c8c6b94e46f4",
+  "sourceRef": "1.0.0+tree.a84aca5f91bd8f964653c32af6755f2ac662044197bf04b805151ceb1e9b2e21",
+  "sourceTreeSha256": "a84aca5f91bd8f964653c32af6755f2ac662044197bf04b805151ceb1e9b2e21",
   "standardsVersion": "1.0.0",
   "version": "1.0.0"
 }

@@ -11,8 +11,8 @@ owner-approved verification.
 - Canonical source: https://github.com/essex-family-research/essexfr-design-system
 - Design System version: `1.0.0`
 - Engineering Standards version: `1.0.0`
-- Source reference: `1.0.0+tree.d32e2bbd8466a3529b29b6ac3f8e28a30de8172da61436d155b1c8c6b94e46f4`
-- Manifest SHA-256: `41b45998a6b4a494218cf16a197bf3abcfd25b745e44d3a4a696d9ccbc4a4855`
+- Source reference: `1.0.0+tree.a84aca5f91bd8f964653c32af6755f2ac662044197bf04b805151ceb1e9b2e21`
+- Manifest SHA-256: `0e0eedca6e288217ce1212f4b820b6b1fc3abb3bac959a206d0b54767b9776cd`
 - Lock file: `design-system.lock.json`
 - Generated artifacts: `src/generated/design-system/` (do not edit by hand)
 - Local verifier: `scripts/check-design-system.mjs` (copied from canonical source)
@@ -23,7 +23,7 @@ owner-approved verification.
 node scripts/check-design-system.mjs
 # CI trusted verification against the official manifest:
 node scripts/check-design-system.mjs \
-  --official-manifest https://raw.githubusercontent.com/essex-family-research/essexfr-design-system/c582cea31c11f645e5640ef507a19ac0890dddb0/dist/manifest.json
+  --official-manifest https://raw.githubusercontent.com/essex-family-research/essexfr-design-system/2d772dba86dac0b93a123f2c0e770260beea6d7c/dist/manifest.json
 ```
 
 CI runs the official-manifest check before the existing format, lint,
