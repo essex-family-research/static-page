@@ -3,6 +3,20 @@
 This file is the shared contract for every human and AI agent working on
 `static-page`. Follow it together with `openspec/design-system.md`.
 
+## Engineering Standards and Shared Design System pin
+
+- Canonical Engineering Standards **v1.0.0** and Shared Design System
+  **v1.0.0** are pinned in
+  [`docs/design-system-pin.md`](docs/design-system-pin.md), with generated
+  artifacts under `src/generated/design-system/`, `design-system.lock.json` and
+  `scripts/check-design-system.mjs`.
+- Run `pnpm design-system:check` before pushing. CI also verifies the pin
+  against the official release manifest. Never edit generated artifacts or the
+  lock by hand; update through the canonical `essexfr-design-system` export
+  process in a separate PR.
+- Phase 1 pins/checks only: no live page UI is switched to shared
+  Menubar/Footer or editorial CSS until owner-approved Phase 2+.
+
 ## Source code must be human-readable
 
 - Write readable source: one CSS declaration per line, normal indentation and

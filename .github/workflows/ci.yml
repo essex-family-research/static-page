@@ -38,6 +38,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Verify pinned design-system artifacts
+        run: node scripts/check-design-system.mjs --official-manifest https://raw.githubusercontent.com/essex-family-research/essexfr-design-system/b2d2907ba7089553148bb8fc3145822b63000773/dist/manifest.json
+
       - name: Formatting check
         run: pnpm format:check
 
