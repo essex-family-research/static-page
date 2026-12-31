@@ -120,6 +120,44 @@ off-system styles.
   subtitle→paragraph ~14px, responsive at all widths, no double-margin
   stacking. Line-height inside paragraphs is unchanged. Blog reuses this.
 
+- Magazine figure layout + lede (2026-12-30): Learning articles use the full
+  1280/22 shell as a magazine spread. Figures stay in their original DOM and
+  reading order (no block is relocated). Every in-body side figure sits
+  directly before the paragraph run it illustrates, aligns its top edge with
+  the paragraph's first line, and alternates sides (`fig-left`/`fig-right`):
+  the paragraph run wraps around the figure on the opposite side, the float
+  box extends to the last wrapped paragraph so every line keeps the
+  side-column measure, and the gutter is sized so the wrapped text matches
+  the prose measure (760px). A following heading always keeps at least 34px
+  clearance from an overhanging figure. Paragraphs without a figure keep the
+  reading measure (760px on the wide shell; 78% − 40px from 1000px up; full
+  752px column below 1000px). Short paragraphs (<~2 wrapped lines), tall or
+  narrow figures that cannot fit the paragraph run, and figures with no
+  following paragraph become large centred plates on the page axis (landscape
+  plates up to 620px wide; portrait/document plates height-capped at their
+  natural aspect with a legible minimum width — 360px desktop / 290px tablet,
+  and never below 26% of the container — so narrow tall documents such as the
+  1724 Dagenham plan stay inspectable).
+  Document-scale figures (>=900px source: newspaper scans, maps) are large
+  centred feature plates (up to 760px; full-layout figures up to 960px).
+  Tables, pie charts, card grids and figure pairs use a centred feature
+  width on the wide shell (960px / 880px). Figure pairs sit side by side at a
+  shared height with their natural aspect ratio (500px desktop / 380px
+  tablet; two natural-aspect columns on mobile) instead of cover-cropping.
+  Biography lists are an editorial two-column portrait grid from 1000px up;
+  below 1000px they are single-column rows with the portrait beside the name
+  and dates and the body text at full width below (portrait 112px, dates
+  nowrap), uncropped on a neutral 4:5 mat, overlay titles wrapping in full,
+  no card boxes. From 761px up side figures float beside their paragraph
+  (tablet 38%/30% portrait, wide 32% rail); at <=760px all figures stack
+  above their paragraph at 100% width with natural aspect. Portrait heroes
+  are height-capped (560px desktop / 440px mobile). `h3.article-h3` subheads
+  are bold black serif (24px max) for clear hierarchy. Lede paragraphs
+  (`p.lede`) are serif italic in ink `#1d1d1f` (neutral — no extra accent
+  colour) so readers recognise the opening summary at a glance. All figures
+  still use the shared `ArticleFigure` (overlay, Image details popover,
+  lightbox).
+
 ## Shared components (Michael: never two components that do the same function)
 - One component per function; pages compose them and must not hand-roll the
   same markup. Current inventory and reuse:
@@ -137,12 +175,46 @@ off-system styles.
     is an external link when a URL is present, optional trailing note).
     Reused by the ArticleBlocks bio image, table and pie chart sources;
     future figure credits reuse it.
+  - `src/components/ArticleToc.astro` — the floating article table of contents
+    (fixed bottom-left round black button expanding into a black popover panel
+    titled "IN THIS ARTICLE"); hover opens immediately and leaving closes after
+    a 600ms grace delay, while the open-state button swaps to an X that closes
+    it immediately. Replaces the old in-article "IN THIS ARTICLE"
+    block on Learning articles; generated from the article's heading blocks
+    (h2, plus h3 subheads when present), hidden when fewer than two headings.
+    One-time auto-preview 3s after load (3s open then close, cancelled by any
+    user interaction or significant early scroll; disabled under
+    prefers-reduced-motion). Future Blog articles reuse it unchanged.
 - Shared component styles live in `src/styles/global.css` (figure frame,
   overlay, popover, magazine float layouts, lightbox, source link) so every
   page composing them renders identically; page-level figure layouts
   (`.fig-pair`, `.table-fig`, `.pie-fig`, Mysteries `.wide-fig` / `.split-fig`)
   keep their page rules in `src/styles/learning.css`. Unit tests in
   `tests/unit/components.test.ts` enforce the consolidation.
+
+## Coding standards (2026-12-30, mandatory for every human and AI agent)
+- Source code MUST be human-readable: one CSS declaration per line, normal
+  indentation and spacing. Production minification is done by Vite/Astro at
+  build time — never commit minified or one-line CSS/JS.
+- Prettier owns formatting (`.prettierrc.json`: 2 spaces, printWidth 100,
+  singleQuote true, no semicolons, `prettier-plugin-astro`); Stylelint owns CSS
+  correctness/conventions (`stylelint.config.mjs` extends
+  `stylelint-config-standard`). Only the three Prettier-conflicting blank-line
+  rules are disabled; never disable other Stylelint rules to pass.
+- Zed uses Prettier for CSS and other supported languages via
+  `.zed/settings.json` (format on save). CSS MUST use `"formatter": "prettier"`,
+  never the CSS language server formatter.
+- Formatting-only changes MUST be separate commits and MUST NOT reorder
+  selectors/declarations or change cascade, specificity or breakpoints.
+- `pnpm format`, `pnpm format:check` and `pnpm lint:css` are required; CI runs
+  `format:check` and `lint:css` alongside typecheck, unit tests and build. Never
+  bypass or weaken a quality gate.
+- Existing Stylelint findings are tracked in `stylelint-suppressions.json`
+  (report and per-rule plan in `docs/stylelint-baseline.md`). Never add new
+  findings to that baseline; fix them or open a separate OpenSpec change. Do not
+  auto-fix findings that can change rendering without before/after Playwright
+  visual QA.
+- `AGENTS.md` is the shared coding-standard contract for AI agents.
 
 ## QA gate
 - Self-review rendered pages (desktop, tablet, mobile) for balance,

@@ -55,7 +55,7 @@ for (const a of articles) a.oldPath = `${sectionPath[a.categoryLabel]}/${a.slug}
 // the page only from material that exists in the old repo: the catalog entry
 // (catalog/index.ts), paragraphs quoted from sibling catalog articles, and
 // the portrait images in public/acts-of-parliament + public/nonconformity.
-// Nothing here is newly written history; see sourceNote on the article.
+// Nothing here is newly written history.
 const acts = {
   slug: 'acts-of-parliament',
   title: 'Acts of Parliament',
@@ -66,8 +66,6 @@ const acts = {
   order: 0,
   keywords: ['acts of parliament', 'supremacy', 'uniformity', 'reformation', 'anglican', 'essex'],
   oldPath: '/posts/acts-of-parliament',
-  sourceNote:
-    'Editorial note: the full Acts of Parliament article currently lives in the Payload CMS and could not be exported for this preview. This page is assembled only from the existing catalog entry, passages quoted from the sibling Learning articles linked below, and the portraits already in the site archive. It will be replaced by the full CMS text before cutover.',
   heroImage: {
     src: '/nonconformity/acts-of-parliament-henry-viii.webp',
     alt: 'Portrait of King Henry VIII',

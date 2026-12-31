@@ -57,9 +57,9 @@ describe('learning catalog data', () => {
     expect(json).not.toContain('](/posts/acts-of-parliament)')
     expect(json).toContain('/learning/acts-of-parliament/')
   })
-  it('acts-of-parliament is flagged as assembled from catalog material', () => {
+  it('acts-of-parliament keeps the old post path and has no editorial note', () => {
     const acts = articles.find((a) => a.slug === 'acts-of-parliament')!
-    expect(acts.sourceNote).toMatch(/Payload CMS/)
+    expect(acts.sourceNote).toBeUndefined()
     expect(acts.oldPath).toBe('/posts/acts-of-parliament')
   })
   it('Research Strategies sub-labels: Places x4, About Ancestors x2, tag + related', () => {

@@ -31,13 +31,26 @@ test('renders all sections, headings and anchors', async ({ page }) => {
     'Featured this week',
     'Researching a Wood family in Essex?',
   ]) await expect(page.getByRole('heading', { name: t })).toBeAttached()
-  await expect(page.locator('nav.site-nav')).toBeVisible()
+  // v11 menubar (single shared component): nav = Home · Collections(btn) ·
+  // Learning · Mysteries(btn) · Community; account = Sign in + Create account.
+  // At <=760px the nav row is replaced by the burger (asserted in the drawer
+  // test), so its visibility is desktop/tablet-only here.
+  const nav = page.locator('header.site-header nav[aria-label="Main"]')
+  if ((page.viewportSize()?.width ?? 1440) > 760) await expect(nav).toBeVisible()
   await expect(page.locator('footer')).toBeVisible()
-  // menubar destinations: 5 primary links + search + account (plus the brand)
-  await expect(page.locator('nav.site-nav .nav-links a')).toHaveCount(5)
-  await expect(page.locator('nav.site-nav .nav-actions a')).toHaveCount(2)
-  for (const href of ['https://essexfr.org/maps', 'https://essexfr.org/wills', '/learning/', '/mysteries/', 'https://essexfr.org/blog'])
-    await expect(page.locator(`nav.site-nav a[href="${href}"]`)).toBeAttached()
+  await expect(nav.locator('a')).toHaveCount(3)
+  await expect(nav.locator('button[data-menu]')).toHaveCount(2)
+  await expect(page.locator('header.site-header .account a')).toHaveCount(2)
+  await expect(page.locator('header.site-header .brand')).toHaveAttribute('href', '/')
+  for (const href of ['/', '/learning/', 'https://essexfr-platform-preview.wudessex.workers.dev/community'])
+    await expect(nav.locator(`a[href="${href}"]`)).toBeAttached()
+  // Maps/Wills live in the Collections dropdown (still in the DOM). Blog is
+  // not part of the approved v11 menubar (mockup has no Blog entry) — it
+  // stays reachable from the footer nav. .first(): "Parishes" intentionally
+  // reuses the Maps target as the closest real parish-browsing route.
+  for (const href of ['https://essexfr.org/maps', 'https://essexfr.org/wills'])
+    await expect(page.locator(`header.site-header #mega-collections a[href="${href}"]`).first()).toBeAttached()
+  await expect(page.locator('footer a[href="https://essexfr.org/blog"]').first()).toBeAttached()
 })
 
 test('noindex meta and canonical', async ({ page }) => {
@@ -426,16 +439,16 @@ test('mobile drawer: burger opens 7-item menu, closes via button/Escape/link', a
   await page.goto('/')
   // keep the test on the homepage: block external requests (R2 not needed here)
   await page.route((url) => url.hostname !== '127.0.0.1', (r) => r.abort())
-  const btn = page.locator('.nav-toggle')
-  const panel = page.locator('#mobile-menu')
+  const btn = page.locator('.site-header .burger')
+  const panel = page.locator('#mega-mobile')
   await expect(btn).toBeVisible()
-  await expect(btn).toHaveAttribute('aria-label', 'Open menu')
   await btn.click()
   await expect(btn).toHaveAttribute('aria-expanded', 'true')
-  await expect(btn).toHaveAttribute('aria-label', 'Close menu')
   await expect(panel).toHaveClass(/open/)
-  await expect(panel.locator('a')).toHaveCount(7)
-  for (const href of ['https://essexfr.org/maps', 'https://essexfr.org/wills', '/learning/', '/mysteries/', 'https://essexfr.org/blog', 'https://essexfr.org/search', 'https://essexfr.org/account'])
+  // Home, Collections (Maps/Wills), Learning, Mysteries (3 sublinks),
+  // Community, Sign in, Create account
+  await expect(panel.locator('a')).toHaveCount(10)
+  for (const href of ['/', 'https://essexfr.org/maps', 'https://essexfr.org/wills', '/learning/', '/mysteries/#core-parishes', '/mysteries/#ring-project', '/mysteries/', 'https://essexfr-platform-preview.wudessex.workers.dev/community', 'https://essexfr-platform-preview.wudessex.workers.dev/wall/login', 'https://essexfr-platform-preview.wudessex.workers.dev/wall/signup'])
     await expect(panel.locator(`a[href="${href}"]`)).toBeAttached()
   // Escape closes and returns focus to the toggle
   await page.keyboard.press('Escape')
@@ -446,27 +459,32 @@ test('mobile drawer: burger opens 7-item menu, closes via button/Escape/link', a
   await btn.click()
   await expect(panel).toHaveClass(/open/)
   await page.evaluate(() => {
-    const a = document.querySelector('#mobile-menu a[href="/learning/"]') as HTMLElement
+    const a = document.querySelector('#mega-mobile a[href="/learning/"]') as HTMLElement
     a.addEventListener('click', (e) => e.preventDefault())
     a.click()
   })
   await expect(panel).not.toHaveClass(/open/)
-  // desktop nav is replaced by the burger at this width
-  await expect(page.locator('.nav-links')).toBeHidden()
+  // desktop nav row is replaced by the burger at this width
+  await expect(page.locator('.site-header nav[aria-label="Main"]')).toBeHidden()
 })
 
-test('desktop: no burger, centered nav, search + account actions', async ({ page }, testInfo) => {
+test('desktop: no burger, centred nav, Sign in + Create account actions', async ({ page }, testInfo) => {
+  // UPDATED for menubar v11: the old search icon / "Account" pill are not part
+  // of the approved v11 mockup; guest account actions are Sign in + the
+  // burgundy Create account pill, and the nav is a flex row (not the old
+  // .nav-links grid). Layout order brand < nav < account is unchanged.
   test.skip(testInfo.project.name === 'mobile', 'desktop/tablet only')
   await page.goto('/')
-  await expect(page.locator('.nav-toggle')).toBeHidden()
-  await expect(page.locator('.nav-links')).toBeVisible()
-  await expect(page.locator('.btn-search')).toBeVisible()
-  await expect(page.locator('.btn-account')).toHaveText('Account')
-  const brand = await page.locator('.brand').boundingBox()
-  const nav = await page.locator('.nav-links').boundingBox()
-  const actions = await page.locator('.nav-actions').boundingBox()
-  expect(nav!.x).toBeGreaterThan(brand!.x + brand!.width - 1)
-  expect(actions!.x).toBeGreaterThan(nav!.x + nav!.width - 1)
+  await expect(page.locator('.site-header .burger')).toBeHidden()
+  const nav = page.locator('.site-header nav[aria-label="Main"]')
+  await expect(nav).toBeVisible()
+  await expect(page.locator('.site-header .barInner .signin')).toHaveText('Sign in')
+  await expect(page.locator('.site-header .barInner .cta')).toHaveText('Create account')
+  const brand = await page.locator('.site-header .brand').boundingBox()
+  const navBox = await nav.boundingBox()
+  const account = await page.locator('.site-header .account').boundingBox()
+  expect(navBox!.x).toBeGreaterThan(brand!.x + brand!.width - 1)
+  expect(account!.x).toBeGreaterThan(navBox!.x + navBox!.width - 1)
 })
 
 test('reduced motion: animations off, full heading, video paused, static placeholder', async ({ browser }) => {

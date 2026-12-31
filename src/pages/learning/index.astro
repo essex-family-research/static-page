@@ -17,17 +17,23 @@ const hero = cardImage(sections[0].articles[0])
   ogImageHeight={hero?.height}
 >
   <section class="page-hero page-hero-with-breadcrumb reveal in">
-    <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Learning' }]} />
-    <AnimTitle as="h1" variant="sides" text={"Guides that turn records\ninto understanding."} />
-    <p class="sub">The Library of Nonconformity, research strategies, and the surname histories behind the Essex Wood and Wiffen families.</p>
+    <!-- shared v11 container: breadcrumb/title align to 1280/22 on every page -->
+    <div class="wrap">
+      <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Learning' }]} />
+      <AnimTitle as="h1" variant="sides" text={"Guides that turn records\ninto understanding."} />
+      <p class="sub">The Library of Nonconformity, research strategies, and the surname histories behind the Essex Wood and Wiffen families.</p>
+    </div>
   </section>
 
   {sections.map((section, si) => (
-    <section class={`reveal learning-section ${si % 2 ? 'alt' : ''}`} aria-label={section.label}>
-      <div class="kicker">{section.label}</div>
-      <AnimTitle variant={['blur', 'flip', 'rise'][si % 3]} text={section.label} />
-      <div class="learn-cards">
-        {section.articles.map((a) => <ArticleCard article={a} />)}
+    <section id={section.label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}
+      class={`reveal learning-section ${si % 2 ? 'alt' : ''}`} aria-label={section.label}>
+      <div class="wrap">
+        <div class="kicker">{section.label}</div>
+        <AnimTitle variant={['blur', 'flip', 'rise'][si % 3]} text={section.label} />
+        <div class="learn-cards">
+          {section.articles.map((a) => <ArticleCard article={a} />)}
+        </div>
       </div>
     </section>
   ))}

@@ -17,11 +17,14 @@ test('responsive layout at this viewport', async ({ page }, testInfo) => {
   )
   expect(overflow).toBeLessThanOrEqual(1)
   await expect(page.locator('header.site-header')).toBeVisible()
-  await expect(page.locator('nav.site-nav')).toBeVisible()
-  // menubar destinations: 5 primary links + search + account at every viewport
-  await expect(page.locator('nav.site-nav .nav-links a')).toHaveCount(5)
-  await expect(page.locator('nav.site-nav .nav-actions a')).toHaveCount(2)
-  await expect(page.locator('#mobile-menu a')).toHaveCount(7)
+  // v11: one shared menubar — nav (Home/Collections/Learning/Mysteries/
+  // Community) + guest account (Sign in + Create account) at every viewport;
+  // the mobile panel carries the full menu incl. auth links.
+  const nav = page.locator('header.site-header nav[aria-label="Main"]')
+  await expect(nav.locator('a')).toHaveCount(3)
+  await expect(nav.locator('button[data-menu]')).toHaveCount(2)
+  await expect(page.locator('header.site-header .account a')).toHaveCount(2)
+  await expect(page.locator('#mega-mobile a')).toHaveCount(10)
   const heroBox = await page.locator('.hero').boundingBox()
   expect(heroBox!.width).toBeLessThanOrEqual(vw + 1)
   const h1Size = await page.locator('h1').evaluate((el) => parseFloat(getComputedStyle(el).fontSize))
@@ -77,11 +80,11 @@ test('responsive layout at this viewport', async ({ page }, testInfo) => {
   expect(searchBox!.height).toBeGreaterThanOrEqual(40)
   // Drawer vs desktop nav
   if (vw <= 760) {
-    await expect(page.locator('.nav-toggle')).toBeVisible()
-    await expect(page.locator('.nav-links')).toBeHidden()
+    await expect(page.locator('.site-header .burger')).toBeVisible()
+    await expect(nav).toBeHidden()
   } else {
-    await expect(page.locator('.nav-toggle')).toBeHidden()
-    await expect(page.locator('.nav-links')).toBeVisible()
+    await expect(page.locator('.site-header .burger')).toBeHidden()
+    await expect(nav).toBeVisible()
   }
   await page.screenshot({ path: `tests/screenshots/home-${testInfo.project.name}.png` })
   await page.evaluate(async () => {

@@ -102,7 +102,9 @@ const mars = 'M16 3h5v5'
         <h2 id="parish-tools" class="m-h2">{parishToolsHeading}</h2>
         <div class="tool-cards">
           {toolCards.map((c) => (
-            <a class="tool-card" href={c.href}>
+            /* id = real menubar v11 anchor target (/mysteries/#core-parishes,
+               /mysteries/#ring-project) — markup only, content unchanged */
+            <a class="tool-card" id={c.title === 'Core Parishes' ? 'core-parishes' : 'ring-project'} href={c.href}>
               <span class="tool-thumb">
                 <img src={c.src} alt={c.alt} title={c.imgTitle} loading="lazy" decoding="async" />
               </span>

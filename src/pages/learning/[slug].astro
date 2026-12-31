@@ -7,6 +7,7 @@ import ArticleFigure from '../../components/ArticleFigure.astro'
 import ArticleBlocks from '../../components/ArticleBlocks.astro'
 import References from '../../components/References.astro'
 import Breadcrumb from '../../components/Breadcrumb.astro'
+import ArticleToc from '../../components/ArticleToc.astro'
 import {
   articles, canonicalUrl, heroImageFor, bodyBlocks,
   relatedArticles, articleReadingMinutes, createTermTracker,
@@ -28,8 +29,14 @@ for (const b of blocks) {
   if (b.type === 'heading' && b.level === 2 && groups[groups.length - 1].length > 0) groups.push([])
   groups[groups.length - 1].push(b)
 }
-const headings = blocks.filter((b) => b.type === 'heading' && b.level === 2)
 const slugify = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+// Floating table of contents: generated from the article's own headings
+// (h2, plus h3 subheads when present). Fewer than two items renders nothing.
+const tocHeadings = blocks.flatMap((b) =>
+  b.type === 'heading'
+    ? [{ id: b.id ?? slugify(b.text), text: b.text, level: b.level }]
+    : [],
+)
 const citations = a.citations ?? []
 const references = a.references ?? []
 const editorialItems = a.editorialReview?.items ?? []
@@ -65,15 +72,7 @@ const relatedBand = band(bandIndex++)
         <p class="sub">{a.subtitle ?? a.description}</p>
         <p class="article-meta">{articleReadingMinutes(a)} min read{a.publishedAt ? ` · ${a.publishedAt.slice(0, 10)}` : ''}</p>
         {a.sourceNote && <p class="source-note" role="note">{a.sourceNote}</p>}
-        {hero?.src && <ArticleFigure image={{ ...hero, layout: 'full' }} eager />}
-        {headings.length > 2 && (
-          <nav class="toc" aria-label="In this article">
-            <span>In this article</span>
-            <ul>{headings.map((h) => h.type === 'heading' && (
-              <li><a href={`#${h.id ?? slugify(h.text)}`}>{h.text}</a></li>
-            ))}</ul>
-          </nav>
-        )}
+        {hero?.src && <ArticleFigure image={{ ...hero, layout: 'full', presentation: hero.width && hero.height && hero.height > hero.width ? 'portrait' : hero.presentation }} eager />}
       </div>
     </header>
 
@@ -81,6 +80,7 @@ const relatedBand = band(bandIndex++)
       <section class={`article-section ${band(i)}`}>
         <div class="article-column article-body">
           <ArticleBlocks blocks={group} citations={citations} tracker={tracker} />
+          <div class="article-end" aria-hidden="true"></div>
         </div>
       </section>
     ))}
@@ -101,4 +101,282 @@ const relatedBand = band(bandIndex++)
       </div>
     </section>
   </article>
+  <ArticleToc headings={tocHeadings} />
+  <script is:inline>
+    // Magazine figure layout (progressive enhancement, no content changes):
+    // 1. Figures stay in their original DOM/reading order.
+    // 2. From 761px up, a landscape/square side figure floats on its data side
+    //    (left/right) and the paragraph run wraps around it, aligned to the
+    //    figure's top edge. The float box extends to the last wrapped
+    //    paragraph so every line keeps the side-column measure; the gutter is
+    //    sized so the wrapped text matches the prose measure (~760px).
+    // 3. Short paragraphs, tall portraits and figures that cannot fit their
+    //    paragraph run become centred plates on the page axis above the
+    //    paragraph; figures with no following paragraph stay in place as a
+    //    plate. Document-scale figures (>=900px source) are CSS plates.
+    // Figures keep their shared ArticleFigure overlay, popover and lightbox.
+    (function () {
+      var WIDE = window.matchMedia('(min-width: 761px)')
+      var bodies = Array.prototype.slice.call(document.querySelectorAll('.article-body'))
+      var TOLERANCE = 88
+
+      function sideFigures(body) {
+        return Array.prototype.filter.call(body.children, function (el) {
+          return (
+            el.classList.contains('fig') &&
+            (el.classList.contains('fig-left') || el.classList.contains('fig-right')) &&
+            !el.classList.contains('fig-doc') &&
+            !el.classList.contains('fig-full')
+          )
+        })
+      }
+
+      function paragraphsRun(fig) {
+        var run = []
+        var el = fig.nextElementSibling
+        while (el && el.tagName === 'P') {
+          run.push(el)
+          el = el.nextElementSibling
+        }
+        return run
+      }
+
+      // Matches the CSS prose measure: 760px cap on the wide shell, the full
+      // 752px column on tablet. 78% - 40px eases the transition at 1000px.
+      function proseWidth(bodyW) {
+        if (bodyW < 1000) return bodyW
+        return Math.min(760, bodyW * 0.78 - 40)
+      }
+
+      function aspectOf(fig) {
+        var img = fig.querySelector('img')
+        if (!img) return 1.5
+        if (img.naturalWidth && img.naturalHeight) {
+          return img.naturalWidth / img.naturalHeight
+        }
+        var w = parseFloat(img.getAttribute('width'))
+        var h = parseFloat(img.getAttribute('height'))
+        return w && h ? w / h : 1.5
+      }
+
+      // Layout-space vertical position inside the article body (independent
+      // of scroll position and scroll anchoring during measurement).
+      function topWithin(el, body) {
+        var y = 0
+        while (el && el !== body) {
+          y += el.offsetTop
+          el = el.offsetParent
+        }
+        return y
+      }
+
+      function resetBody(body) {
+        Array.prototype.forEach.call(body.children, function (el) {
+          if (el.tagName === 'P') {
+            el.classList.remove('wrap-fig', 'fig-above')
+            el.style.marginTop = ''
+            el.style.paddingLeft = ''
+            el.style.paddingRight = ''
+          }
+        })
+        sideFigures(body).forEach(function (fig) {
+          fig.classList.remove('fig-center')
+          fig.style.left = ''
+          fig.style.width = ''
+          fig.style.paddingBottom = ''
+          fig.style.marginBottom = ''
+          fig.style.marginLeft = ''
+          fig.style.marginRight = ''
+        })
+      }
+
+      function clearRun(run) {
+        run.forEach(function (p) {
+          p.classList.remove('wrap-fig', 'fig-above')
+          p.style.marginTop = ''
+        })
+      }
+
+      function measureRun(fig, run, w, body) {
+        fig.style.width = w + 'px'
+        run.forEach(function (p) {
+          p.classList.add('wrap-fig')
+        })
+        var first = run[0]
+        var last = run[run.length - 1]
+        var firstTop = topWithin(first, body)
+        var lastTop = topWithin(last, body)
+        return {
+          figH: fig.offsetHeight,
+          pH: first.offsetHeight,
+          runH: lastTop + last.offsetHeight - firstTop,
+        }
+      }
+
+      // Centred plate on the page axis: landscape plates fill the spread
+      // comfortably; portrait plates cap height at their natural aspect while
+      // keeping at least the 26% rail width.
+      function applyPlate(body, bodyW, fig, aspect) {
+        // Portrait/document plates keep a legible minimum width so narrow
+        // historical documents (e.g. the 1724 Dagenham plan) stay inspectable.
+        var floor = bodyW >= 1000 ? 360 : bodyW >= 700 ? 290 : 0
+        var plateW
+        if (aspect >= 1.18) {
+          plateW = Math.min(0.5 * bodyW, 620)
+        } else if (aspect >= 0.62) {
+          plateW = Math.max(floor, 0.26 * bodyW, Math.min(0.36 * bodyW, 480 * aspect))
+        } else {
+          plateW = Math.max(floor, 0.26 * bodyW)
+        }
+        plateW = Math.min(0.54 * bodyW, Math.max(0.255 * bodyW, plateW))
+        fig.classList.add('fig-center')
+        fig.style.left = ''
+        fig.style.width = plateW + 'px'
+        fig.style.marginLeft = ''
+        fig.style.marginRight = ''
+        var br = body.getBoundingClientRect()
+        var fr = fig.getBoundingClientRect()
+        var targetLeft = br.left + (bodyW - fr.width) / 2
+        fig.style.left = targetLeft - fr.left + 'px'
+      }
+
+      function layoutFigure(body, bodyW, fig) {
+        var run = paragraphsRun(fig)
+        var aspect = aspectOf(fig)
+        if (!run.length) {
+          applyPlate(body, bodyW, fig, aspect)
+          return
+        }
+        var p = run[0]
+        var baseGap = bodyW >= 1000 ? 36 : 28
+        var prose = proseWidth(bodyW)
+        var portrait = aspect < 0.88
+        var maxW = bodyW >= 1000 ? 0.32 * bodyW : (portrait ? 0.3 : 0.38) * bodyW
+        var minW = (bodyW >= 1000 ? 0.26 : 0.27) * bodyW
+        var tolerance = bodyW >= 1000 ? TOLERANCE : 64
+        var side = null
+
+        // Try the widest rail first; shrink tall figures until they sit inside
+        // the paragraph run they illustrate, instead of leaving a blank column.
+        if (aspect >= 0.56) {
+          var steps = 10
+          for (var i = 0; i <= steps; i++) {
+            var w = maxW - ((maxW - minW) * i) / steps
+            var m = measureRun(fig, run, w, body)
+            if (m.pH > 72 && m.figH <= m.runH + tolerance) {
+              side = { w: w }
+              break
+            }
+          }
+        }
+        clearRun(run)
+        fig.classList.remove('fig-center')
+        fig.style.left = ''
+        fig.style.marginLeft = ''
+        fig.style.marginRight = ''
+
+        if (!side) {
+          applyPlate(body, bodyW, fig, aspect)
+          p.classList.add('fig-above')
+          return
+        }
+
+        fig.style.width = ((side.w / bodyW) * 100).toFixed(3) + '%'
+        fig.style.paddingBottom = ''
+        fig.style.marginBottom = ''
+        var leftSide = fig.classList.contains('fig-left')
+        var figW = fig.offsetWidth
+        var figTop = topWithin(fig, body)
+        var imageBottom = figTop + fig.offsetHeight
+        // Gutter matches the prose measure on the wide shell; keeps the
+        // wrapped column flush to the opposite edge instead of indenting it.
+        var gap = Math.max(baseGap, bodyW - figW - prose)
+        if (leftSide) fig.style.marginRight = gap + 'px'
+        else fig.style.marginLeft = gap + 'px'
+        // A float cleared below a previous figure can sit lower than the
+        // paragraph flow; push the paired paragraph down to meet its top edge.
+        var figTopNow = topWithin(fig, body)
+        for (var a = 0; a < 3; a++) {
+          var delta = figTopNow - topWithin(p, body)
+          if (delta <= 0.5) break
+          p.style.marginTop = ((parseFloat(p.style.marginTop) || 0) + delta) + 'px'
+        }
+        var wrapped = []
+        var floatBottom = imageBottom
+        for (var j = 0; j < run.length; j++) {
+          var para = run[j]
+          var pTop = topWithin(para, body)
+          if (pTop >= floatBottom - 1) break
+          para.classList.add('wrap-fig')
+          wrapped.push(para)
+          var pBottom = pTop + para.offsetHeight
+          if (pBottom > floatBottom) floatBottom = pBottom
+        }
+        if (wrapped.length) {
+          // Extend the float box to the last wrapped paragraph's bottom so
+          // every line keeps the side-column measure, even below the image.
+          // Narrowing the last lines can grow the paragraph: iterate to fit.
+          var padBottom = Math.max(0, floatBottom - imageBottom)
+          for (var k = 0; k < 6; k++) {
+            fig.style.paddingBottom = padBottom + 'px'
+            var lastEl = wrapped[wrapped.length - 1]
+            var lastBottom = topWithin(lastEl, body) + lastEl.offsetHeight
+            var nextPad = Math.max(0, lastBottom - imageBottom)
+            if (Math.abs(nextPad - padBottom) < 1) break
+            padBottom = nextPad
+          }
+          // When the image overhangs the text run, clearance collapses the
+          // following heading's margin; restore its breathing room.
+          var lastP = wrapped[wrapped.length - 1]
+          var after = lastP.nextElementSibling
+          var lastPBottom = topWithin(lastP, body) + lastP.offsetHeight
+          fig.style.paddingBottom = padBottom + 'px'
+          if (
+            after &&
+            (after.tagName === 'H2' || after.tagName === 'H3') &&
+            imageBottom >= lastPBottom - 1
+          ) {
+            fig.style.marginBottom = (bodyW >= 1000 ? 34 : 28) + 'px'
+          }
+        }
+      }
+
+      function layoutBody(body) {
+        var bodyW = body.getBoundingClientRect().width
+        if (bodyW <= 0) return
+        sideFigures(body).forEach(function (fig) {
+          layoutFigure(body, bodyW, fig)
+        })
+      }
+
+      function layout() {
+        bodies.forEach(function (body) {
+          resetBody(body)
+          if (!WIDE.matches) return
+          layoutBody(body)
+        })
+      }
+
+      function schedule() {
+        requestAnimationFrame(layout)
+      }
+      function start() {
+        schedule()
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule)
+        window.addEventListener('load', schedule)
+        Array.prototype.forEach.call(document.querySelectorAll('.article-body img'), function (img) {
+          if (!img.complete) img.addEventListener('load', schedule)
+        })
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start)
+      else start()
+      var timer
+      window.addEventListener('resize', function () {
+        clearTimeout(timer)
+        timer = setTimeout(layout, 120)
+      })
+      if (WIDE.addEventListener) WIDE.addEventListener('change', schedule)
+      else if (WIDE.addListener) WIDE.addListener(schedule)
+    })()
+  </script>
 </Base>

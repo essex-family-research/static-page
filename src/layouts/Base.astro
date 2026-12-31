@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css'
+import Menubar from '../components/Menubar.astro'
 // Per-page social/SEO metadata: every page passes its own title, description,
 // canonical URL and first/hero image so shared links show image+description+URL.
 const {
@@ -55,34 +56,14 @@ const nav = [
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <header class="site-header">
-      <nav class="nav-inner site-nav" aria-label="Main">
-        <a class="brand" href="/" aria-label="Essex Family Research — home">
-          <img class="brand-logo" src="/logo-wood.svg" alt="" width="34" height="34" />
-          <span class="brand-name">Essex Family Research</span>
-        </a>
-        <ul class="nav-links">
-          {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
-        </ul>
-        <div class="nav-actions">
-          <a class="btn-search" href="https://essexfr.org/search" aria-label="Search" title="Search">
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.5 13.5 17 17"/></svg>
-          </a>
-          <a class="btn-account" href="https://essexfr.org/account">Account</a>
-          <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
-            <svg class="icon-open" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M3 6.5h16M3 11h16M3 15.5h16"/></svg>
-            <svg class="icon-close" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M5.5 5.5l11 11M16.5 5.5l-11 11"/></svg>
-          </button>
-        </div>
-      </nav>
-      <nav class="menu-panel" id="mobile-menu" tabindex="-1" aria-label="Menu">
-        <ul>
-          {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
-          <li><a class="row-search" href="https://essexfr.org/search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.5 13.5 17 17"/></svg>Search</a></li>
-          <li><a class="row-account" href="https://essexfr.org/account">Account</a></li>
-        </ul>
-      </nav>
-    </header>
+    <!-- One shared menubar (v11) on every page — single implementation, the
+         only per-page difference is the current-page state it derives from
+         Astro.url. The old inline header/mobile-drawer markup is gone. -->
+    <Menubar />
+    <!-- .page-behind groups main + footer so a dropdown/mobile menu open can
+         blur + scale the whole page behind the (sharp) menubar in one pass —
+         one containing block, no seam between content and footer. -->
+    <div class="page-behind">
     <main id="main"><slot /></main>
     <footer>
       <div class="wrap foot">
@@ -118,6 +99,7 @@ const nav = [
         <p class="foot-note">© Essex Family Research · Wood Surname of Essex. Parish maps, wills and stories from centuries of Essex life.</p>
       </div>
     </footer>
+    </div><!-- /.page-behind -->
 
     <script is:inline>
       // Reveal on scroll — restrained fade/rise + light stagger (approved
@@ -169,41 +151,6 @@ const nav = [
       })();
     </script>
 
-    <script is:inline>
-      // Mobile menubar drawer — open/close with focus management (approved
-      // homepage mockup). Open: toggle button (focus → panel). Close: toggle
-      // button, Escape, or tapping a link (focus → toggle). Slide is disabled
-      // under prefers-reduced-motion (CSS).
-      (function () {
-        var btn = document.querySelector('.nav-toggle');
-        var panel = document.getElementById('mobile-menu');
-        if (!btn || !panel) return;
-        function onKey(e) {
-          if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); setOpen(false); }
-        }
-        function setOpen(open, returnFocus) {
-          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-          btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-          panel.classList.toggle('open', open);
-          if (open) {
-            panel.focus();
-            document.addEventListener('keydown', onKey);
-          } else {
-            document.removeEventListener('keydown', onKey);
-            if (returnFocus !== false) btn.focus();
-          }
-        }
-        btn.addEventListener('click', function () {
-          setOpen(btn.getAttribute('aria-expanded') !== 'true');
-        });
-        panel.addEventListener('click', function (e) {
-          if (e.target.closest && e.target.closest('a')) setOpen(false);
-        });
-        window.addEventListener('resize', function () {
-          if (window.innerWidth > 760 && btn.getAttribute('aria-expanded') === 'true') setOpen(false, false);
-        });
-      })();
-    </script>
 
     <script is:inline>
       // Historical image figures (old HistoricalImageBlockView behaviour):

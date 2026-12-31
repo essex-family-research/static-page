@@ -1,0 +1,112 @@
+{
+  "src/styles/global.css": {
+    "alpha-value-notation": {
+      "count": 19
+    },
+    "color-function-alias-notation": {
+      "count": 19
+    },
+    "color-function-notation": {
+      "count": 19
+    },
+    "color-hex-length": {
+      "count": 1
+    },
+    "keyframes-name-pattern": {
+      "count": 8
+    },
+    "media-feature-range-notation": {
+      "count": 8
+    },
+    "no-descending-specificity": {
+      "count": 14
+    },
+    "no-duplicate-selectors": {
+      "count": 1
+    },
+    "property-no-deprecated": {
+      "count": 1
+    },
+    "value-keyword-case": {
+      "count": 2
+    }
+  },
+  "src/styles/home.css": {
+    "alpha-value-notation": {
+      "count": 57
+    },
+    "color-function-alias-notation": {
+      "count": 57
+    },
+    "color-function-notation": {
+      "count": 57
+    },
+    "color-hex-length": {
+      "count": 1
+    },
+    "declaration-block-no-redundant-longhand-properties": {
+      "count": 1
+    },
+    "keyframes-name-pattern": {
+      "count": 1
+    },
+    "media-feature-range-notation": {
+      "count": 4
+    },
+    "no-descending-specificity": {
+      "count": 4
+    },
+    "property-no-deprecated": {
+      "count": 1
+    },
+    "property-no-vendor-prefix": {
+      "count": 1
+    },
+    "value-keyword-case": {
+      "count": 3
+    }
+  },
+  "src/styles/learning.css": {
+    "alpha-value-notation": {
+      "count": 16
+    },
+    "color-function-alias-notation": {
+      "count": 16
+    },
+    "color-function-notation": {
+      "count": 16
+    },
+    "declaration-property-value-keyword-no-deprecated": {
+      "count": 1
+    },
+    "media-feature-range-notation": {
+      "count": 7
+    },
+    "no-descending-specificity": {
+      "count": 23
+    },
+    "no-duplicate-selectors": {
+      "count": 5
+    },
+    "selector-pseudo-element-colon-notation": {
+      "count": 1
+    }
+  },
+  "src/styles/mysteries.css": {
+    "alpha-value-notation": {
+      "count": 24
+    },
+    "color-function-alias-notation": {
+      "count": 24
+    },
+    "color-function-notation": {
+      "count": 24
+    },
+    "media-feature-range-notation": {
+      "count": 13
+    },
+    "no-descending-specificity": {
+      "count": 3
+    }
+  }
+}

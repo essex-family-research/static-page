@@ -84,7 +84,9 @@ test('mysteries v43: hero — breadcrumb, R2 hero image, ON THIS PAGE toc, paddi
   for (const href of ['#reports', '#districts', '#reference', '#downloads'])
     await expect(toc.locator(`a[href="${href}"]`)).toHaveCount(1)
   // hero top padding 26px; equal section padding top/bottom
-  await expect(page.locator('.m-hero')).toHaveCSS('padding-top', '26px')
+  // v11 shell top standard: 22px desktop / 16px <=760px (was a 26px one-off)
+  await expect(page.locator('.m-hero')).toHaveCSS('padding-top',
+    (page.viewportSize()?.width ?? 1440) <= 760 ? '16px' : '22px')
   const isPhone = page.viewportSize()!.width <= 640
   for (const [sel] of SECTION_COLORS.slice(1)) {
     const pad = await page.locator(sel).evaluate((el) => {
@@ -92,13 +94,14 @@ test('mysteries v43: hero — breadcrumb, R2 hero image, ON THIS PAGE toc, paddi
       return [cs.paddingTop, cs.paddingBottom].join('|')
     })
     const [top, bottom] = pad.split('|')
-    if (isPhone && sel === '.m-reports') {
-      // mysteries-mobile-fix-2026-12-23 (bottom-spacing fix): on phones ONLY the
-      // last section's bottom padding is deliberately tightened so the page ends
-      // cleanly at the footer; its top padding keeps the v43 rhythm. Desktop and
-      // tablet keep the symmetric >=56px rule below (minimal, justified change).
+    if (sel === '.m-reports') {
+      // v11 shell standard (Michael 2026-12-30): the LAST band ends at the
+      // page-shell bottom — its own bottom padding is 0 and main supplies the
+      // one shared 22px (16px <=760px) content-to-footer gap, synchronized
+      // across Homepage/Learning/article/Mysteries. Top keeps the v43 rhythm
+      // (extends the earlier phone-only fix to every viewport).
       expect(parseFloat(top), sel).toBeGreaterThanOrEqual(56)
-      expect(parseFloat(bottom), sel).toBeLessThanOrEqual(20)
+      expect(parseFloat(bottom), sel).toBeLessThanOrEqual(22)
       continue
     }
     expect(top, sel).toBe(bottom)
@@ -617,7 +620,9 @@ test('mysteries desktop 1440: v43 layout unchanged (tree row + bus, 4-col table,
   expect(m.btnFS).toBe('14.5px')
   expect(m.footerTop).toBe('56px')
   expect(m.footerBottom).toBe('36px')
-  expect(m.reportsPadBottom).toBe('120px')
+  // v11 shell bottom: last band padding-bottom is 0 (main adds the shared
+  // 22px content-to-footer gap) — was 120px before the side/top/bottom standard
+  expect(m.reportsPadBottom).toBe('0px')
   expect(m.creditMargin).toBe('14px 24px 0px')
 })
 

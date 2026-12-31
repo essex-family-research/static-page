@@ -29,16 +29,20 @@ for (const path of PAGES) {
       [...document.querySelectorAll('style')].reduce((n, s) => n + (s.textContent?.length ?? 0), 0))
     expect(inlineCssBytes).toBeGreaterThan(10_000)
     // And it is applied: site chrome is styled, not browser defaults.
-    const nav = page.locator('nav.site-nav')
+    // chrome = the frosted bar inner (the nav row itself is burger-replaced
+    // at <=760px, so it is not visible on the mobile project)
+    const nav = page.locator('header.site-header .barInner')
     await expect(nav).toBeVisible()
     const navStyle = await nav.evaluate((el) => {
       const cs = getComputedStyle(el)
       return { display: cs.display, fontFamily: cs.fontFamily }
     })
     expect(['grid', 'flex']).toContain(navStyle.display)
+    // v11: the menubar is position:fixed (52px frosted bar) — was sticky in
+    // the pre-v11 header; the fixed bar is what the approved mockup specifies.
     const headerPosition = await page.locator('header.site-header')
       .evaluate((el) => getComputedStyle(el).position)
-    expect(headerPosition).toBe('sticky')
+    expect(headerPosition).toBe('fixed')
     expect(navStyle.fontFamily.toLowerCase()).not.toContain('times')
     const bodyMargin = await page.evaluate(() => getComputedStyle(document.body).marginTop)
     expect(bodyMargin).toBe('0px')

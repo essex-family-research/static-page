@@ -1,0 +1,307 @@
+---
+// Floating table of contents for Library/Blog article pages.
+// Replaces the old in-article "IN THIS ARTICLE" block: a fixed round black
+// button in the bottom-left corner expands into a black popover panel with the
+// article's own headings (h2, plus h3 subheads when the article uses them).
+// Hover opens; leaving the mouse closes after a short grace delay. While open
+// the button icon switches to an X that closes the panel immediately.
+// Fewer than two headings -> no button and no old block at all.
+// Behaviour lives in the inline script below (hover/focus/tap, scroll spy,
+// one-time auto-preview 3s after load); shared styles live in global.css.
+interface TocHeading {
+  id: string
+  text: string
+  level: 2 | 3
+}
+const { headings = [] } = Astro.props as { headings?: TocHeading[] }
+// "h2, and h3 if needed": include h3 subheads only when the article has them.
+const hasSubheads = headings.some((h) => h.level === 3)
+const items = hasSubheads ? headings : headings.filter((h) => h.level === 2)
+const show = items.length >= 2
+---
+{show && (
+  <div class="article-toc" data-article-toc>
+    <button
+      class="article-toc-btn"
+      type="button"
+      aria-label="Table of contents"
+      aria-expanded="false"
+      aria-controls="article-toc-panel"
+      data-article-toc-toggle
+    >
+      <svg class="article-toc-icon article-toc-icon-list" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="4" cy="6" r="1" fill="currentColor" stroke="none"></circle>
+        <circle cx="4" cy="12" r="1" fill="currentColor" stroke="none"></circle>
+        <circle cx="4" cy="18" r="1" fill="currentColor" stroke="none"></circle>
+        <path d="M9 6h11M9 12h11M9 18h11"></path>
+      </svg>
+      <svg class="article-toc-icon article-toc-icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18"></path>
+      </svg>
+    </button>
+    <nav
+      class="article-toc-panel"
+      id="article-toc-panel"
+      aria-label="Table of contents"
+      aria-hidden="true"
+      inert
+      data-article-toc-panel
+    >
+      <p class="article-toc-title">IN THIS ARTICLE</p>
+      <div class="article-toc-scroll">
+        <ul class="article-toc-list">
+          {items.map((h) => (
+            <li class={h.level === 3 ? 'article-toc-item article-toc-item-sub' : 'article-toc-item'}>
+              <a class="article-toc-link" href={`#${h.id}`}>{h.text}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </nav>
+  </div>
+)}
+
+<script is:inline>
+  ;(() => {
+    const roots = Array.from(document.querySelectorAll('[data-article-toc]'))
+    if (!roots.length) return
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const coarsePointer = window.matchMedia('(hover: none)')
+    const AUTO_DELAY = 3000
+    const AUTO_CLOSE_DELAY = 3000
+    const HOVER_CLOSE_DELAY = 600
+    const AUTO_SCROLL_LIMIT = 200
+    const SPY_THRESHOLD = 120
+
+    roots.forEach((root) => {
+      const button = root.querySelector('[data-article-toc-toggle]')
+      const panel = root.querySelector('[data-article-toc-panel]')
+      const links = Array.from(root.querySelectorAll('.article-toc-link'))
+      if (!button || !panel || links.length < 2) return
+      const targets = links.map((link) => {
+        const href = link.getAttribute('href') || ''
+        return href.charAt(0) === '#' ? document.getElementById(href.slice(1)) : null
+      })
+      // Mount on <body> so fixed positioning is relative to the viewport even
+      // while the menubar's .page-behind is transformed/filtered.
+      document.body.appendChild(root)
+
+      let open = false
+      let source = null
+      let focusInside = false
+      let suppressFocusOpen = false
+      let pointerAt = 0
+      let pointerType = null
+      let autoOpenTimer = null
+      let autoCloseTimer = null
+      let hoverCloseTimer = null
+      let autoPreviewDone = false
+      let autoPreviewCancelled = false
+      let spyFrame = 0
+
+      const apply = () => {
+        root.classList.toggle('is-open', open)
+        button.setAttribute('aria-expanded', String(open))
+        panel.setAttribute('aria-hidden', String(!open))
+        if (open) panel.removeAttribute('inert')
+        else panel.setAttribute('inert', '')
+      }
+      const show = (nextSource) => {
+        // Keyboard focus keeps control: a passing mouse must not replace the
+        // focus source and close a panel the focused user is navigating.
+        if (open && source === 'focus' && nextSource === 'hover') return
+        open = true
+        source = nextSource
+        apply()
+      }
+      const clearHoverClose = () => {
+        if (hoverCloseTimer) {
+          clearTimeout(hoverCloseTimer)
+          hoverCloseTimer = null
+        }
+      }
+      const hide = () => {
+        clearHoverClose()
+        if (!open) return
+        open = false
+        source = null
+        apply()
+      }
+      const cancelAutoPreview = () => {
+        if (autoOpenTimer) {
+          clearTimeout(autoOpenTimer)
+          autoOpenTimer = null
+        }
+        if (autoCloseTimer) {
+          clearTimeout(autoCloseTimer)
+          autoCloseTimer = null
+        }
+        autoPreviewCancelled = true
+      }
+      const focusButton = () => {
+        if (document.activeElement === button) return
+        suppressFocusOpen = true
+        button.focus({ preventScroll: true })
+        setTimeout(() => {
+          suppressFocusOpen = false
+        }, 0)
+      }
+      const recentPointer = () => Date.now() - pointerAt < 700
+
+      // --- Desktop hover (opens immediately, closes after a grace delay) ---
+      root.addEventListener('pointerenter', (e) => {
+        if (e.pointerType !== 'mouse') return
+        clearHoverClose()
+        cancelAutoPreview()
+        show('hover')
+      })
+      root.addEventListener('pointerleave', (e) => {
+        if (e.pointerType !== 'mouse') return
+        clearHoverClose()
+        if (source !== 'hover') return
+        hoverCloseTimer = setTimeout(() => {
+          hoverCloseTimer = null
+          if (source === 'hover') hide()
+        }, HOVER_CLOSE_DELAY)
+      })
+
+      // --- Keyboard focus / touch toggle ---
+      root.addEventListener('focusin', () => {
+        clearHoverClose()
+        cancelAutoPreview()
+        focusInside = true
+        if (suppressFocusOpen) {
+          suppressFocusOpen = false
+          return
+        }
+        // A tap focuses the button too; let the click handler toggle it.
+        if (recentPointer()) return
+        show('focus')
+      })
+      root.addEventListener('focusout', (e) => {
+        focusInside = root.contains(e.relatedTarget)
+        if (!focusInside && source === 'focus') hide()
+      })
+      root.addEventListener('pointerdown', (e) => {
+        clearHoverClose()
+        pointerAt = Date.now()
+        pointerType = e.pointerType || 'mouse'
+        cancelAutoPreview()
+      })
+      button.addEventListener('click', () => {
+        const type = recentPointer() ? pointerType : 'keyboard'
+        const isTap = type === 'touch' || type === 'pen' || (type === 'mouse' && coarsePointer.matches)
+        cancelAutoPreview()
+        clearHoverClose()
+        // While open the button shows an X: activating it closes immediately.
+        if (open) {
+          hide()
+          return
+        }
+        if (isTap) show('tap')
+        else if (type === 'keyboard') show('focus')
+        else show('hover')
+      })
+      document.addEventListener('pointerdown', (e) => {
+        if (!root.contains(e.target) && open) {
+          cancelAutoPreview()
+          hide()
+        }
+      })
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape' || !open) return
+        cancelAutoPreview()
+        const hadFocus = panel.contains(document.activeElement)
+        hide()
+        if (hadFocus) focusButton()
+      })
+
+      // --- Table of contents links: smooth scroll + close ---
+      links.forEach((link, i) => {
+        link.addEventListener('click', (e) => {
+          const target = targets[i]
+          if (!target) return
+          e.preventDefault()
+          cancelAutoPreview()
+          target.scrollIntoView({
+            behavior: reducedMotion.matches ? 'auto' : 'smooth',
+            block: 'start',
+          })
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState(null, '', '#' + target.id)
+          }
+          const hadFocus = panel.contains(document.activeElement)
+          hide()
+          if (hadFocus) focusButton()
+        })
+      })
+
+      // --- Scroll spy: highlight the section currently in view ---
+      const updateActive = () => {
+        spyFrame = 0
+        let active = null
+        for (let i = 0; i < targets.length; i++) {
+          const target = targets[i]
+          if (!target) continue
+          if (target.getBoundingClientRect().top <= SPY_THRESHOLD) active = target
+          else break
+        }
+        const atBottom =
+          window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
+        if (atBottom) {
+          for (let i = targets.length - 1; i >= 0; i--) {
+            if (targets[i]) {
+              active = targets[i]
+              break
+            }
+          }
+        }
+        if (!active) active = targets.find(Boolean) || null
+        links.forEach((link, i) => {
+          const isActive = targets[i] != null && targets[i] === active
+          link.classList.toggle('is-active', isActive)
+          if (isActive) link.setAttribute('aria-current', 'location')
+          else link.removeAttribute('aria-current')
+        })
+      }
+      const requestSpy = () => {
+        if (!spyFrame) spyFrame = window.requestAnimationFrame(updateActive)
+      }
+      window.addEventListener('scroll', requestSpy, { passive: true })
+      window.addEventListener('resize', requestSpy)
+      window.addEventListener('load', requestSpy)
+      updateActive()
+
+      // --- One-time auto-preview: load -> 3s -> open -> 3s -> close ---
+      const scheduleAutoPreview = () => {
+        if (autoPreviewCancelled || autoPreviewDone || reducedMotion.matches) return
+        autoOpenTimer = setTimeout(() => {
+          autoOpenTimer = null
+          if (autoPreviewCancelled || autoPreviewDone || reducedMotion.matches) return
+          if (window.scrollY > AUTO_SCROLL_LIMIT) {
+            autoPreviewCancelled = true
+            return
+          }
+          autoPreviewDone = true
+          show('auto')
+          autoCloseTimer = setTimeout(() => {
+            autoCloseTimer = null
+            if (!autoPreviewCancelled && open && source === 'auto') hide()
+          }, AUTO_CLOSE_DELAY)
+        }, AUTO_DELAY)
+      }
+      // Scrolling down significantly before the preview fires cancels it.
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!autoPreviewDone && !autoPreviewCancelled && window.scrollY > AUTO_SCROLL_LIMIT) {
+            cancelAutoPreview()
+          }
+        },
+        { passive: true },
+      )
+      if (document.readyState === 'complete') scheduleAutoPreview()
+      else window.addEventListener('load', scheduleAutoPreview, { once: true })
+    })
+  })()
+</script>
