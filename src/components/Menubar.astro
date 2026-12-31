@@ -37,13 +37,13 @@ const AUTH = {
 // invented pages (label -> target mapping is asserted in tests/unit).
 const collections = {
   big: [
-    { label: 'Maps', href: 'https://essexfr.org/maps' },
-    { label: 'Wills', href: 'https://essexfr.org/wills' },
+    { label: 'Maps', href: '/maps/' },
+    { label: 'Wills', href: '/wills/' },
   ],
   browse: [
     { label: 'Search all records', href: 'https://essexfr.org/search' },
     // Parish-level browsing surface ("Parish maps" in the footer nav)
-    { label: 'Parishes', href: 'https://essexfr.org/maps' },
+    { label: 'Parishes', href: '/maps/' },
     // Essex Record Office online catalogue — named by learning term-entries
     // ("Essex Archives Online"); root URL, not an invented deep link
     { label: 'Archives', href: 'https://www.essexarchivesonline.co.uk/' },
@@ -51,7 +51,7 @@ const collections = {
   more: [
     // No dedicated will-reading article exists; the Wills surface is the
     // closest real existing route
-    { label: 'How to read a will', href: 'https://essexfr.org/wills' },
+    { label: 'How to read a will', href: '/wills/' },
     // Closest real Learning article for map guidance
     { label: 'Map guides', href: '/learning/phillimore-atlas-and-the-borders-of-essex/' },
     { label: 'Request help', href: 'https://essexfr.org/contact' },
