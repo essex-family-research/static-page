@@ -21,12 +21,25 @@ describe('aggregate contract', () => {
     expect(isHomepageAggregate({ schemaVersion: 1 })).toBe(false)
     expect(isHomepageAggregate('nope')).toBe(false)
   })
-  it('all urls are absolute https on essexfr.org', () => {
-    const urls = [
+  it('Maps/Wills fallback urls are same-domain relative (/maps/, /wills/)', () => {
+    for (const x of [...homepageData.mostViewedMaps, homepageData.mapOfWeek!])
+      expect(x.url).toBe('/maps/')
+    for (const x of [...homepageData.mostViewedWills, homepageData.willOfWeek!])
+      expect(x.url).toBe('/wills/')
+    // …and never the old absolute/cross-origin forms anywhere in the fallbacks
+    const all = [
       ...homepageData.mostViewedMaps, ...homepageData.mostViewedWills,
       homepageData.mapOfWeek, homepageData.willOfWeek, homepageData.popularBlogTopic,
       ...homepageData.activeMembers,
     ].map((x) => x!.url)
+    for (const u of all) expect(u).not.toMatch(/^https:\/\/(essexfr\.org\/(maps|wills)|.*workers\.dev)/)
+  })
+  it('other fallback urls are absolute https on essexfr.org', () => {
+    const urls = [
+      homepageData.popularBlogTopic,
+      ...homepageData.activeMembers,
+    ].map((x) => x!.url)
+    expect(urls.length).toBeGreaterThan(0)
     for (const u of urls) expect(u).toMatch(/^https:\/\/essexfr\.org\//)
   })
 })
