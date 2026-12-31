@@ -23,14 +23,21 @@ const hasDetails = Boolean(
   description || image.sourceLabel || image.creator || image.dateLabel || image.license,
 )
 const id = 'fig-' + [...(image.src ?? title)].reduce((h, c) => ((h * 31 + c.charCodeAt(0)) >>> 0), 7).toString(36)
+// Document-scale images (>=900px source) in a side slot render as large
+// centred plates instead of rail thumbnails (maps, newspaper scans).
+const documentPlate =
+  image.layout !== 'full' && Boolean(image.width && image.width >= 900)
 const cls = [
   'fig',
   image.layout === 'left' ? 'fig-left' : image.layout === 'right' ? 'fig-right' : 'fig-full',
   image.presentation === 'portrait' ? 'fig-portrait' : '',
+  documentPlate ? 'fig-doc' : '',
 ].join(' ')
 const sizes = image.layout === 'left' || image.layout === 'right'
-  ? '(max-width: 760px) 92vw, 340px'
-  : '(max-width: 760px) 92vw, 760px'
+  ? documentPlate
+    ? '(max-width: 760px) 92vw, 760px'
+    : '(max-width: 760px) 92vw, (max-width: 1000px) 420px, 560px'
+  : '(max-width: 760px) 92vw, 960px'
 const safeUrl = (u?: string) => (u && /^https?:\/\//i.test(u) ? u : undefined)
 const sourceUrl = safeUrl(image.sourceUrl)
 const licenseUrl = safeUrl(image.licenseUrl)

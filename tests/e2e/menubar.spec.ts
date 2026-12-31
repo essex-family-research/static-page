@@ -220,8 +220,15 @@ test('mobile 390: burger opens the frosted panel with page blur', async ({ page 
   const box = (await panel.boundingBox())!
   expect(Math.round(box.width)).toBe(390)
   expect(Math.round(box.x)).toBe(0)
+  // tablet/mobile: bar auth actions are hidden; only burger stays in the bar
+  await expect(page.locator('.site-header .account .signin')).toBeHidden()
+  await expect(page.locator('.site-header .account .cta')).toBeHidden()
   // full menu incl. auth links, one column
   await expect(panel.locator('a')).toHaveCount(10)
+  await expect(panel.locator('.mm-auth .signin')).toBeVisible()
+  await expect(panel.locator('.mm-auth .signin')).toHaveText('Sign in')
+  await expect(panel.locator('.mm-auth .cta')).toBeVisible()
+  await expect(panel.locator('.mm-auth .cta')).toHaveText('Create account')
   const cols = await panel.locator('.megaInner').evaluate((el) => getComputedStyle(el).gridTemplateColumns)
   expect(cols.split(' ').length).toBe(1)
   // no horizontal overflow with the panel open
@@ -233,30 +240,31 @@ test('mobile 390: burger opens the frosted panel with page blur', async ({ page 
   await expect(burger).toBeFocused()
 })
 
-test('Sign in + Create account stay one line (no overflow) at 320/360/390', async ({ page }, testInfo) => {
+test('tablet/mobile: auth actions live only in the burger panel (320/360/390)', async ({ page }, testInfo) => {
   desktopOnly(testInfo.project.name)
   for (const width of [320, 360, 390]) {
     await page.setViewportSize({ width, height: 740 })
     await page.goto('/')
+    // bar shows the burger only — no Sign in / Create account beside it
+    const burger = page.locator('.site-header .burger')
+    await expect(burger, `width ${width}`).toBeVisible()
+    await expect(page.locator('.site-header .account .signin'), `width ${width}`).toBeHidden()
+    await expect(page.locator('.site-header .account .cta'), `width ${width}`).toBeHidden()
+    await burger.click()
+    const panel = page.locator('#mega-mobile')
+    await expect(panel).toHaveClass(/open/)
+    await expect(panel.locator('.mm-auth .signin')).toBeVisible()
+    await expect(panel.locator('.mm-auth .cta')).toBeVisible()
     const fit = await page.evaluate(() => {
-      const s = document.querySelector('.site-header .signin')!.getBoundingClientRect()
-      const c = document.querySelector('.site-header .barInner .cta')!.getBoundingClientRect()
-      const b = document.querySelector('.site-header .burger')!.getBoundingClientRect()
+      const s = document.querySelector('#mega-mobile .mm-auth .signin')!.getBoundingClientRect()
+      const c = document.querySelector('#mega-mobile .mm-auth .cta')!.getBoundingClientRect()
       return {
         sameLine: Math.abs((s.top + s.height / 2) - (c.top + c.height / 2)) < 3,
-        inside: c.right <= innerWidth + 0.5 && s.left >= 0 && b.right <= innerWidth + 0.5,
-        ordered: c.left >= s.right && b.left >= c.right,
+        inside: c.right <= innerWidth + 0.5 && s.left >= 0,
         overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-        burgerVisible: b.width > 0 && b.height > 0,
       }
     })
-    expect(fit, `width ${width}`).toEqual({
-      sameLine: true,
-      inside: true,
-      ordered: true,
-      overflow: 0,
-      burgerVisible: true,
-    })
+    expect(fit, `width ${width}`).toEqual({ sameLine: true, inside: true, overflow: 0 })
   }
 })
 
