@@ -63,6 +63,29 @@ describe('menubar v11: one shared component', () => {
     expect(menubar).not.toMatch(/href=["']#["']/)
   })
 
+  it('Maps/Wills links are same-domain relative /maps/ and /wills/ everywhere in src', () => {
+    // Walk every file under src/ (comments included): no absolute
+    // essexfr.org/maps|wills link and no workers.dev Maps/Wills link may
+    // remain — the collections repo serves those paths same-domain.
+    const files = (function walk(dir: string): string[] {
+      return readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+        e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)],
+      )
+    })(SRC)
+    for (const f of files) {
+      const text = readFileSync(f, 'utf8')
+      const rel = f.replace(SRC, '')
+      expect(text, rel).not.toMatch(/https?:\/\/(www\.)?essexfr\.org\/(maps|wills)\b/)
+      expect(text, rel).not.toMatch(/workers\.dev\/(maps|wills)\b/)
+    }
+    // …and the rendered targets are exactly the canonical trailing-slash paths
+    const menubar = readSrc('components/Menubar.astro')
+    expect(menubar).toContain("{ label: 'Maps', href: '/maps/' }")
+    expect(menubar).toContain("{ label: 'Wills', href: '/wills/' }")
+    expect(menubar).toContain("{ label: 'Parishes', href: '/maps/' }")
+    expect(menubar).toContain("{ label: 'How to read a will', href: '/wills/' }")
+  })
+
   it('v11 structure: bar, nav triggers, four mega panels, guest default, session hook', () => {
     const menubar = readSrc('components/Menubar.astro')
     for (const cls of ['barInner', 'megaInner', 'avatarBtn', 'burger', 'signin', 'cta']) {
