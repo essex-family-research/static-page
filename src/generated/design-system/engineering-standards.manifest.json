@@ -2,12 +2,12 @@
   "artifact": {
     "bytes": 11705,
     "path": "engineering-standards.md",
-    "sha256": "63881815dbbd309772708aa0beeb58be601dc3ed1ac9ac2737df566a9125fea0"
+    "sha256": "8de6711984346907c97c2bcb94815022a585e8b009e543488a2280cdc39d9793"
   },
   "checkScript": {
     "bytes": 20066,
     "path": "check-design-system.mjs",
-    "sha256": "e86eadd67de79439b6b26b8f557f78f1bd31878641ccb88504565ae44291fe25"
+    "sha256": "f0b604e12a563cb2fa3b95d4c23e296a60543f8018d2b374d8d6d9103c9e8dcc"
   },
   "designSystemVersion": "1.0.0",
   "generatorVersion": "1.0.0",
@@ -20,8 +20,8 @@
   "package": "engineering-standards",
   "schemaVersion": 1,
   "sourcePath": "docs/engineering-standards.md",
-  "sourceRef": "1.0.0+tree.ea5e426a552ae4bb37aa2114e4ff737316870f86c420f96e067c643b12a5017c",
-  "sourceTreeSha256": "ea5e426a552ae4bb37aa2114e4ff737316870f86c420f96e067c643b12a5017c",
+  "sourceRef": "1.0.0+tree.d32e2bbd8466a3529b29b6ac3f8e28a30de8172da61436d155b1c8c6b94e46f4",
+  "sourceTreeSha256": "d32e2bbd8466a3529b29b6ac3f8e28a30de8172da61436d155b1c8c6b94e46f4",
   "standardsVersion": "1.0.0",
   "version": "1.0.0"
 }
