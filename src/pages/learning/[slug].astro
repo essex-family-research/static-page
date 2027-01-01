@@ -11,6 +11,7 @@ import ArticleToc from '../../components/ArticleToc.astro'
 import {
   articles, canonicalUrl, heroImageFor, bodyBlocks,
   relatedArticles, articleReadingMinutes, createTermTracker,
+  glossaryTermsFor,
   type CatalogArticle, type CatalogBlock,
 } from '../../data/learning'
 
@@ -62,6 +63,10 @@ const editorialItems = a.editorialReview?.items ?? []
 // One first-occurrence term tracker for the whole article (all section groups
 // share it, in document order): each entity is a popover term only once.
 const tracker = createTermTracker()
+// Defined GLOSSARY terms for this article (approved mockup v5): per-article
+// data in src/data/learning/glossary.json — only Catholic History in Essex
+// has content so far; other articles stay empty until editorially sourced.
+const glossary = glossaryTermsFor(a.slug)
 const hasReferences = references.length > 0 || editorialItems.length > 0 || Boolean(a.referenceNote)
 // Section backgrounds (approved mockup 2027-01-01): strict white / #f5f5f7
 // alternation by section order, white first, white dominant. The body groups
@@ -103,7 +108,7 @@ const relatedBand = hasReferences ? 'band-alt' : band(groups.length)
     {groups.map((group, i) => (
       <section class={`article-section ${band(i)}`}>
         <div class="article-column article-body">
-          <ArticleBlocks blocks={group} citations={citations} tracker={tracker} />
+          <ArticleBlocks blocks={group} citations={citations} tracker={tracker} glossary={glossary} />
           <div class="article-end" aria-hidden="true"></div>
         </div>
       </section>
@@ -477,6 +482,41 @@ const relatedBand = hasReferences ? 'band-alt' : band(groups.length)
         },
         true,
       )
+    })()
+  </script>
+
+  <script is:inline>
+    // GLOSSARY term popovers (approved mockup v5): desktop hover is pure CSS
+    // (.gloss-term:hover in learning.css); this controller owns the tap/click
+    // side for touch — a click on the term toggles the .open class, clicks
+    // inside the popover (its own "Read more" link) never toggle it closed,
+    // and outside clicks or Escape clear every open term so the class never
+    // disagrees with what is on screen. Nothing opens on scroll.
+    ;(() => {
+      const closeAll = (except) => {
+        document.querySelectorAll('.gloss-term.open').forEach((el) => {
+          if (el !== except) el.classList.remove('open')
+        })
+      }
+      document.addEventListener('click', (e) => {
+        if (!(e.target instanceof Element)) return
+        // The popover's own link keeps an open card open (it opens the
+        // primary source in a new tab).
+        if (e.target.closest('.gloss-pop')) return
+        const term = e.target.closest('.gloss-term')
+        closeAll(term)
+        if (!term) return
+        e.preventDefault()
+        term.classList.toggle('open')
+      })
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return
+        closeAll(null)
+        // Release keyboard focus inside a card too, so the CSS :focus-within
+        // rule cannot keep a card on screen after Escape closed it.
+        const active = document.activeElement
+        if (active instanceof Element && active.closest('.gloss-term')) active.blur()
+      })
     })()
   </script>
 </Base>

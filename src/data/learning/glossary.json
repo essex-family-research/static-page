@@ -1,0 +1,24 @@
+{
+  "catholic-history": [
+    {
+      "term": "Act of Uniformity",
+      "definition": "The 1559 law that made the Book of Common Prayer compulsory in every parish church and required everyone to attend church on Sundays, with fines for absence.",
+      "url": "https://www.parliament.uk"
+    },
+    {
+      "term": "Quarter Sessions",
+      "definition": "County courts held four times a year, where local magistrates handled minor offences and county business, including fines on people who failed to attend the Anglican church.",
+      "url": "https://www.nationalarchives.gov.uk"
+    },
+    {
+      "term": "recusancy",
+      "definition": "Refusing to attend Church of England services at the parish church. After 1581 it was an indictable offence, punished with fines recorded at the Exchequer.",
+      "url": "https://www.nationalarchives.gov.uk"
+    },
+    {
+      "term": "Emancipation Act",
+      "definition": "The Roman Catholic Relief Act 1829, which removed most legal restrictions on Catholics and allowed them to sit in Parliament and hold most public offices.",
+      "url": "https://www.legislation.gov.uk"
+    }
+  ]
+}

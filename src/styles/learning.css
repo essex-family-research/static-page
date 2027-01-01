@@ -1204,6 +1204,95 @@ sup.cite a:hover {
   font-size: 11.5px;
   color: var(--gray);
 }
+/* GLOSSARY term (approved mockup v5): the FIRST occurrence of a term defined
+   in src/data/learning/glossary.json renders through GlossaryTerm.astro as a
+   dotted burgundy underline with cursor help, plus a white card below the
+   term (top calc(100% + 8px), left 0) that opens on hover (desktop) or when
+   the article-page controller toggles .open on tap/click (learning/[slug].astro).
+   The card is a positioned child of the term, so section backgrounds and the
+   figure float never clip it; z-index 27 sits above the figure details (25/26)
+   and below the TOC pill (30) and menubar (100). The transparent ::after
+   bridges the 8px gap so the pointer can travel from the term into the card
+   without losing :hover. Later occurrences of the same term stay plain text. */
+.gloss-term {
+  position: relative;
+  display: inline-block;
+  vertical-align: baseline;
+}
+.gloss-term-text {
+  border-bottom: 2px dotted #6d1220;
+  cursor: help;
+}
+.gloss-term::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 8px;
+}
+.gloss-pop {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 430px;
+  max-width: 82vw;
+  z-index: 27;
+  padding: 20px 22px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 18px 50px rgb(0 0 0 / 22%);
+  color: #27251f;
+  text-align: left;
+  cursor: default;
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+  transition:
+    opacity 0.22s,
+    transform 0.22s;
+}
+.gloss-term:hover .gloss-pop,
+.gloss-term.open .gloss-pop,
+.gloss-term:focus-within .gloss-pop {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.gloss-pop-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #6d1220;
+}
+.gloss-pop-title {
+  display: block;
+  margin-top: 8px;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.gloss-pop-def {
+  display: block;
+  margin-top: 8px;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: #514b40;
+}
+/* (0,2,1) so the card's own burgundy link beats the generic `.article-body a`
+   blue rules (0,1,1) above on equal-style declarations. */
+.article-body a.gloss-pop-more {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  font-style: italic;
+  color: #6d1220;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
 /* References end-matter (Michael's reference, church-attendance): quiet
    academic close — hairlines top/bottom, serif bold "References" (no
    AnimTitle), burgundy letterspaced kickers, plain numbered editorial notes,
