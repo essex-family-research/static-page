@@ -1,6 +1,13 @@
 ---
 import '../styles/global.css'
+import '../generated/design-system/tokens.css'
 import Menubar from '../components/Menubar.astro'
+import {
+  footerCss,
+  menubarCss,
+  menubarScript,
+  renderFooter,
+} from '../generated/design-system/adapters/astro.mjs'
 // Per-page social/SEO metadata: every page passes its own title, description,
 // canonical URL and first/hero image so shared links show image+description+URL.
 const {
@@ -20,13 +27,7 @@ const {
 const ogImageAbsolute = ogImage.startsWith('/media/')
   ? `https://public-media.essexfr.org${ogImage}`
   : ogImage
-const nav = [
-  { href: '/maps/', label: 'Maps' },
-  { href: '/wills/', label: 'Wills' },
-  { href: '/learning/', label: 'Learning' },
-  { href: '/mysteries/', label: 'Mysteries' },
-  { href: 'https://essexfr.org/blog', label: 'Blog' },
-]
+const footerHtml = renderFooter({})
 ---
 <!doctype html>
 <html lang="en" class="no-js">
@@ -53,6 +54,7 @@ const nav = [
     <meta name="twitter:image" content={ogImageAbsolute} />
     <meta name="twitter:image:alt" content={ogImageAlt} />
     <title>{title}</title>
+    <style is:global set:html={menubarCss} />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -65,41 +67,10 @@ const nav = [
          one containing block, no seam between content and footer. -->
     <div class="page-behind">
     <main id="main"><slot /></main>
-    <footer>
-      <div class="wrap foot">
-        <div class="foot-brand">
-          <img class="brand-logo" src="/logo-wood.svg" alt="" width="36" height="36" />
-          <span>Essex Family Research</span>
-        </div>
-        <nav class="foot-links" aria-label="Footer">
-          {nav.map((item) => <a href={item.href}>{item.label}</a>)}
-          <a href="https://essexfr.org/about">About</a>
-          <a href="https://essexfr.org/contact">Contact</a>
-        </nav>
-        <div class="foot-cols">
-          <div>
-            <h3>Explore</h3>
-            <a href="/maps/">Parish maps</a>
-            <a href="/wills/">Historic wills</a>
-            <a href="/learning/">Learning guides</a>
-            <a href="/mysteries/">Unsolved mysteries</a>
-          </div>
-          <div>
-            <h3>About</h3>
-            <a href="https://essexfr.org/about">Our family story</a>
-            <a href="https://essexfr.org/blog">Blog</a>
-            <a href="https://essexfr.org/contact">Contact us</a>
-            <a href="https://essexfr.org/account">Create free account</a>
-          </div>
-          <div>
-            <h3>Sources</h3>
-            <p>Parish registers, wills and land records for Essex families before 1852, researched family to family.</p>
-          </div>
-        </div>
-        <p class="foot-note">© Essex Family Research · Wood Surname of Essex. Parish maps, wills and stories from centuries of Essex life.</p>
-      </div>
-    </footer>
+    <Fragment set:html={footerHtml} />
+    <style is:global set:html={footerCss} />
     </div><!-- /.page-behind -->
+    <script is:inline set:html={menubarScript} />
 
     <script is:inline>
       // Reveal on scroll — restrained fade/rise + light stagger (approved

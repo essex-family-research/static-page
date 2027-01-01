@@ -3,7 +3,9 @@
 This repository pins the Essex Family Research Shared Design System and
 Engineering Standards v1.0.0 as generated artifacts. Phase 1 adds pins/checks
 and documentation only; **no page markup, CSS or visual output is switched to
-shared Menubar/Footer or editorial CSS**. Visual adoption is Phase 2+ with
+shared Menubar/Footer or editorial CSS** at pin time. Phase 2 (static-page
+PR #14) now adopts the shared Menubar/Footer and canonical navigation;
+editorial CSS adoption remains Phase 3+ with
 owner-approved verification.
 
 ## Pinned release

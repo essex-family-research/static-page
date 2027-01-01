@@ -274,6 +274,32 @@ describe('readability audit fixes', () => {
   })
 })
 
+describe('protestant-parishes dedicated hero (Workflow v3 stage 1, 2026-12-21)', () => {
+  it('hero is the Eld Lane R2 image with complete CC BY 4.0 attribution', () => {
+    const a = articles.find((x) => x.slug === 'protestant-parishes')!
+    const hero = a.heroImage!
+    expect(hero.src).toBe(
+      '/media/astro-public/learning/worship-eld-lane-colchester-720.webp')
+    expect(hero.srcset).toContain('worship-eld-lane-colchester-480.webp 480w')
+    expect(hero.layout).toBe('full')
+    expect(hero.alt.length).toBeGreaterThan(3)
+    expect(hero.title.length).toBeGreaterThan(3)
+    expect(hero.caption?.length).toBeGreaterThan(10)
+    expect(hero.creator).toBeTruthy()
+    expect(hero.sourceLabel).toBeTruthy()
+    expect(hero.sourceUrl).toBe('https://commons.wikimedia.org/wiki/File:Colchester_Baptist_Church.jpg')
+    expect(hero.license).toBe('CC BY 4.0')
+    expect(hero.licenseUrl).toBe('https://creativecommons.org/licenses/by/4.0')
+  })
+  it('Coggeshall chapel figure stays in the body; hero not duplicated there', () => {
+    const a = articles.find((x) => x.slug === 'protestant-parishes')!
+    const body = bodyBlocks(a)
+    expect(body.some((b) => b.type === 'figure'
+      && b.image.src?.includes('protestant-parishes-coggeshall-chapel'))).toBe(true)
+    expect(body.some((b) => b.type === 'figure' && b.image.src === a.heroImage?.src)).toBe(false)
+  })
+})
+
 describe('popover thumbnail data (2026-12-20 broken-thumbnail regression)', () => {
   it('every R2 popover image references a variant that exists in article data', () => {
     // Root cause of the blue-"?" thumbnails: context-links pointed at

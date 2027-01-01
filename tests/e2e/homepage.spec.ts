@@ -433,8 +433,8 @@ test('footer: silver band, single nav system, Explore/About/Sources, copyright l
   const foot = page.locator('footer')
   const bg = await foot.evaluate((el) => getComputedStyle(el).backgroundImage)
   expect(bg).toContain('linear-gradient')
-  // single nav system — the duplicated link row is not displayed
-  await expect(foot.locator('.foot-links')).toHaveCSS('display', 'none')
+  // single nav system — no duplicated hidden link row in the shared Footer
+  await expect(foot.locator('.foot-links')).toHaveCount(0)
   for (const h of ['Explore', 'About', 'Sources']) await expect(foot.getByRole('heading', { name: h })).toBeAttached()
   await expect(foot.locator('.foot-cols')).toHaveCount(1)
   await expect(foot.locator('.foot-note')).toHaveText(
