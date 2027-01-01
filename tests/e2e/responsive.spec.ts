@@ -61,14 +61,27 @@ test('responsive layout at this viewport', async ({ page }, testInfo) => {
   const imgOverflow = await page.evaluate(() => {
     const clipsOverflowX = (el: Element): boolean => {
       const x = getComputedStyle(el).overflowX
-      return x === 'hidden' || x === 'clip' || x === 'auto' || x === 'scroll'
+      if (x === 'hidden' || x === 'clip') return true
+      // An auto/scroll ancestor is only a clip when it has no horizontal scroll.
+      return (x === 'auto' || x === 'scroll') && el.scrollWidth <= el.clientWidth + 1
     }
     return [...document.images].every((img) => {
       const rect = img.getBoundingClientRect()
       if (rect.width <= innerWidth + 1) return true
+      // Fixed-position elements are not clipped by ancestor overflow.
+      if (getComputedStyle(img).position === 'fixed') return false
       let clip = img.parentElement
-      while (clip && !clipsOverflowX(clip)) clip = clip.parentElement
-      if (!clip) return false
+      while (
+        clip &&
+        clip !== document.body &&
+        clip !== document.documentElement &&
+        !clipsOverflowX(clip)
+      ) {
+        clip = clip.parentElement
+      }
+      // The document body/root overflow-x: clip is not a substitute for an
+      // actual visual card/container clip: an oversized image elsewhere must fail.
+      if (!clip || clip === document.body || clip === document.documentElement) return false
       const clipRect = clip.getBoundingClientRect()
       return clipRect.left >= -1 && clipRect.right <= innerWidth + 1
     })
