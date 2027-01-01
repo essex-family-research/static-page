@@ -132,10 +132,12 @@ const relatedBand = hasReferences ? 'band-alt' : band(groups.length)
     // 2. From 761px up, a side figure floats on its side (left/right — the
     //    template alternates them strictly down the article) and the paragraph
     //    run wraps around it, aligned to the figure's top edge. Every side
-    //    figure uses the SAME standard size from the approved mockup
-    //    (2027-01-01): 450x300px, aspect 3:2, object-fit cover, 14px radius,
-    //    44px gutter (capped at 52% of the body so the rail never squeezes
-    //    the spread on narrow shells; CSS learning.css mirrors these values).
+    //    figure uses the SAME standard column from the approved mockup v6:
+    //    450px wide, image at width 100% / height auto — natural original
+    //    aspect ratio, never cropped (no object-fit:cover, no fixed height),
+    //    14px radius, 44px gutter (capped at 52% of the body so the rail
+    //    never squeezes the spread on narrow shells; learning.css mirrors
+    //    these values).
     // 3. Short paragraphs and figures that cannot fit their paragraph run
     //    become centred plates on the page axis above the paragraph; figures
     //    with no following paragraph stay in place as a plate. Document-scale
@@ -145,7 +147,8 @@ const relatedBand = hasReferences ? 'band-alt' : band(groups.length)
       var WIDE = window.matchMedia('(min-width: 761px)')
       var bodies = Array.prototype.slice.call(document.querySelectorAll('.article-body'))
       var TOLERANCE = 88
-      // Approved mockup side-figure standard: 450x300 (3:2), 44px gap.
+      // Approved mockup v6 side-figure standard: 450px wide column, natural
+      // image aspect (height auto), 44px gap.
       var SIDE_W = 450
       var SIDE_CAP = 0.52
       var SIDE_GAP = 44
@@ -272,10 +275,11 @@ const relatedBand = hasReferences ? 'band-alt' : band(groups.length)
         }
         var p = run[0]
         var tolerance = bodyW >= 1000 ? TOLERANCE : 64
-        // ONE standard side-figure size for every figure (approved mockup):
-        // 450px wide (capped at 52% of the body), with the 3:2 frame from
-        // learning.css making the box a 450x300 plate — a single measurement
-        // decides side vs plate, so every rail is identical down the article.
+        // ONE standard side-figure column for every figure (approved mockup
+        // v6): 450px wide (capped at 52% of the body), with learning.css
+        // rendering the image at width 100% / height auto — full natural
+        // aspect, uncropped — so a single measured width decides side vs
+        // plate and every rail column is identical down the article.
         var sideW = Math.min(SIDE_W, bodyW * SIDE_CAP)
         var m = measureRun(fig, run, sideW, body)
         var fits = m.pH > 72 && m.figH <= m.runH + tolerance

@@ -1516,15 +1516,20 @@ sup.cite a:hover {
   padding-left: 30px;
 }
 
-/* Standard side figure (work item 2): every in-article side figure is the
-   SAME 450x300px plate — aspect 3:2, object-fit cover, 14px radius, 44px
-   gutter — with the strict left/right rhythm enforced in [slug].astro.
-   Scoped to Learning article bodies so the shared ArticleFigure rules in
-   global.css keep their meaning on every other page. Document plates
-   (fig-doc) and JS-centred plates (fig-center) keep their natural aspect;
-   heroes, pairs and bios are layout 'full' and never match. From 761px the
-   rail is min(450px, 52%) so the spread never gets squeezed on tablet;
-   the magazine script in [slug].astro applies the same values inline. */
+/* Standard side figure (work item 2, mockup v6 rule change): every
+   in-article side figure is a fixed 450px-wide column — the image displays
+   at width 100% of that column with height AUTO, i.e. its full original
+   aspect ratio. NEVER crop content: no object-fit: cover, no fixed 3:2
+   height (cover cut the portrait King James Bible cover in half). 14px
+   radius, 44px gutter, with the strict left/right rhythm enforced in
+   [slug].astro. Scoped to Learning article bodies so the shared
+   ArticleFigure rules in global.css keep their meaning on every other page.
+   Document plates (fig-doc) and JS-centred plates (fig-center) likewise
+   keep their natural aspect; heroes, pairs and bios are layout 'full' and
+   never match. From 761px the rail is min(450px, 52%) so the spread never
+   gets squeezed on tablet; the magazine script in [slug].astro applies the
+   same values inline. On mobile the column is width 100% (capped at 450px)
+   with the image still at natural height. */
 .article-body > .fig-left:not(.fig-doc, .fig-center),
 .article-body > .fig-right:not(.fig-doc, .fig-center) {
   float: none;
@@ -1533,16 +1538,14 @@ sup.cite a:hover {
 }
 .article-body > .fig-left:not(.fig-doc, .fig-center) .fig-frame,
 .article-body > .fig-right:not(.fig-doc, .fig-center) .fig-frame {
-  aspect-ratio: 3 / 2;
   border-radius: 14px;
 }
 .article-body > .fig-left:not(.fig-doc, .fig-center) .fig-frame img,
 .article-body > .fig-right:not(.fig-doc, .fig-center) .fig-frame img {
   width: 100%;
-  height: 100%;
+  height: auto;
   max-width: 100%;
   max-height: none;
-  object-fit: cover;
   border-radius: 14px;
 }
 @media (width >= 761px) {

@@ -777,15 +777,41 @@ test('magazine layout: 6 Research Strategies articles alternate floated figures 
   }
 })
 
-test('standard side figures: 450x300 (3:2) cover plates, 44px gutter, alternating rhythm', async ({
+test('standard side figures: fixed 450px column, natural uncropped aspect, 44px gutter, alternating rhythm', async ({
   page,
 }) => {
-  // Approved mockup 2027-01-01: every in-article side figure is the SAME
-  // 450x300px plate (aspect 3:2, object-fit cover, 14px radius) with a 44px
-  // gutter, alternating left/right down the article. Plates that cannot fit
-  // their run (fig-center) and document scans (fig-doc) keep their natural
-  // aspect and are excluded, as are layout 'full' heroes/pairs/bios.
+  // Approved mockup v6 (Michael rule change): every in-article side figure
+  // is a fixed 450px-wide column and the image renders at width 100% of it
+  // with height AUTO — the full original aspect ratio, NEVER cover-cropped
+  // to 3:2 (cover halved the portrait King James Bible cover). 14px radius
+  // and a 44px gutter, alternating left/right down the article. Centred
+  // plates (fig-center) and document scans (fig-doc) also keep their natural
+  // aspect and are excluded from the column checks, as are layout 'full'
+  // heroes/pairs/bios.
   await page.goto('/learning/places-of-worship-in-essex/')
+  // figure images are loading="lazy": scroll through the article so every
+  // one starts loading, then wait until all are decoded — their natural
+  // (intrinsic) aspect must be comparable against the rendered box
+  await page.evaluate(async () => {
+    const step = window.innerHeight
+    for (let y = 0; y < document.body.scrollHeight; y += step) {
+      window.scrollTo(0, y)
+      await new Promise((r) => setTimeout(r, 60))
+    }
+    window.scrollTo(0, 0)
+  })
+  await page.waitForFunction(
+    () =>
+      [...document.querySelectorAll<HTMLImageElement>('.article-body .fig .fig-frame img')].every(
+        (img) => img.complete && img.naturalWidth > 0,
+      ),
+    undefined,
+    { timeout: 20000 },
+  )
+  // let the magazine layout script re-measure after the image loads
+  await page.evaluate(
+    () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))),
+  )
   const data = await page.evaluate(() => {
     const figs = [...document.querySelectorAll<HTMLElement>('.article-body .fig')].filter(
       (f) => !f.classList.contains('fig-doc'),
@@ -804,7 +830,10 @@ test('standard side figures: 450x300 (3:2) cover plates, 44px gutter, alternatin
         height: fr.height,
         radius: cs.borderRadius,
         fit: ics.objectFit,
+        imgW: ir.width,
         imgH: ir.height,
+        // natural (uncropped) source aspect of the image itself
+        natural: img.naturalWidth && img.naturalHeight ? img.naturalWidth / img.naturalHeight : 0,
         // 44px gutter on the text side
         gutter: parseFloat(f.style.marginLeft || f.style.marginRight || '0'),
       }
@@ -813,30 +842,30 @@ test('standard side figures: 450x300 (3:2) cover plates, 44px gutter, alternatin
   expect(data.length).toBeGreaterThan(0)
   const vw = (await page.viewportSize())!.width
   data.forEach((f, i) => {
+    // every figure — side rail or centred plate — is uncropped: the image
+    // fills its column at width 100% and the rendered height matches the
+    // image's natural aspect (width / naturalAspect) within 2px
+    expect(f.natural, `fig ${i} image loaded with intrinsic size`).toBeGreaterThan(0)
+    expect(f.fit, `fig ${i} fit is not cover`).not.toBe('cover')
+    expect(Math.abs(f.imgW - f.width), `fig ${i} image fills column width`).toBeLessThanOrEqual(1)
+    expect(Math.abs(f.height - f.width / f.natural), `fig ${i} natural-aspect height`).toBeLessThanOrEqual(2)
+    expect(Math.abs(f.imgH - f.height), `fig ${i} image height fills frame`).toBeLessThanOrEqual(1)
     if (vw > 760) {
       // strict alternating rhythm by document order
       expect(f.float, `fig ${i}`).toBe(i % 2 === 0 ? 'left' : 'right')
-      if (f.plate) return // centred plates keep their natural aspect
-      // the standard rail plate: exactly 450px wide (3:2 → 300px tall) on
-      // the desktop shell, 52% capped below it, 14px radius, cover, 44px gap
+      if (f.plate) return // centred plates are not the 450px rail column
+      // the standard rail column: exactly 450px wide on the desktop shell,
+      // 52% capped below it, 14px radius, natural aspect, 44px gap
       if (vw >= 1000) expect(Math.round(f.width), `fig ${i} width`).toBe(450)
       else expect(f.width, `fig ${i} width`).toBeLessThanOrEqual(450)
       expect(f.radius, `fig ${i} radius`).toBe('14px')
-      expect(f.fit, `fig ${i} fit`).toBe('cover')
-      expect(Math.round((f.height / f.width) * 1000) / 1000, `fig ${i} aspect`).toBeCloseTo(
-        2 / 3,
-        2,
-      )
       expect(f.gutter, `fig ${i} gutter`).toBe(44)
     } else {
-      // mobile: stacked, still the standard 3:2 cover plate
+      // mobile: stacked full-width column (capped at 450px), natural aspect
       expect(f.float, `fig ${i}`).toBe('none')
       if (f.plate) return
-      expect(f.fit, `fig ${i} fit`).toBe('cover')
-      expect(Math.round((f.height / f.width) * 1000) / 1000, `fig ${i} aspect`).toBeCloseTo(
-        2 / 3,
-        2,
-      )
+      expect(f.width, `fig ${i} width`).toBeLessThanOrEqual(450)
+      expect(f.width, `fig ${i} width fits shell`).toBeGreaterThan(0)
     }
   })
 })
