@@ -1,16 +1,18 @@
 ---
 // Floating table of contents for Library/Blog article pages.
-// Replaces the old in-article "IN THIS ARTICLE" block: a fixed small black
-// PILL button labelled "☰ Table of contents" in the bottom-left corner
-// (approved mockup 2027-01-01) expands into a black popover panel with the
-// article's own headings (h2, plus h3 subheads when the article uses them).
-// Collapsed by default and NEVER auto-opens: no load/scroll auto-preview, no
-// hover-open, no focus-open — the panel opens only on an explicit click/tap,
-// and closes via its own control (the button, showing an X while open), a
-// link click, a click outside, or Escape. Fewer than two headings -> no
-// button and no old block at all. Behaviour lives in the inline script below
-// (click/tap toggle + scroll spy); the pill's mockup styles override the
-// round trigger from global.css inside learning.css (article CSS only).
+// Replaces the old in-article "IN THIS ARTICLE" block. Mockup v4 (Michael,
+// correction pass): at REST the button is a 44x44 black CIRCLE showing only
+// the Lucide list-tree icon (fixed bottom-left, 18/18); 2000ms after load it
+// auto-expands to a 160px pill and opens the panel once (one-time intro),
+// then closes and shrinks back 3000ms later. Clicking the button toggles at
+// any time and cancels the pending auto timers; a link click, a click
+// outside or Escape closes it (button back to the circle). Under
+// prefers-reduced-motion the auto intro is skipped (site convention).
+// The panel lists the article's own headings (h2, plus h3 subheads when the
+// article uses them); fewer than two headings renders nothing at all.
+// Behaviour lives in the inline script below (auto intro + toggle + scroll
+// spy); mockup styles override the shared trigger/panel rules from
+// global.css inside learning.css (article CSS only).
 interface TocHeading {
   id: string
   text: string
@@ -27,31 +29,31 @@ const show = items.length >= 2
     <button
       class="article-toc-btn"
       type="button"
-      aria-label="Table of contents"
+      aria-label="Table of Contents"
       aria-expanded="false"
       aria-controls="article-toc-panel"
       data-article-toc-toggle
     >
-      <svg class="article-toc-icon article-toc-icon-list" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-        <circle cx="4" cy="6" r="1" fill="currentColor" stroke="none"></circle>
-        <circle cx="4" cy="12" r="1" fill="currentColor" stroke="none"></circle>
-        <circle cx="4" cy="18" r="1" fill="currentColor" stroke="none"></circle>
-        <path d="M9 6h11M9 12h11M9 18h11"></path>
+      {/* Lucide "list-tree" icon, inlined like every other icon in this
+          component — no icon library is added (mockup v4 paths). */}
+      <svg class="article-toc-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12h-8"></path>
+        <path d="M21 6H8"></path>
+        <path d="M21 18h-8"></path>
+        <path d="M3 6v4c0 1.1.9 2 2 2h3"></path>
+        <path d="M3 10v8a2 2 0 0 0 2 2h3"></path>
       </svg>
-      <span class="article-toc-label" aria-hidden="true">Table of contents</span>
-      <svg class="article-toc-icon article-toc-icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-        <path d="M6 6l12 12M18 6L6 18"></path>
-      </svg>
+      <span class="article-toc-label">Table of Contents</span>
     </button>
     <nav
       class="article-toc-panel"
       id="article-toc-panel"
-      aria-label="Table of contents"
+      aria-label="Table of Contents"
       aria-hidden="true"
       inert
       data-article-toc-panel
     >
-      <p class="article-toc-title">IN THIS ARTICLE</p>
+      <p class="article-toc-title">TABLE OF CONTENTS</p>
       <div class="article-toc-scroll">
         <ul class="article-toc-list">
           {items.map((h) => (
@@ -85,13 +87,16 @@ const show = items.length >= 2
       // while the menubar's .page-behind is transformed/filtered.
       document.body.appendChild(root)
 
-      // Approved mockup 2027-01-01: the pill is collapsed by default and
-      // opens ONLY on an explicit click/tap on the button. There is no
-      // auto-preview (load/scroll), no hover-open and no focus-open, so the
-      // panel never covers article text unless the reader asked for it.
+      // Mockup v4 (correction pass): 44px circle at rest; a ONE-TIME intro
+      // expands it to the 160px pill and opens the panel 2000ms after load,
+      // then closes and shrinks it 3000ms later. Every explicit interaction
+      // (button toggle, link, outside click, Escape) cancels the pending
+      // timers, and prefers-reduced-motion skips the intro entirely.
       let open = false
       let focusInside = false
       let spyFrame = 0
+      let autoExpandTimer = null
+      let autoCollapseTimer = null
 
       const apply = () => {
         root.classList.toggle('is-open', open)
@@ -99,6 +104,16 @@ const show = items.length >= 2
         panel.setAttribute('aria-hidden', String(!open))
         if (open) panel.removeAttribute('inert')
         else panel.setAttribute('inert', '')
+      }
+      const cancelAutoIntro = () => {
+        if (autoExpandTimer) {
+          clearTimeout(autoExpandTimer)
+          autoExpandTimer = null
+        }
+        if (autoCollapseTimer) {
+          clearTimeout(autoCollapseTimer)
+          autoCollapseTimer = null
+        }
       }
       const show = () => {
         open = true
@@ -113,9 +128,24 @@ const show = items.length >= 2
         if (document.activeElement === button) return
         button.focus({ preventScroll: true })
       }
+      const scheduleAutoIntro = () => {
+        if (reducedMotion.matches) return
+        autoExpandTimer = setTimeout(() => {
+          autoExpandTimer = null
+          if (reducedMotion.matches) return
+          show()
+          autoCollapseTimer = setTimeout(() => {
+            autoCollapseTimer = null
+            hide()
+          }, 3000)
+        }, 2000)
+      }
+      if (document.readyState === 'complete') scheduleAutoIntro()
+      else window.addEventListener('load', scheduleAutoIntro, { once: true })
 
-      // --- Explicit activation only: click/tap toggles the panel ---
+      // --- Explicit activation: click/tap toggles the panel ---
       button.addEventListener('click', () => {
+        cancelAutoIntro()
         if (open) hide()
         else show()
       })
@@ -123,26 +153,34 @@ const show = items.length >= 2
       // closes when focus leaves the component entirely.
       root.addEventListener('focusout', (e) => {
         focusInside = root.contains(e.relatedTarget)
-        if (!focusInside) hide()
+        if (!focusInside) {
+          cancelAutoIntro()
+          hide()
+        }
       })
       // Click outside closes.
       document.addEventListener('pointerdown', (e) => {
-        if (!root.contains(e.target) && open) hide()
+        if (!root.contains(e.target) && open) {
+          cancelAutoIntro()
+          hide()
+        }
       })
       // Escape closes and returns focus to the button.
       document.addEventListener('keydown', (e) => {
         if (e.key !== 'Escape' || !open) return
+        cancelAutoIntro()
         const hadFocus = panel.contains(document.activeElement)
         hide()
         if (hadFocus) focusButton()
       })
 
-      // --- Table of contents links: smooth scroll + close ---
+      // --- Table of contents links: jump to the section and close ---
       links.forEach((link, i) => {
         link.addEventListener('click', (e) => {
           const target = targets[i]
           if (!target) return
           e.preventDefault()
+          cancelAutoIntro()
           target.scrollIntoView({
             behavior: reducedMotion.matches ? 'auto' : 'smooth',
             block: 'start',

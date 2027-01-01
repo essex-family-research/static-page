@@ -112,7 +112,7 @@ test('accessibility: no serious/critical axe violations on learning + mysteries'
   }
 })
 
-test('historical image: title-only overlay, click-only details popover, lightbox (old component)', async ({ page }) => {
+test('historical image: overlay title on the image, hover-open details popover, lightbox (mockup v4)', async ({ page }) => {
   await page.goto('/learning/catholic-history/')
   const fig = page.locator('[data-hist-fig]').first()
   const overlay = fig.locator('.fig-overlay')
@@ -130,43 +130,81 @@ test('historical image: title-only overlay, click-only details popover, lightbox
   expect(Math.abs(ovBox!.y + ovBox!.height - (figBox!.y + figBox!.height))).toBeLessThanOrEqual(2)
   const ovStyle = await overlay.evaluate((el) => {
     const cs = getComputedStyle(el)
-    return { bg: cs.backgroundImage, color: cs.color, align: cs.textAlign, font: cs.fontFamily }
+    return {
+      bg: cs.backgroundImage,
+      color: cs.color,
+      align: cs.textAlign,
+      font: cs.fontFamily,
+      pos: cs.position,
+      pad: cs.padding,
+      radius: cs.borderRadius,
+      pe: cs.pointerEvents,
+      titleSize: getComputedStyle(el.querySelector('.fig-overlay-title')!).fontSize,
+      titleWeight: getComputedStyle(el.querySelector('.fig-overlay-title')!).fontWeight,
+    }
   })
+  // mockup v4 overlay values: absolute, bottom 0, 34/16/12 padding, 14px
+  // bottom corners, 17px/500 white centred title on a bottom gradient
+  expect(ovStyle.pos).toBe('absolute')
   expect(ovStyle.bg).toContain('linear-gradient')
   expect(ovStyle.color).toBe('rgb(255, 255, 255)')
   expect(ovStyle.align).toBe('center')
   expect(ovStyle.font.toLowerCase()).toMatch(/georgia|serif/)
-  // approved mockup 2027-01-01: the popover opens ONLY on explicit
-  // click/tap — neither hover nor keyboard focus may open it (they used to)
-  await expect(details).toBeHidden()
-  await fig.hover()
-  await page.waitForTimeout(400)
-  await expect(details).toBeHidden()
-  await page.locator('body').click({ position: { x: 5, y: 5 } })
-  await fig.locator('.fig-trigger').focus()
-  await page.waitForTimeout(200)
-  await expect(details).toBeHidden()
+  expect(ovStyle.pad).toBe('34px 16px 12px')
+  expect(ovStyle.radius).toBe('0px 0px 14px 14px')
+  expect(ovStyle.pe).toBe('none')
+  expect(ovStyle.titleSize).toBe('17px')
+  expect(ovStyle.titleWeight).toBe('500')
+  // the title STAYS overlaid on the image — no plain visual caption under it
+  await expect(fig.locator('figcaption:not(.sr-only)')).toHaveCount(0)
+
+  // mockup v4: hidden at rest, OPEN on hover, closes when the mouse leaves
+  await expect(details).toHaveCSS('opacity', '0')
   await expect(fig.locator('.fig-trigger')).toHaveAttribute('aria-expanded', 'false')
+  await fig.hover()
+  await expect(details).toHaveCSS('opacity', '1')
+  await expect(details.locator('.fig-details-eyebrow')).toHaveText('Image details')
+  await expect(details.locator('.fig-details-eyebrow')).toHaveCSS('font-size', '12px')
+  await expect(details.locator('.fig-details-eyebrow')).toHaveCSS('font-weight', '700')
+  await expect(details.locator('.fig-details-eyebrow')).toHaveCSS('letter-spacing', '1.44px')
+  await expect(details.locator('.fig-details-eyebrow')).toHaveCSS('text-transform', 'uppercase')
+  await expect(details.locator('.fig-details-title')).toContainText('Ingatestone Hall')
+  await expect(details.locator('.fig-details-title')).toHaveCSS('font-size', '21px')
+  await expect(details.locator('.fig-details-context')).toContainText('centre of Catholic life')
+  await expect(details.locator('.fig-details-context')).toHaveCSS('font-size', '15.5px')
+  await expect(details.locator('.fig-details-source')).toContainText('Source')
+  await expect(details.locator('.fig-details-source')).toHaveCSS('font-size', '15.5px')
+  await expect(fig.locator('.fig-trigger')).toHaveAttribute('aria-expanded', 'true')
+  // the card renders directly BELOW the image at the figure's full width
+  const dbox = (await details.boundingBox())!
+  const fbox = (await fig.boundingBox())!
+  expect(Math.abs(dbox.x - fbox.x)).toBeLessThanOrEqual(2)
+  expect(Math.round(dbox.width)).toBe(Math.round(fbox.width))
+  expect(dbox.y).toBeGreaterThanOrEqual(fbox.y + fbox.height + 8)
+  // mouse-leave closes it (original grace, then the .22s fade)
+  await page.mouse.move(5, 5)
+  await expect(details).toHaveCSS('opacity', '0', { timeout: 2500 })
+  await expect(fig.locator('.fig-trigger')).toHaveAttribute('aria-expanded', 'false')
+
+  // keyboard focus opens it again (original behaviour restored)
+  await fig.locator('.fig-trigger').focus()
+  await expect(details).toHaveCSS('opacity', '1')
   // an explicit click opens the details popover together with the lightbox
   await fig.locator('.fig-trigger').click()
-  await expect(details).toBeVisible()
-  await expect(details.locator('.fig-details-eyebrow')).toHaveText('Image details')
-  await expect(details.locator('.fig-details-title')).toContainText('Ingatestone Hall')
-  await expect(details.locator('.fig-details-context')).toContainText('centre of Catholic life')
-  await expect(details.locator('.fig-details-source')).toContainText('Source')
-  await expect(fig.locator('.fig-trigger')).toHaveAttribute('aria-expanded', 'true')
   const lightbox = page.locator('[data-testid="image-lightbox"]')
   await expect(lightbox).toBeVisible()
   await expect(page.locator('.lightbox-close')).toBeFocused()
+  await expect(details).toHaveCSS('opacity', '1')
   // Escape closes the lightbox first and restores focus; the details
-  // popover the click opened remains until its own explicit close
+  // popover the hover/click opened remains until its own explicit close
   await page.keyboard.press('Escape')
   await expect(lightbox).toBeHidden()
   await expect(fig.locator('.fig-trigger')).toBeFocused()
-  await expect(details).toBeVisible()
-  // second Escape closes the details popover
+  await expect(details).toHaveCSS('opacity', '1')
+  // second Escape closes the details popover (even with the pointer on it)
   await page.keyboard.press('Escape')
-  await expect(details).toBeHidden()
+  await expect(details).toHaveCSS('opacity', '0')
+  await expect(fig.locator('.fig-trigger')).toHaveAttribute('aria-expanded', 'false')
 })
 
 test('image details popover: burgundy source link; Escape returns focus without reopen', async ({ page }) => {
@@ -176,64 +214,68 @@ test('image details popover: burgundy source link; Escape returns focus without 
   await expect(fig).toHaveCount(1)
   const trigger = fig.locator('.fig-trigger')
   const details = fig.locator('.fig-details')
-  // hover alone never opens the popover (click/tap only)
+  // hover opens the popover directly below the image
+  await expect(details).toHaveCSS('opacity', '0')
   await fig.hover()
-  await page.waitForTimeout(300)
-  await expect(details).toBeHidden()
-  // an explicit click opens it (with the lightbox); Escape dismisses only
-  // the lightbox, leaving the click-opened popover readable
-  await trigger.click()
-  await expect(details).toBeVisible()
-  await page.keyboard.press('Escape')
-  await expect(page.locator('[data-testid="image-lightbox"]')).toBeHidden()
-  await expect(details).toBeVisible()
+  await expect(details).toHaveCSS('opacity', '1')
   await expect(details.locator('.fig-details-eyebrow')).toHaveText('Image details')
   await expect(details.locator('.fig-details-title')).toContainText('Ingatestone Hall')
   await expect(details.locator('.fig-details-context')).not.toBeEmpty()
   const link = details.locator('.fig-details-source a')
   await expect(link).toBeVisible()
   await expect(link).toHaveAttribute('href', /^https:\/\/commons\.wikimedia\.org\//)
-  // Michael's reference: burgundy italic underlined source link
+  // Michael's reference: burgundy italic underlined source link at 15.5px
   const linkStyle = await link.evaluate((el) => {
     const cs = getComputedStyle(el)
-    return { color: cs.color, style: cs.fontStyle, deco: cs.textDecorationLine }
+    return { color: cs.color, style: cs.fontStyle, deco: cs.textDecorationLine, weight: cs.fontWeight, size: cs.fontSize }
   })
   expect(linkStyle.color).toBe('rgb(153, 26, 47)')
   expect(linkStyle.style).toBe('italic')
   expect(linkStyle.deco).toContain('underline')
+  expect(linkStyle.weight).toBe('600')
+  expect(linkStyle.size).toBe('15.5px')
   // keyboard: focus inside the popover, Escape closes and returns focus to
   // the trigger without reopening the popover
   await link.focus()
   await page.keyboard.press('Escape')
-  await expect(details).toBeHidden()
+  await expect(details).toHaveCSS('opacity', '0')
   await expect(trigger).toBeFocused()
-  await expect(details).toBeHidden()
+  // stays closed — Escape closed it and nothing re-opens it without hover
+  await page.waitForTimeout(400)
+  await expect(details).toHaveCSS('opacity', '0')
 })
 
 test.describe('coarse pointer (touch) figure behaviour', () => {
   test.use({ hasTouch: true })
-  test('first tap opens popover without lightbox; outside tap closes; second tap opens lightbox', async ({ page, hasTouch }) => {
+  test('tap toggles the popover (.open class) without lightbox; outside tap closes; further tap opens lightbox', async ({ page, hasTouch }) => {
     test.skip(!hasTouch || (page.viewportSize()?.width ?? 1280) > 760, 'phone touch viewport only')
     await page.goto('/learning/catholic-history/')
     const fig = page.locator('[data-hist-fig]').first()
     const trigger = fig.locator('.fig-trigger')
     const details = fig.locator('.fig-details')
     const lightbox = page.locator('[data-testid="image-lightbox"]')
-    await expect(details).toBeHidden()
+    // hidden at rest (opacity-driven, mockup v4)
+    await expect(details).toHaveCSS('opacity', '0')
     await trigger.scrollIntoViewIfNeeded()
     const box = (await trigger.boundingBox())!
     const cx = box.x + box.width / 2
     const cy = box.y + box.height / 2
-    // first tap: popover opens, lightbox does not
+    // first tap: popover opens AND the mockup's .open class is toggled on,
+    // lightbox does not open
     await page.touchscreen.tap(cx, cy)
-    await expect(details).toBeVisible()
+    await expect(details).toHaveCSS('opacity', '1')
+    await expect(fig).toHaveClass(/open/)
+    await expect(details.locator('.fig-details-eyebrow')).toHaveText('Image details')
     await expect(lightbox).toBeHidden()
     // tapping outside closes the popover (left gutter, clear of every figure)
+    // and clears .open so the class never disagrees with the open state
     await page.touchscreen.tap(5, Math.floor(page.viewportSize()!.height * 0.6))
-    await expect(details).toBeHidden()
+    await expect(details).toHaveCSS('opacity', '0')
+    await expect(fig).not.toHaveClass(/open/)
     // tapping the trigger again reopens just the popover...
     await page.touchscreen.tap(cx, cy)
-    await expect(details).toBeVisible()
+    await expect(details).toHaveCSS('opacity', '1')
+    await expect(fig).toHaveClass(/open/)
     await expect(lightbox).toBeHidden()
     // ...and a further tap while it is open opens the lightbox
     await page.touchscreen.tap(cx, cy)
@@ -252,23 +294,19 @@ test('image details popover stays within the viewport at every figure', async ({
     const details = fig.locator('.fig-details')
     if ((await details.count()) === 0) continue
     await fig.scrollIntoViewIfNeeded()
-    // hover must not open it; an explicit click does (with the lightbox)
+    await expect(details).toHaveCSS('opacity', '0')
+    // hover opens the card directly below the image
     await fig.hover()
-    await page.waitForTimeout(150)
-    await expect(details).toBeHidden()
-    await fig.locator('.fig-trigger').click()
-    await expect(details).toBeVisible()
-    await page.keyboard.press('Escape') // dismiss the lightbox first
-    await expect(page.locator('[data-testid="image-lightbox"]')).toBeHidden()
-    await expect(details).toBeVisible()
+    await expect(details).toHaveCSS('opacity', '1')
     const box = (await details.boundingBox())!
     expect(box.x).toBeGreaterThanOrEqual(0)
     expect(box.x + box.width).toBeLessThanOrEqual(vw + 1)
-    // the clamp keeps an 8px viewport margin (1px tolerance for subpixels)
+    // the full-width card inherits the figure's own gutters (>=16px)
     expect(box.x).toBeGreaterThanOrEqual(7)
     expect(box.x + box.width).toBeLessThanOrEqual(vw - 7)
-    await page.keyboard.press('Escape') // now the details popover itself
-    await expect(details).toBeHidden()
+    // leaving the figure closes it again
+    await page.mouse.move(5, 5)
+    await expect(details).toHaveCSS('opacity', '0', { timeout: 2500 })
   }
 })
 

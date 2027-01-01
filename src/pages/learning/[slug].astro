@@ -391,28 +391,24 @@ const relatedBand = hasReferences ? 'band-alt' : band(groups.length)
   </script>
 
   <script is:inline>
-    // Click/tap-only popovers on Learning article pages (approved mockup
-    // 2027-01-01): "Image details" popovers and term/link-preview cards open
-    // ONLY on an explicit click/tap — never on hover, never on focus, never
-    // on scroll/load — so nothing covers the text while the reader scrolls.
+    // Article-page popover controller (mockup v4, Michael's correction pass).
     // The shared per-page behaviour (data-hist-fig details + data-term-popover
     // cards) is wired in Base.astro, which also renders the site footer and is
-    // off-limits for this change. This article-scoped controller therefore
-    // intercepts in the CAPTURE phase, which always runs before the shared
-    // target-phase listeners, so no header/footer file has to change:
-    //   1. trusted mouseenter/focus inside a figure or on a term link is
-    //      stopped, so the shared hover/focus openers never run (keyboard
-    //      readers still activate the trigger's own click with Enter/Space,
-    //      which IS an explicit activation);
-    //   2. trusted mouseleave on a term link is stopped too: a card the
-    //      reader opened stays until an explicit close (second activation,
-    //      click outside, Escape) instead of vanishing on hover-out;
-    //   3. a first click/tap on a term link opens its preview card in place
-    //      instead of navigating; activating it again (or its "Read more")
-    //      follows the link exactly as before;
-    //   4. figure clicks are untouched: coarse-pointer tap opens the details
-    //      popover alone, mouse/keyboard activation opens details + lightbox
-    //      — always explicit.
+    // off-limits here; this controller only adjusts the article pages:
+    //   1. FIGURE "Image details" popovers are back to the ORIGINAL article
+    //      behaviour Michael likes: hover opens them, mouse-leave closes them
+    //      (original grace), focus/tap/click also open — so NO hover/focus
+    //      interception happens for figures any more; the mockup presentation
+    //      (fade below the image) lives in learning.css.
+    //   2. On touch, a tap on the figure trigger toggles the mockup's .open
+    //      class on the figure; outside taps and Escape clear it so the class
+    //      never disagrees with the shared script's open state.
+    //   3. TERM / link-preview cards stay CLICK/TAP-ONLY (main pass): trusted
+    //      mouseenter/focus on a term link is stopped in the capture phase
+    //      (which always runs before the shared target-phase listeners), as is
+    //      mouseleave so an opened card persists until an explicit close; a
+    //      first click opens the card in place, activating it again (or its
+    //      "Read more") follows the link. Nothing anywhere opens on scroll.
     // Synthetic (untrusted) events pass through so the controller can ask the
     // shared script to render a card through its own mouseenter path.
     ;(() => {
@@ -420,9 +416,7 @@ const relatedBand = hasReferences ? 'band-alt' : band(groups.length)
         node instanceof Element && node.closest(selector) !== null
       const blockAutoOpen = (e) => {
         if (e.isTrusted === false) return
-        if (inside(e.target, '[data-hist-fig], [data-term-popover]')) {
-          e.stopImmediatePropagation()
-        }
+        if (inside(e.target, '[data-term-popover]')) e.stopImmediatePropagation()
       }
       document.addEventListener('mouseenter', blockAutoOpen, true)
       document.addEventListener('focus', blockAutoOpen, true)
@@ -434,6 +428,33 @@ const relatedBand = hasReferences ? 'band-alt' : band(groups.length)
         },
         true,
       )
+      // Touch: the figure trigger toggles .open on its figure (the shared
+      // script keeps opening/closing the details themselves as before).
+      document.addEventListener('click', (e) => {
+        if (e.isTrusted === false) return
+        const trigger = e.target instanceof Element ? e.target.closest('.fig-trigger') : null
+        const fig = trigger && inside(trigger, '[data-hist-fig]')
+          ? trigger.closest('[data-hist-fig]')
+          : null
+        if (fig) fig.classList.toggle('open')
+      })
+      const clearOpenFigs = (target) => {
+        document
+          .querySelectorAll('[data-hist-fig].open')
+          .forEach((fig) => {
+            if (!target || !(fig instanceof Element) || !fig.contains(target)) {
+              fig.classList.remove('open')
+            }
+          })
+      }
+      // Outside taps/clicks and Escape close the details AND clear .open, so
+      // the class always mirrors the shared script's open state.
+      document.addEventListener('pointerdown', (e) => {
+        if (e.target instanceof Element) clearOpenFigs(e.target)
+      })
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') clearOpenFigs(null)
+      })
       // First explicit activation of a term link opens the preview card;
       // later activations follow the link (the shared script then hides the
       // card itself, exactly as it does for its coarse-pointer tap path).
