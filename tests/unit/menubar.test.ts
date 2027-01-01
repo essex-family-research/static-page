@@ -106,10 +106,15 @@ describe('menubar v11: one shared component', () => {
     expect(menubarSource).not.toContain('bjmw123')
     // no probe fetches to invented session endpoints
     expect(menubarScript).not.toMatch(/fetch\s*\(/)
-    // Brave Shields: behaviour stays an inline script, styles ship with the page
+    // Brave Shields: behaviour stays an inline script, styles ship with the page;
+    // Base mounts both in the document so the shared CSS adjacent-sibling rule
+    // (.site-header + .page-behind) is not broken by a style tag between them.
+    const base = readSrc('layouts/Base.astro')
+    expect(base).toContain('<style is:global set:html={menubarCss} />')
+    expect(base).toContain('<script is:inline set:html={menubarScript} />')
     const menubarAstro = readSrc('components/Menubar.astro')
-    expect(menubarAstro).toContain('<script is:inline')
-    expect(menubarAstro).toContain('<style is:global')
+    expect(menubarAstro).not.toContain('<script is:inline')
+    expect(menubarAstro).not.toContain('<style is:global')
   })
 
   it('logo asset follows the repo public/ convention (webp + srcset, real alt)', () => {

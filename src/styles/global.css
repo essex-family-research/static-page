@@ -509,7 +509,8 @@ section.dark-cta .sub {
   .wrap {
     padding-inline: var(--shell-pad-sm);
   }
-  main {
+  main,
+  .site-header + .page-behind main {
     padding-bottom: var(--shell-bottom);
   }
   .tiles,

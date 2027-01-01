@@ -2,7 +2,12 @@
 import '../styles/global.css'
 import '../generated/design-system/tokens.css'
 import Menubar from '../components/Menubar.astro'
-import { footerCss, renderFooter } from '../generated/design-system/adapters/astro.mjs'
+import {
+  footerCss,
+  menubarCss,
+  menubarScript,
+  renderFooter,
+} from '../generated/design-system/adapters/astro.mjs'
 // Per-page social/SEO metadata: every page passes its own title, description,
 // canonical URL and first/hero image so shared links show image+description+URL.
 const {
@@ -49,6 +54,7 @@ const footerHtml = renderFooter({})
     <meta name="twitter:image" content={ogImageAbsolute} />
     <meta name="twitter:image:alt" content={ogImageAlt} />
     <title>{title}</title>
+    <style is:global set:html={menubarCss} />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -64,6 +70,7 @@ const footerHtml = renderFooter({})
     <Fragment set:html={footerHtml} />
     <style is:global set:html={footerCss} />
     </div><!-- /.page-behind -->
+    <script is:inline set:html={menubarScript} />
 
     <script is:inline>
       // Reveal on scroll — restrained fade/rise + light stagger (approved

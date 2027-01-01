@@ -12,8 +12,9 @@ off-system styles.
   `scripts/check-design-system.mjs`.
 - Run `pnpm design-system:check`; CI also verifies the official release
   manifest. Never edit generated artifacts or the lock by hand.
-- Phase 1 adds pins/checks only; no live page UI changes to shared
-  Menubar/Footer or editorial CSS until owner-approved Phase 2+.
+- Phase 1 adds pins/checks only; Phase 2 (static-page PR #14) adopts the
+  shared Menubar/Footer and canonical navigation; editorial CSS adoption
+  remains Phase 3+.
 
 ## Principles (from the approved homepage)
 - Apple-style: generous whitespace, quiet surfaces, content first.

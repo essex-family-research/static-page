@@ -2,11 +2,7 @@
 // Menubar v11 thin Astro adapter. Markup, CSS, navigation configuration and
 // behaviour come from the pinned Shared Design System artifacts; this file
 // only supplies the site's environment URLs and the real session model.
-import {
-  menubarCss,
-  menubarScript,
-  renderMenubar,
-} from '../generated/design-system/adapters/astro.mjs'
+import { renderMenubar } from '../generated/design-system/adapters/astro.mjs'
 
 const COMMUNITY = 'https://essexfr-platform-preview.wudessex.workers.dev'
 const AUTH = {
@@ -30,5 +26,3 @@ const menubarHtml = renderMenubar({
 })
 ---
 <Fragment set:html={menubarHtml} />
-<style is:global set:html={menubarCss} />
-<script is:inline set:html={menubarScript} />
