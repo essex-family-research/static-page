@@ -48,7 +48,7 @@ test('renders all sections, headings and anchors', async ({ page }) => {
   // not part of the approved v11 menubar (mockup has no Blog entry) — it
   // stays reachable from the footer nav. .first(): "Parishes" intentionally
   // reuses the Maps target as the closest real parish-browsing route.
-  for (const href of ['https://essexfr.org/maps', 'https://essexfr.org/wills'])
+  for (const href of ['/maps/', '/wills/'])
     await expect(page.locator(`header.site-header #mega-collections a[href="${href}"]`).first()).toBeAttached()
   await expect(page.locator('footer a[href="https://essexfr.org/blog"]').first()).toBeAttached()
 })
@@ -411,12 +411,14 @@ test('footer: silver band, single nav system, Explore/About/Sources, copyright l
   const foot = page.locator('footer')
   const bg = await foot.evaluate((el) => getComputedStyle(el).backgroundImage)
   expect(bg).toContain('linear-gradient')
-  // single nav system — the duplicated link row is not displayed
-  await expect(foot.locator('.foot-links')).toHaveCSS('display', 'none')
+  // single nav system — no duplicated hidden link row in the shared Footer
+  await expect(foot.locator('.foot-links')).toHaveCount(0)
   for (const h of ['Explore', 'About', 'Sources']) await expect(foot.getByRole('heading', { name: h })).toBeAttached()
   await expect(foot.locator('.foot-cols')).toHaveCount(1)
   await expect(foot.locator('.foot-note')).toHaveText(
     '© Essex Family Research · Wood Surname of Essex. Parish maps, wills and stories from centuries of Essex life.')
+  await expect(foot.locator('.foot-cols a[href="/maps/"]')).toBeAttached()
+  await expect(foot.locator('.foot-cols a[href="/wills/"]')).toBeAttached()
   await expect(foot.locator('.foot-cols a[href="/learning/"]')).toBeAttached()
   await expect(foot.locator('.foot-cols a[href="/mysteries/"]')).toBeAttached()
 })
@@ -448,7 +450,7 @@ test('mobile drawer: burger opens 7-item menu, closes via button/Escape/link', a
   // Home, Collections (Maps/Wills), Learning, Mysteries (3 sublinks),
   // Community, Sign in, Create account
   await expect(panel.locator('a')).toHaveCount(10)
-  for (const href of ['/', 'https://essexfr.org/maps', 'https://essexfr.org/wills', '/learning/', '/mysteries/#core-parishes', '/mysteries/#ring-project', '/mysteries/', 'https://essexfr-platform-preview.wudessex.workers.dev/community', 'https://essexfr-platform-preview.wudessex.workers.dev/wall/login', 'https://essexfr-platform-preview.wudessex.workers.dev/wall/signup'])
+  for (const href of ['/', '/maps/', '/wills/', '/learning/', '/mysteries/#core-parishes', '/mysteries/#ring-project', '/mysteries/', 'https://essexfr-platform-preview.wudessex.workers.dev/community', 'https://essexfr-platform-preview.wudessex.workers.dev/wall/login', 'https://essexfr-platform-preview.wudessex.workers.dev/wall/signup'])
     await expect(panel.locator(`a[href="${href}"]`)).toBeAttached()
   // Escape closes and returns focus to the toggle
   await page.keyboard.press('Escape')
