@@ -4,6 +4,17 @@ Michael, 2026-12-19. The approved Homepage is the reference standard.
 Homepage, Learning, Mysteries and Blog MUST share one design system; no
 off-system styles.
 
+## Canonical Engineering Standards and Shared Design System pin (Phase 1)
+
+- Canonical Engineering Standards **v1.0.0** and Shared Design System
+  **v1.0.0** are pinned in `docs/design-system-pin.md` with generated artifacts
+  under `src/generated/design-system/`, `design-system.lock.json` and
+  `scripts/check-design-system.mjs`.
+- Run `pnpm design-system:check`; CI also verifies the official release
+  manifest. Never edit generated artifacts or the lock by hand.
+- Phase 1 adds pins/checks only; no live page UI changes to shared
+  Menubar/Footer or editorial CSS until owner-approved Phase 2+.
+
 ## Principles (from the approved homepage)
 - Apple-style: generous whitespace, quiet surfaces, content first.
 - Solid-black titles with per-character entrance animation, a distinct

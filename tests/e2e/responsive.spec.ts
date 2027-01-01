@@ -27,8 +27,13 @@ test('responsive layout at this viewport', async ({ page }, testInfo) => {
   await expect(page.locator('#mega-mobile a')).toHaveCount(10)
   const heroBox = await page.locator('.hero').boundingBox()
   expect(heroBox!.width).toBeLessThanOrEqual(vw + 1)
-  const h1Size = await page.locator('h1').evaluate((el) => parseFloat(getComputedStyle(el).fontSize))
-  const h2Size = await page.locator('h2').first().evaluate((el) => parseFloat(getComputedStyle(el).fontSize))
+  const h1Size = await page
+    .locator('h1')
+    .evaluate((el) => parseFloat(getComputedStyle(el).fontSize))
+  const h2Size = await page
+    .locator('h2')
+    .first()
+    .evaluate((el) => parseFloat(getComputedStyle(el).fontSize))
   if (vw <= 760) {
     // Titles scale down materially on mobile, balanced wrapping (mockup: h1
     // clamp(34px,8.4vw,38px); family h2 serif clamp(30px,3.6vw,44px)).
@@ -47,10 +52,40 @@ test('responsive layout at this viewport', async ({ page }, testInfo) => {
     expect(h2Size).toBeLessThanOrEqual(44)
   }
   expect(h1Size).toBeGreaterThanOrEqual(28)
-  // Every image fits the viewport
-  const imgOverflow = await page.evaluate(() =>
-    [...document.images].every((i) => i.getBoundingClientRect().width <= innerWidth + 1),
-  )
+  // Every image fits the viewport visually. An image may be wider than the
+  // viewport only while a transform animation (Ken Burns) is running inside
+  // an ancestor that clips it (e.g. .pillar with overflow:hidden); the
+  // document must still have no horizontal scroll (asserted above) and the
+  // clipping ancestor itself must fit. This checks visual overflow without
+  // depending on animation timing or weakening the layout assertion.
+  const imgOverflow = await page.evaluate(() => {
+    const clipsOverflowX = (el: Element): boolean => {
+      const x = getComputedStyle(el).overflowX
+      if (x === 'hidden' || x === 'clip') return true
+      // An auto/scroll ancestor is only a clip when it has no horizontal scroll.
+      return (x === 'auto' || x === 'scroll') && el.scrollWidth <= el.clientWidth + 1
+    }
+    return [...document.images].every((img) => {
+      const rect = img.getBoundingClientRect()
+      if (rect.width <= innerWidth + 1) return true
+      // Fixed-position elements are not clipped by ancestor overflow.
+      if (getComputedStyle(img).position === 'fixed') return false
+      let clip = img.parentElement
+      while (
+        clip &&
+        clip !== document.body &&
+        clip !== document.documentElement &&
+        !clipsOverflowX(clip)
+      ) {
+        clip = clip.parentElement
+      }
+      // The document body/root overflow-x: clip is not a substitute for an
+      // actual visual card/container clip: an oversized image elsewhere must fail.
+      if (!clip || clip === document.body || clip === document.documentElement) return false
+      const clipRect = clip.getBoundingClientRect()
+      return clipRect.left >= -1 && clipRect.right <= innerWidth + 1
+    })
+  })
   expect(imgOverflow).toBe(true)
   // Hero: video stays inside the hero frame; copy column never wider than hero
   const fits = await page.evaluate(() => {
@@ -66,7 +101,9 @@ test('responsive layout at this viewport', async ({ page }, testInfo) => {
   expect(fits.copyInside).toBe(true)
   // Bento card heights: wide card >= pair cards, mockup minimums honoured
   const heights = await page.evaluate(() => {
-    const cards = [...document.querySelectorAll('.pillar')].map((c) => c.getBoundingClientRect().height)
+    const cards = [...document.querySelectorAll('.pillar')].map(
+      (c) => c.getBoundingClientRect().height,
+    )
     return { first: cards[0], pair: cards[1] }
   })
   if (vw <= 760) {
@@ -95,5 +132,8 @@ test('responsive layout at this viewport', async ({ page }, testInfo) => {
     scrollTo(0, 0)
   })
   await page.waitForTimeout(600)
-  await page.screenshot({ path: `tests/screenshots/home-${testInfo.project.name}-full.png`, fullPage: true })
+  await page.screenshot({
+    path: `tests/screenshots/home-${testInfo.project.name}-full.png`,
+    fullPage: true,
+  })
 })

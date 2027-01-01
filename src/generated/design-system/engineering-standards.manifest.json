@@ -1,0 +1,27 @@
+{
+  "artifact": {
+    "bytes": 11705,
+    "path": "engineering-standards.md",
+    "sha256": "74a3df8af57d9291f21e7c5701944d2853b7574532e0e6245cbcaa12d7c28c5e"
+  },
+  "checkScript": {
+    "bytes": 20066,
+    "path": "check-design-system.mjs",
+    "sha256": "17b00253742e360e9df08906803bbed74c242087f517e881834cea54a483ab6d"
+  },
+  "designSystemVersion": "1.0.0",
+  "generatorVersion": "1.0.0",
+  "instructions": {
+    "check": "In essexfr-design-system run: npm run check",
+    "regenerate": "In essexfr-design-system run: npm run generate",
+    "updateConsumer": "Copy dist/engineering-standards.md, dist/engineering-standards.manifest.json and dist/check-design-system.mjs to the consumer standards pin location, update the standards lock and run the standards check."
+  },
+  "layoutContractVersion": "1.0.0",
+  "package": "engineering-standards",
+  "schemaVersion": 1,
+  "sourcePath": "docs/engineering-standards.md",
+  "sourceRef": "1.0.0+tree.a84aca5f91bd8f964653c32af6755f2ac662044197bf04b805151ceb1e9b2e21",
+  "sourceTreeSha256": "a84aca5f91bd8f964653c32af6755f2ac662044197bf04b805151ceb1e9b2e21",
+  "standardsVersion": "1.0.0",
+  "version": "1.0.0"
+}

@@ -1,0 +1,253 @@
+{
+  "meta": {
+    "artifact": "navigation.json",
+    "designSystemVersion": "1.0.0",
+    "generatorVersion": "1.0.0",
+    "instructions": {
+      "check": "In essexfr-design-system run: npm run check",
+      "regenerate": "In essexfr-design-system run: npm run generate",
+      "updateConsumer": "Copy dist/ artifacts to the consumer generated directory, copy dist/check-design-system.mjs to scripts/check-design-system.mjs, update design-system.lock.json and run the consumer design-system:check script."
+    },
+    "layoutContractVersion": "1.0.0",
+    "sourceRef": "1.0.0+tree.a84aca5f91bd8f964653c32af6755f2ac662044197bf04b805151ceb1e9b2e21",
+    "sourceTreeSha256": "a84aca5f91bd8f964653c32af6755f2ac662044197bf04b805151ceb1e9b2e21",
+    "standardsVersion": "1.0.0",
+    "version": "1.0.0"
+  },
+  "navigation": {
+    "brand": {
+      "ariaLabel": "Essex Family Research — home",
+      "homeHref": "/",
+      "logo": {
+        "alt": "Essex Family Research logo",
+        "height": 36,
+        "sizes": "36px",
+        "src": "/wood-logo-288.webp",
+        "srcset": "/wood-logo-144.webp 144w, /wood-logo-288.webp 288w",
+        "width": 36
+      },
+      "name": "Essex Family Research"
+    },
+    "footer": {
+      "brandHref": "/",
+      "brandLogo": {
+        "alt": "",
+        "height": 36,
+        "src": "/logo-wood.svg",
+        "width": 36
+      },
+      "brandName": "Essex Family Research",
+      "columns": [
+        {
+          "links": [
+            {
+              "href": "/maps/",
+              "label": "Parish maps"
+            },
+            {
+              "href": "/wills/",
+              "label": "Historic wills"
+            },
+            {
+              "href": "/learning/",
+              "label": "Learning guides"
+            },
+            {
+              "href": "/mysteries/",
+              "label": "Unsolved mysteries"
+            }
+          ],
+          "title": "Explore"
+        },
+        {
+          "links": [
+            {
+              "href": "https://essexfr.org/about",
+              "label": "Our family story"
+            },
+            {
+              "href": "https://essexfr.org/blog",
+              "label": "Blog"
+            },
+            {
+              "href": "https://essexfr.org/contact",
+              "label": "Contact us"
+            },
+            {
+              "href": "https://essexfr.org/account",
+              "label": "Create free account"
+            }
+          ],
+          "title": "About"
+        },
+        {
+          "text": "Parish registers, wills and land records for Essex families before 1852, researched family to family.",
+          "title": "Sources"
+        }
+      ],
+      "note": "© Essex Family Research · Wood Surname of Essex. Parish maps, wills and stories from centuries of Essex life."
+    },
+    "labels": {
+      "accountHeading": "Your account",
+      "accountKicker": "Account",
+      "accountMenu": "Account menu",
+      "community": "Community",
+      "mobileMenu": "Menu",
+      "notifications": "Notifications",
+      "profile": "Profile",
+      "sessionHeading": "Session",
+      "signIn": "Sign in",
+      "signOut": "Sign Out",
+      "signUp": "Create account"
+    },
+    "megas": {
+      "collections": {
+        "id": "collections",
+        "label": "Collections",
+        "sections": [
+          {
+            "kicker": "Explore Collections",
+            "links": [
+              {
+                "href": "/maps/",
+                "label": "Maps"
+              },
+              {
+                "href": "/wills/",
+                "label": "Wills"
+              }
+            ],
+            "variant": "big"
+          },
+          {
+            "kicker": "Browse",
+            "links": [
+              {
+                "href": "https://essexfr.org/search",
+                "label": "Search all records"
+              },
+              {
+                "href": "/maps/",
+                "label": "Parishes"
+              },
+              {
+                "href": "https://www.essexarchivesonline.co.uk/",
+                "label": "Archives"
+              }
+            ],
+            "variant": "small"
+          },
+          {
+            "kicker": "More from Collections",
+            "links": [
+              {
+                "href": "/wills/",
+                "label": "How to read a will"
+              },
+              {
+                "href": "/learning/phillimore-atlas-and-the-borders-of-essex/",
+                "label": "Map guides"
+              },
+              {
+                "href": "https://essexfr.org/contact",
+                "label": "Request help"
+              }
+            ],
+            "variant": "small"
+          }
+        ],
+        "trigger": "button"
+      },
+      "mysteries": {
+        "id": "mysteries",
+        "label": "Mysteries",
+        "sections": [
+          {
+            "kicker": "Explore Mysteries",
+            "links": [
+              {
+                "href": "/mysteries/#core-parishes",
+                "label": "Core Parishes"
+              },
+              {
+                "href": "/mysteries/#ring-project",
+                "label": "Ring Project"
+              },
+              {
+                "href": "/mysteries/",
+                "label": "All Mysteries"
+              }
+            ],
+            "variant": "big"
+          },
+          {
+            "kicker": "Browse",
+            "links": [
+              {
+                "href": "/mysteries/#reports",
+                "label": "Unsolved cases"
+              },
+              {
+                "href": "/mysteries/#downloads",
+                "label": "New evidence"
+              }
+            ],
+            "variant": "small"
+          },
+          {
+            "kicker": "More from Mysteries",
+            "links": [
+              {
+                "href": "/learning/#research-strategies",
+                "label": "Research methods"
+              },
+              {
+                "href": "",
+                "hrefPlaceholder": "community",
+                "label": "Contribute a clue"
+              }
+            ],
+            "variant": "small"
+          }
+        ],
+        "trigger": "button"
+      }
+    },
+    "primary": [
+      {
+        "activeFor": "home",
+        "href": "/",
+        "id": "home",
+        "label": "Home",
+        "type": "link"
+      },
+      {
+        "id": "collections",
+        "label": "Collections",
+        "menuId": "collections",
+        "type": "mega"
+      },
+      {
+        "activeFor": "learning",
+        "href": "/learning/",
+        "id": "learning",
+        "label": "Learning",
+        "type": "link"
+      },
+      {
+        "activeFor": "mysteries",
+        "id": "mysteries",
+        "label": "Mysteries",
+        "menuId": "mysteries",
+        "type": "mega"
+      },
+      {
+        "href": "",
+        "hrefPlaceholder": "community",
+        "id": "community",
+        "label": "Community",
+        "type": "link"
+      }
+    ]
+  }
+}

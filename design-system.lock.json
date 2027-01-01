@@ -1,0 +1,100 @@
+{
+  "artifacts": [
+    {
+      "bytes": 1356,
+      "path": "adapters/astro.mjs",
+      "sha256": "3e8a6bbdb3b2652e59b550e71027f195ccfa9f8c2dd556e9de6379fadc92cb85"
+    },
+    {
+      "bytes": 1361,
+      "path": "adapters/worker.mjs",
+      "sha256": "38bf70a1e62427b3e69f99bf7b2052c7c422a495807b823fed388614a9b84fef"
+    },
+    {
+      "bytes": 4244,
+      "path": "editorial.css",
+      "sha256": "eec03273176ff91d57da07168db6966e8ad029fefb67aeff999c0b51937e961a"
+    },
+    {
+      "bytes": 1158,
+      "path": "engineering-standards.manifest.json",
+      "sha256": "fb15b94f48d3c36e96f241cebd7201eec7e71d243343698d8ae3483593eee007"
+    },
+    {
+      "bytes": 11705,
+      "path": "engineering-standards.md",
+      "sha256": "74a3df8af57d9291f21e7c5701944d2853b7574532e0e6245cbcaa12d7c28c5e"
+    },
+    {
+      "bytes": 3034,
+      "path": "footer.css",
+      "sha256": "312c7f794fd56c57b0538e5e68b9f358ce8ae9cd26179dfdb029993004a7aa41"
+    },
+    {
+      "bytes": 11827,
+      "path": "footer.mjs",
+      "sha256": "c9c66e45e5e2e52d1c99217471dfd43a6eee791634a96e9228ef64b2d0309b8a"
+    },
+    {
+      "bytes": 3328,
+      "path": "icons.json",
+      "sha256": "169ddc28480d3eca4be1b580365bbe42a6adcc68af3fc89d655e0b1eaef7be93"
+    },
+    {
+      "bytes": 9848,
+      "path": "icons.mjs",
+      "sha256": "e6a76fe6a1c8ab735009c1f8d5d6d8e50a6bc165c1f6cd5598a71a7be4868ff5"
+    },
+    {
+      "bytes": 3214,
+      "path": "manifest.json",
+      "sha256": "0e0eedca6e288217ce1212f4b820b6b1fc3abb3bac959a206d0b54767b9776cd"
+    },
+    {
+      "bytes": 5314,
+      "path": "menubar-behaviour.mjs",
+      "sha256": "05954e755b67f648609660f5a5082c3e4e2252fb4bc1e3fb72f26b14a11530bc"
+    },
+    {
+      "bytes": 7176,
+      "path": "menubar.css",
+      "sha256": "7444991407184631eeac36fa005f01f526e81318fd7ee9b65255c911a165531d"
+    },
+    {
+      "bytes": 27686,
+      "path": "menubar.mjs",
+      "sha256": "298881762ac088a346ea7bf69da6bd86d3d30fc1fb3e9ab4bca74a177ad73cd7"
+    },
+    {
+      "bytes": 6943,
+      "path": "navigation.json",
+      "sha256": "5501c4f244982dd80ba8a18dc6d72c2254ac634162341181f4eacfc72add28e2"
+    },
+    {
+      "bytes": 3120,
+      "path": "tokens.css",
+      "sha256": "8b05a8a92ff0f91cc23c9d320b49fbe54b5bb2456312bd9ebd4d8b3e3da578c9"
+    },
+    {
+      "bytes": 11180,
+      "path": "tokens.json",
+      "sha256": "4b0702ac4958004eff50b22c20199efd658cb640fa1530fb537065d95723b68e"
+    }
+  ],
+  "checkScript": {
+    "bytes": 20066,
+    "path": "scripts/check-design-system.mjs",
+    "sha256": "17b00253742e360e9df08906803bbed74c242087f517e881834cea54a483ab6d"
+  },
+  "designSystemVersion": "1.0.0",
+  "generatedDir": "src/generated/design-system",
+  "generatorVersion": "1.0.0",
+  "layoutContractVersion": "1.0.0",
+  "manifestSha256": "0e0eedca6e288217ce1212f4b820b6b1fc3abb3bac959a206d0b54767b9776cd",
+  "package": "design-system",
+  "schemaVersion": 1,
+  "sourceRef": "1.0.0+tree.a84aca5f91bd8f964653c32af6755f2ac662044197bf04b805151ceb1e9b2e21",
+  "sourceTreeSha256": "a84aca5f91bd8f964653c32af6755f2ac662044197bf04b805151ceb1e9b2e21",
+  "standardsVersion": "1.0.0",
+  "version": "1.0.0"
+}
