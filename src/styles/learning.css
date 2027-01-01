@@ -1401,3 +1401,95 @@ sup.cite a:hover {
     max-height: 440px;
   }
 }
+
+/* --- Approved article layout pass (mockup 2027-01-01, Learning articles) --- */
+
+/* Floating table of contents pill (work item 1). The mockup's small black
+   pill replaces the round 44px trigger from global.css WITHOUT editing that
+   shared stylesheet: fixed bottom-left at 18px, #111 background, 999px
+   radius, 12px 18px padding and a visible "☰ Table of contents" label
+   (the list icon + label in ArticleToc.astro). Collapsed by default and
+   click/tap-only (script in the component), so the pill never covers
+   article text unless the reader opens it. The panel now opens ABOVE the
+   pill so a wide pill never pushes it past the right viewport edge. The
+   container carries data-article-toc, which lifts these overrides above the
+   equal-specificity .article-toc rules in global.css whatever the bundle
+   order is. */
+.article-toc[data-article-toc] {
+  bottom: 18px;
+  left: 18px;
+}
+.article-toc .article-toc-btn {
+  width: auto;
+  height: auto;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: #111;
+}
+.article-toc-label {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #fff;
+  white-space: nowrap;
+}
+.article-toc .article-toc-panel {
+  bottom: calc(100% + 12px);
+  left: 0;
+}
+
+/* Standard side figure (work item 2): every in-article side figure is the
+   SAME 450x300px plate — aspect 3:2, object-fit cover, 14px radius, 44px
+   gutter — with the strict left/right rhythm enforced in [slug].astro.
+   Scoped to Learning article bodies so the shared ArticleFigure rules in
+   global.css keep their meaning on every other page. Document plates
+   (fig-doc) and JS-centred plates (fig-center) keep their natural aspect;
+   heroes, pairs and bios are layout 'full' and never match. From 761px the
+   rail is min(450px, 52%) so the spread never gets squeezed on tablet;
+   the magazine script in [slug].astro applies the same values inline. */
+.article-body > .fig-left:not(.fig-doc, .fig-center),
+.article-body > .fig-right:not(.fig-doc, .fig-center) {
+  float: none;
+  width: min(450px, 100%);
+  margin: 24px auto;
+}
+.article-body > .fig-left:not(.fig-doc, .fig-center) .fig-frame,
+.article-body > .fig-right:not(.fig-doc, .fig-center) .fig-frame {
+  aspect-ratio: 3 / 2;
+  border-radius: 14px;
+}
+.article-body > .fig-left:not(.fig-doc, .fig-center) .fig-frame img,
+.article-body > .fig-right:not(.fig-doc, .fig-center) .fig-frame img {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: none;
+  object-fit: cover;
+  border-radius: 14px;
+}
+@media (width >= 761px) {
+  .article-body > .fig-left:not(.fig-doc, .fig-center) {
+    float: left;
+    width: min(450px, 52%);
+    margin: 6px 44px 18px 0;
+  }
+  .article-body > .fig-right:not(.fig-doc, .fig-center) {
+    float: right;
+    width: min(450px, 52%);
+    margin: 6px 0 18px 44px;
+  }
+}
+
+/* Scroll offset for article anchors (work item 5): headings and reference
+   entries already carry scroll-margin-top above; sections, tables, charts
+   and figures get the same 76px so nothing they are the target of lands
+   under the fixed 52px menubar. The offset lives entirely in the article's
+   CSS — the header component is untouched. */
+.article-section,
+.article-body table,
+.article-body .table-fig,
+.article-body .pie-fig,
+.article-body .fig {
+  scroll-margin-top: 76px;
+}

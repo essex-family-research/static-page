@@ -1,13 +1,16 @@
 ---
 // Floating table of contents for Library/Blog article pages.
-// Replaces the old in-article "IN THIS ARTICLE" block: a fixed round black
-// button in the bottom-left corner expands into a black popover panel with the
+// Replaces the old in-article "IN THIS ARTICLE" block: a fixed small black
+// PILL button labelled "☰ Table of contents" in the bottom-left corner
+// (approved mockup 2027-01-01) expands into a black popover panel with the
 // article's own headings (h2, plus h3 subheads when the article uses them).
-// Hover opens; leaving the mouse closes after a short grace delay. While open
-// the button icon switches to an X that closes the panel immediately.
-// Fewer than two headings -> no button and no old block at all.
-// Behaviour lives in the inline script below (hover/focus/tap, scroll spy,
-// one-time auto-preview 3s after load); shared styles live in global.css.
+// Collapsed by default and NEVER auto-opens: no load/scroll auto-preview, no
+// hover-open, no focus-open — the panel opens only on an explicit click/tap,
+// and closes via its own control (the button, showing an X while open), a
+// link click, a click outside, or Escape. Fewer than two headings -> no
+// button and no old block at all. Behaviour lives in the inline script below
+// (click/tap toggle + scroll spy); the pill's mockup styles override the
+// round trigger from global.css inside learning.css (article CSS only).
 interface TocHeading {
   id: string
   text: string
@@ -35,6 +38,7 @@ const show = items.length >= 2
         <circle cx="4" cy="18" r="1" fill="currentColor" stroke="none"></circle>
         <path d="M9 6h11M9 12h11M9 18h11"></path>
       </svg>
+      <span class="article-toc-label" aria-hidden="true">Table of contents</span>
       <svg class="article-toc-icon article-toc-icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
         <path d="M6 6l12 12M18 6L6 18"></path>
       </svg>
@@ -66,11 +70,6 @@ const show = items.length >= 2
     const roots = Array.from(document.querySelectorAll('[data-article-toc]'))
     if (!roots.length) return
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const coarsePointer = window.matchMedia('(hover: none)')
-    const AUTO_DELAY = 3000
-    const AUTO_CLOSE_DELAY = 3000
-    const HOVER_CLOSE_DELAY = 600
-    const AUTO_SCROLL_LIMIT = 200
     const SPY_THRESHOLD = 120
 
     roots.forEach((root) => {
@@ -86,17 +85,12 @@ const show = items.length >= 2
       // while the menubar's .page-behind is transformed/filtered.
       document.body.appendChild(root)
 
+      // Approved mockup 2027-01-01: the pill is collapsed by default and
+      // opens ONLY on an explicit click/tap on the button. There is no
+      // auto-preview (load/scroll), no hover-open and no focus-open, so the
+      // panel never covers article text unless the reader asked for it.
       let open = false
-      let source = null
       let focusInside = false
-      let suppressFocusOpen = false
-      let pointerAt = 0
-      let pointerType = null
-      let autoOpenTimer = null
-      let autoCloseTimer = null
-      let hoverCloseTimer = null
-      let autoPreviewDone = false
-      let autoPreviewCancelled = false
       let spyFrame = 0
 
       const apply = () => {
@@ -106,111 +100,38 @@ const show = items.length >= 2
         if (open) panel.removeAttribute('inert')
         else panel.setAttribute('inert', '')
       }
-      const show = (nextSource) => {
-        // Keyboard focus keeps control: a passing mouse must not replace the
-        // focus source and close a panel the focused user is navigating.
-        if (open && source === 'focus' && nextSource === 'hover') return
+      const show = () => {
         open = true
-        source = nextSource
         apply()
-      }
-      const clearHoverClose = () => {
-        if (hoverCloseTimer) {
-          clearTimeout(hoverCloseTimer)
-          hoverCloseTimer = null
-        }
       }
       const hide = () => {
-        clearHoverClose()
         if (!open) return
         open = false
-        source = null
         apply()
-      }
-      const cancelAutoPreview = () => {
-        if (autoOpenTimer) {
-          clearTimeout(autoOpenTimer)
-          autoOpenTimer = null
-        }
-        if (autoCloseTimer) {
-          clearTimeout(autoCloseTimer)
-          autoCloseTimer = null
-        }
-        autoPreviewCancelled = true
       }
       const focusButton = () => {
         if (document.activeElement === button) return
-        suppressFocusOpen = true
         button.focus({ preventScroll: true })
-        setTimeout(() => {
-          suppressFocusOpen = false
-        }, 0)
       }
-      const recentPointer = () => Date.now() - pointerAt < 700
 
-      // --- Desktop hover (opens immediately, closes after a grace delay) ---
-      root.addEventListener('pointerenter', (e) => {
-        if (e.pointerType !== 'mouse') return
-        clearHoverClose()
-        cancelAutoPreview()
-        show('hover')
+      // --- Explicit activation only: click/tap toggles the panel ---
+      button.addEventListener('click', () => {
+        if (open) hide()
+        else show()
       })
-      root.addEventListener('pointerleave', (e) => {
-        if (e.pointerType !== 'mouse') return
-        clearHoverClose()
-        if (source !== 'hover') return
-        hoverCloseTimer = setTimeout(() => {
-          hoverCloseTimer = null
-          if (source === 'hover') hide()
-        }, HOVER_CLOSE_DELAY)
-      })
-
-      // --- Keyboard focus / touch toggle ---
-      root.addEventListener('focusin', () => {
-        clearHoverClose()
-        cancelAutoPreview()
-        focusInside = true
-        if (suppressFocusOpen) {
-          suppressFocusOpen = false
-          return
-        }
-        // A tap focuses the button too; let the click handler toggle it.
-        if (recentPointer()) return
-        show('focus')
-      })
+      // Keyboard focus moves around the open panel but never OPENS it; it
+      // closes when focus leaves the component entirely.
       root.addEventListener('focusout', (e) => {
         focusInside = root.contains(e.relatedTarget)
-        if (!focusInside && source === 'focus') hide()
+        if (!focusInside) hide()
       })
-      root.addEventListener('pointerdown', (e) => {
-        clearHoverClose()
-        pointerAt = Date.now()
-        pointerType = e.pointerType || 'mouse'
-        cancelAutoPreview()
-      })
-      button.addEventListener('click', () => {
-        const type = recentPointer() ? pointerType : 'keyboard'
-        const isTap = type === 'touch' || type === 'pen' || (type === 'mouse' && coarsePointer.matches)
-        cancelAutoPreview()
-        clearHoverClose()
-        // While open the button shows an X: activating it closes immediately.
-        if (open) {
-          hide()
-          return
-        }
-        if (isTap) show('tap')
-        else if (type === 'keyboard') show('focus')
-        else show('hover')
-      })
+      // Click outside closes.
       document.addEventListener('pointerdown', (e) => {
-        if (!root.contains(e.target) && open) {
-          cancelAutoPreview()
-          hide()
-        }
+        if (!root.contains(e.target) && open) hide()
       })
+      // Escape closes and returns focus to the button.
       document.addEventListener('keydown', (e) => {
         if (e.key !== 'Escape' || !open) return
-        cancelAutoPreview()
         const hadFocus = panel.contains(document.activeElement)
         hide()
         if (hadFocus) focusButton()
@@ -222,7 +143,6 @@ const show = items.length >= 2
           const target = targets[i]
           if (!target) return
           e.preventDefault()
-          cancelAutoPreview()
           target.scrollIntoView({
             behavior: reducedMotion.matches ? 'auto' : 'smooth',
             block: 'start',
@@ -271,37 +191,6 @@ const show = items.length >= 2
       window.addEventListener('resize', requestSpy)
       window.addEventListener('load', requestSpy)
       updateActive()
-
-      // --- One-time auto-preview: load -> 3s -> open -> 3s -> close ---
-      const scheduleAutoPreview = () => {
-        if (autoPreviewCancelled || autoPreviewDone || reducedMotion.matches) return
-        autoOpenTimer = setTimeout(() => {
-          autoOpenTimer = null
-          if (autoPreviewCancelled || autoPreviewDone || reducedMotion.matches) return
-          if (window.scrollY > AUTO_SCROLL_LIMIT) {
-            autoPreviewCancelled = true
-            return
-          }
-          autoPreviewDone = true
-          show('auto')
-          autoCloseTimer = setTimeout(() => {
-            autoCloseTimer = null
-            if (!autoPreviewCancelled && open && source === 'auto') hide()
-          }, AUTO_CLOSE_DELAY)
-        }, AUTO_DELAY)
-      }
-      // Scrolling down significantly before the preview fires cancels it.
-      window.addEventListener(
-        'scroll',
-        () => {
-          if (!autoPreviewDone && !autoPreviewCancelled && window.scrollY > AUTO_SCROLL_LIMIT) {
-            cancelAutoPreview()
-          }
-        },
-        { passive: true },
-      )
-      if (document.readyState === 'complete') scheduleAutoPreview()
-      else window.addEventListener('load', scheduleAutoPreview, { once: true })
     })
   })()
 </script>

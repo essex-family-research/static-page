@@ -20,7 +20,26 @@ export function getStaticPaths() {
 const { article: a } = Astro.props as { article: CatalogArticle }
 const hero = heroImageFor(a)
 const related = relatedArticles(a)
-const blocks = bodyBlocks(a)
+const bodyBlocksRaw = bodyBlocks(a)
+// Standard side-figure rhythm (approved mockup 2027-01-01): in-article side
+// figures alternate left/right STRICTLY in document order down the whole
+// article — text-left/image-right, then image-left/text-right, and so on.
+// The catalog already alternates for every current article (Places of
+// Worship is the reference pattern); this template-level pass guarantees the
+// rhythm for all Learning articles regardless of per-article data, keeping
+// each figure's authored side only when it differs from its predecessor.
+// Full-width figures, figure pairs and bio portraits are layout 'full' and
+// stay out of the sequence.
+let previousSide: 'left' | 'right' | null = null
+const blocks: CatalogBlock[] = bodyBlocksRaw.map((b) => {
+  if (b.type !== 'figure') return b
+  const authored = b.image.layout
+  if (authored !== 'left' && authored !== 'right') return b
+  const side =
+    previousSide === null ? authored : previousSide === 'left' ? 'right' : 'left'
+  previousSide = side
+  return side === authored ? b : { ...b, image: { ...b.image, layout: side } }
+})
 // Split the body into h2 sections so backgrounds can alternate with equal
 // spacing (design system: divider only when adjacent backgrounds match,
 // which alternation makes unnecessary).
@@ -44,13 +63,16 @@ const editorialItems = a.editorialReview?.items ?? []
 // share it, in document order): each entity is a popover term only once.
 const tracker = createTermTracker()
 const hasReferences = references.length > 0 || editorialItems.length > 0 || Boolean(a.referenceNote)
-// Alternation continues after the body groups. The References end-matter is
-// always white (its own quiet band) but still keeps Related's alternation
-// slot, so Related's band is unchanged from the old sources-section layout.
+// Section backgrounds (approved mockup 2027-01-01): strict white / #f5f5f7
+// alternation by section order, white first, white dominant. The body groups
+// alternate by index. The References end-matter keeps its documented quiet
+// always-white band (openspec/design-system.md), so Related must CONTRAST
+// References (band-alt) instead of taking a blind parity slot — the old
+// slot maths put white Related directly after white References whenever the
+// body had an odd number of groups (three whites in a row = the sporadic
+// grey/white banding the mockup replaces).
 const band = (i: number) => (i % 2 === 0 ? 'band-white' : 'band-alt')
-let bandIndex = groups.length
-if (hasReferences) bandIndex++
-const relatedBand = band(bandIndex++)
+const relatedBand = hasReferences ? 'band-alt' : band(groups.length)
 ---
 <Base
   title={`${a.title} — Essex Family Research`}
@@ -68,7 +90,9 @@ const relatedBand = band(bandIndex++)
       <div class="article-column">
         <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Learning', href: '/learning/' }, { label: a.categoryLabel }]} />
         {a.label && <p class="article-label"><span class="tag">{a.label}</span></p>}
-        <AnimTitle as="h1" variant="rise" text={a.heading ?? a.title} />
+        {/* Article title renders in full immediately — no per-character
+            entrance animation (approved mockup 2027-01-01). */}
+        <h1>{a.heading ?? a.title}</h1>
         <p class="sub">{a.subtitle ?? a.description}</p>
         <p class="article-meta">{articleReadingMinutes(a)} min read{a.publishedAt ? ` · ${a.publishedAt.slice(0, 10)}` : ''}</p>
         {a.sourceNote && <p class="source-note" role="note">{a.sourceNote}</p>}
@@ -105,20 +129,26 @@ const relatedBand = band(bandIndex++)
   <script is:inline>
     // Magazine figure layout (progressive enhancement, no content changes):
     // 1. Figures stay in their original DOM/reading order.
-    // 2. From 761px up, a landscape/square side figure floats on its data side
-    //    (left/right) and the paragraph run wraps around it, aligned to the
-    //    figure's top edge. The float box extends to the last wrapped
-    //    paragraph so every line keeps the side-column measure; the gutter is
-    //    sized so the wrapped text matches the prose measure (~760px).
-    // 3. Short paragraphs, tall portraits and figures that cannot fit their
-    //    paragraph run become centred plates on the page axis above the
-    //    paragraph; figures with no following paragraph stay in place as a
-    //    plate. Document-scale figures (>=900px source) are CSS plates.
+    // 2. From 761px up, a side figure floats on its side (left/right — the
+    //    template alternates them strictly down the article) and the paragraph
+    //    run wraps around it, aligned to the figure's top edge. Every side
+    //    figure uses the SAME standard size from the approved mockup
+    //    (2027-01-01): 450x300px, aspect 3:2, object-fit cover, 14px radius,
+    //    44px gutter (capped at 52% of the body so the rail never squeezes
+    //    the spread on narrow shells; CSS learning.css mirrors these values).
+    // 3. Short paragraphs and figures that cannot fit their paragraph run
+    //    become centred plates on the page axis above the paragraph; figures
+    //    with no following paragraph stay in place as a plate. Document-scale
+    //    figures (>=900px source) are CSS plates.
     // Figures keep their shared ArticleFigure overlay, popover and lightbox.
     (function () {
       var WIDE = window.matchMedia('(min-width: 761px)')
       var bodies = Array.prototype.slice.call(document.querySelectorAll('.article-body'))
       var TOLERANCE = 88
+      // Approved mockup side-figure standard: 450x300 (3:2), 44px gap.
+      var SIDE_W = 450
+      var SIDE_CAP = 0.52
+      var SIDE_GAP = 44
 
       function sideFigures(body) {
         return Array.prototype.filter.call(body.children, function (el) {
@@ -139,13 +169,6 @@ const relatedBand = band(bandIndex++)
           el = el.nextElementSibling
         }
         return run
-      }
-
-      // Matches the CSS prose measure: 760px cap on the wide shell, the full
-      // 752px column on tablet. 78% - 40px eases the transition at 1000px.
-      function proseWidth(bodyW) {
-        if (bodyW < 1000) return bodyW
-        return Math.min(760, bodyW * 0.78 - 40)
       }
 
       function aspectOf(fig) {
@@ -248,49 +271,36 @@ const relatedBand = band(bandIndex++)
           return
         }
         var p = run[0]
-        var baseGap = bodyW >= 1000 ? 36 : 28
-        var prose = proseWidth(bodyW)
-        var portrait = aspect < 0.88
-        var maxW = bodyW >= 1000 ? 0.32 * bodyW : (portrait ? 0.3 : 0.38) * bodyW
-        var minW = (bodyW >= 1000 ? 0.26 : 0.27) * bodyW
         var tolerance = bodyW >= 1000 ? TOLERANCE : 64
-        var side = null
-
-        // Try the widest rail first; shrink tall figures until they sit inside
-        // the paragraph run they illustrate, instead of leaving a blank column.
-        if (aspect >= 0.56) {
-          var steps = 10
-          for (var i = 0; i <= steps; i++) {
-            var w = maxW - ((maxW - minW) * i) / steps
-            var m = measureRun(fig, run, w, body)
-            if (m.pH > 72 && m.figH <= m.runH + tolerance) {
-              side = { w: w }
-              break
-            }
-          }
-        }
+        // ONE standard side-figure size for every figure (approved mockup):
+        // 450px wide (capped at 52% of the body), with the 3:2 frame from
+        // learning.css making the box a 450x300 plate — a single measurement
+        // decides side vs plate, so every rail is identical down the article.
+        var sideW = Math.min(SIDE_W, bodyW * SIDE_CAP)
+        var m = measureRun(fig, run, sideW, body)
+        var fits = m.pH > 72 && m.figH <= m.runH + tolerance
         clearRun(run)
         fig.classList.remove('fig-center')
         fig.style.left = ''
         fig.style.marginLeft = ''
         fig.style.marginRight = ''
 
-        if (!side) {
+        if (!fits) {
           applyPlate(body, bodyW, fig, aspect)
           p.classList.add('fig-above')
           return
         }
 
-        fig.style.width = ((side.w / bodyW) * 100).toFixed(3) + '%'
+        fig.style.width = ((sideW / bodyW) * 100).toFixed(3) + '%'
         fig.style.paddingBottom = ''
         fig.style.marginBottom = ''
         var leftSide = fig.classList.contains('fig-left')
         var figW = fig.offsetWidth
         var figTop = topWithin(fig, body)
         var imageBottom = figTop + fig.offsetHeight
-        // Gutter matches the prose measure on the wide shell; keeps the
-        // wrapped column flush to the opposite edge instead of indenting it.
-        var gap = Math.max(baseGap, bodyW - figW - prose)
+        // Standard 44px gutter from the approved mockup: the wrapped column
+        // lands at bodyW - 450 - 44 <= 742px, inside the 760px prose measure.
+        var gap = SIDE_GAP
         if (leftSide) fig.style.marginRight = gap + 'px'
         else fig.style.marginLeft = gap + 'px'
         // A float cleared below a previous figure can sit lower than the
@@ -377,6 +387,71 @@ const relatedBand = band(bandIndex++)
       })
       if (WIDE.addEventListener) WIDE.addEventListener('change', schedule)
       else if (WIDE.addListener) WIDE.addListener(schedule)
+    })()
+  </script>
+
+  <script is:inline>
+    // Click/tap-only popovers on Learning article pages (approved mockup
+    // 2027-01-01): "Image details" popovers and term/link-preview cards open
+    // ONLY on an explicit click/tap — never on hover, never on focus, never
+    // on scroll/load — so nothing covers the text while the reader scrolls.
+    // The shared per-page behaviour (data-hist-fig details + data-term-popover
+    // cards) is wired in Base.astro, which also renders the site footer and is
+    // off-limits for this change. This article-scoped controller therefore
+    // intercepts in the CAPTURE phase, which always runs before the shared
+    // target-phase listeners, so no header/footer file has to change:
+    //   1. trusted mouseenter/focus inside a figure or on a term link is
+    //      stopped, so the shared hover/focus openers never run (keyboard
+    //      readers still activate the trigger's own click with Enter/Space,
+    //      which IS an explicit activation);
+    //   2. trusted mouseleave on a term link is stopped too: a card the
+    //      reader opened stays until an explicit close (second activation,
+    //      click outside, Escape) instead of vanishing on hover-out;
+    //   3. a first click/tap on a term link opens its preview card in place
+    //      instead of navigating; activating it again (or its "Read more")
+    //      follows the link exactly as before;
+    //   4. figure clicks are untouched: coarse-pointer tap opens the details
+    //      popover alone, mouse/keyboard activation opens details + lightbox
+    //      — always explicit.
+    // Synthetic (untrusted) events pass through so the controller can ask the
+    // shared script to render a card through its own mouseenter path.
+    ;(() => {
+      const inside = (node, selector) =>
+        node instanceof Element && node.closest(selector) !== null
+      const blockAutoOpen = (e) => {
+        if (e.isTrusted === false) return
+        if (inside(e.target, '[data-hist-fig], [data-term-popover]')) {
+          e.stopImmediatePropagation()
+        }
+      }
+      document.addEventListener('mouseenter', blockAutoOpen, true)
+      document.addEventListener('focus', blockAutoOpen, true)
+      document.addEventListener(
+        'mouseleave',
+        (e) => {
+          if (e.isTrusted === false) return
+          if (inside(e.target, '[data-term-popover]')) e.stopImmediatePropagation()
+        },
+        true,
+      )
+      // First explicit activation of a term link opens the preview card;
+      // later activations follow the link (the shared script then hides the
+      // card itself, exactly as it does for its coarse-pointer tap path).
+      document.addEventListener(
+        'click',
+        (e) => {
+          if (e.isTrusted === false) return
+          const term = e.target instanceof Element ? e.target.closest('[data-term-popover]') : null
+          if (!term) return
+          const pop = document.getElementById('term-popover')
+          const cardOpen = Boolean(pop && !pop.hidden && term.getAttribute('aria-describedby') === pop.id)
+          if (cardOpen) return
+          e.preventDefault()
+          e.stopImmediatePropagation()
+          term.dispatchEvent(new MouseEvent('mouseenter', { bubbles: false }))
+        },
+        true,
+      )
     })()
   </script>
 </Base>
