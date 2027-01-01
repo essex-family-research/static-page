@@ -52,36 +52,60 @@ test.describe('floating article table of contents (reduced motion: no auto-previ
     await expect(page.locator('.article-toc-item-sub .article-toc-link')).toHaveCount(3)
   })
 
-  test('fixed bottom-left, round black button with white icon, no label', async ({ page }) => {
+  test('fixed bottom-left black PILL with the mockup label, collapsed by default', async ({
+    page,
+  }) => {
+    // Approved mockup 2027-01-01: small black pill button, left 18px /
+    // bottom 18px, background #111, radius 999px, padding 12px 18px,
+    // visible "☰ Table of contents" label, collapsed on load.
     await page.goto('/learning/catholic-history/')
+    const toc = page.locator('.article-toc')
     const btn = page.locator('.article-toc-btn')
     const vp = page.viewportSize()!
     const box = (await btn.boundingBox())!
-    // bottom-left corner of the viewport (24px desktop / 16px phone from bottom)
-    expect(box.x).toBeLessThan(60)
-    expect(vp.height - (box.y + box.height)).toBeGreaterThanOrEqual(8)
-    expect(vp.height - (box.y + box.height)).toBeLessThanOrEqual(30)
-    expect(box.width).toBeLessThanOrEqual(44)
-    expect((await btn.innerText()).trim()).toBe('')
-    await expect(btn.locator('.article-toc-icon-list')).toBeVisible()
-    await expect(btn.locator('.article-toc-icon-close')).toBeHidden()
     const style = await btn.evaluate((el) => {
       const cs = getComputedStyle(el)
+      const root = getComputedStyle(el.closest('.article-toc')!)
       return {
-        position: getComputedStyle(el.closest('.article-toc')!).position,
+        position: root.position,
+        left: parseFloat(root.left),
+        bottom: parseFloat(root.bottom),
         radius: cs.borderRadius,
         bg: cs.backgroundColor,
         color: cs.color,
-        z: Number(getComputedStyle(el.closest('.article-toc')!).zIndex),
+        padV: cs.paddingTop,
+        padH: cs.paddingLeft,
+        z: Number(root.zIndex),
       }
     })
+    // fixed, exactly the mockup corner
     expect(style.position).toBe('fixed')
-    expect(style.radius).toBe('50%')
-    expect(style.bg).toBe('rgb(29, 29, 31)')
+    expect(style.left).toBe(18)
+    expect(style.bottom).toBe(18)
+    expect(box.x).toBeGreaterThanOrEqual(16)
+    expect(box.x).toBeLessThanOrEqual(20)
+    expect(vp.height - (box.y + box.height)).toBeGreaterThanOrEqual(16)
+    expect(vp.height - (box.y + box.height)).toBeLessThanOrEqual(20)
+    // pill geometry: #111, fully rounded, 12px/18px padding, label text
+    expect(style.radius).toBe('999px')
+    expect(style.bg).toBe('rgb(17, 17, 17)')
     expect(style.color).toBe('rgb(255, 255, 255)')
+    expect(style.padV).toBe('12px')
+    expect(style.padH).toBe('18px')
+    expect((await btn.innerText()).trim()).toBe('Table of contents')
+    // the label makes the pill substantially wider than the old 44px round
+    // trigger, and it is a compact corner control, not a bar
+    expect(box.width).toBeGreaterThan(120)
+    expect(box.width).toBeLessThan(280)
+    expect(box.height).toBeLessThan(56)
     // above page content, below menubar (100), term popover (90) and dialogs (120)
     expect(style.z).toBeGreaterThan(2)
     expect(style.z).toBeLessThan(90)
+    // collapsed: panel hidden, list icon shown, X hidden
+    await expect(btn).toHaveAttribute('aria-expanded', 'false')
+    await expect(page.locator('#article-toc-panel')).toBeHidden()
+    await expect(btn.locator('.article-toc-icon-list')).toBeVisible()
+    await expect(btn.locator('.article-toc-icon-close')).toBeHidden()
   })
 
   test('panel items: white/light gray, left aligned; clicking scrolls and closes', async ({
@@ -101,12 +125,18 @@ test.describe('floating article table of contents (reduced motion: no auto-previ
     expect(itemStyle.deco).toBe('none')
     expect(itemStyle.color).not.toBe('rgb(0, 0, 0)')
 
-    // keyboard focus opens
+    // keyboard focus does NOT open the panel (click/tap only)
     await btn.focus()
+    await expect(panel).toBeHidden()
+    await expect(btn).toHaveAttribute('aria-expanded', 'false')
+
+    // an explicit click opens it
+    await btn.click()
     await expect(panel).toBeVisible()
     await expect(btn).toHaveAttribute('aria-expanded', 'true')
 
-    // clicking an item smooth-scrolls to the heading and closes the panel
+    // clicking an item smooth-scrolls to the heading and closes the panel;
+    // the heading lands clear of the fixed 52px menubar (scroll offset)
     const link = links.nth(1)
     const href = (await link.getAttribute('href'))!
     await link.click()
@@ -118,13 +148,13 @@ test.describe('floating article table of contents (reduced motion: no auto-previ
       .toBeLessThan(140)
   })
 
-  test('keyboard: focus opens, Escape closes and returns focus to the button', async ({
+  test('keyboard: click opens, Escape closes and returns focus to the button', async ({
     page,
   }) => {
     await page.goto('/learning/catholic-history/')
     const btn = page.locator('.article-toc-btn')
     const panel = page.locator('#article-toc-panel')
-    await btn.focus()
+    await btn.click()
     await expect(panel).toBeVisible()
     await panel.locator('.article-toc-link').first().focus()
     await page.keyboard.press('Escape')
@@ -161,9 +191,10 @@ test.describe('floating article table of contents (reduced motion: no auto-previ
   })
 })
 
-test.describe('desktop hover', () => {
+test.describe('click/tap is the only opener (approved mockup 2027-01-01)', () => {
   test.use({ reducedMotion: 'reduce' })
-  test('hover opens; leaving closes after a delay; X icon closes immediately', async ({
+
+  test('hover never opens; a click opens; the X and outside clicks close', async ({
     page,
   }, testInfo) => {
     test.skip(testInfo.project.name !== 'desktop', 'desktop hover only')
@@ -172,106 +203,86 @@ test.describe('desktop hover', () => {
     const panel = page.locator('#article-toc-panel')
     const vp = page.viewportSize()!
     await expect(panel).toBeHidden()
+    // hovering the pill does NOT open the panel (was: hover opened it)
     await btn.hover()
+    await page.waitForTimeout(400)
+    await expect(panel).toBeHidden()
+    await expect(btn).toHaveAttribute('aria-expanded', 'false')
+    // hovering the whole component area does nothing either
+    await page.locator('.article-toc').hover()
+    await page.waitForTimeout(400)
+    await expect(panel).toBeHidden()
+
+    // an explicit click opens it
+    await btn.click()
     await expect(panel).toBeVisible()
     await expect(btn).toHaveAttribute('aria-expanded', 'true')
     // open state swaps the list icon for an X
     await expect(btn.locator('.article-toc-icon-close')).toBeVisible()
     await expect(btn.locator('.article-toc-icon-list')).toBeHidden()
-    // panel sits inside the viewport at the bottom-left
+    // panel sits inside the viewport, stacked ABOVE the bottom-left pill
     const box = (await panel.boundingBox())!
     expect(box.x).toBeGreaterThanOrEqual(0)
     expect(box.x + box.width).toBeLessThanOrEqual(vp.width)
     expect(box.y).toBeGreaterThanOrEqual(0)
-    // moving the pointer from the button into the panel keeps it open
+    expect(box.y + box.height).toBeLessThanOrEqual((await btn.boundingBox())!.y)
+    // moving the pointer into the panel keeps it open (no hover-close)
     await panel.locator('.article-toc-link').nth(1).hover()
+    await page.waitForTimeout(700)
     await expect(panel).toBeVisible()
-    // leaving closes slowly (grace delay), not instantly
-    await page.mouse.move(vp.width - 10, 10)
-    await page.waitForTimeout(150)
-    await expect(panel).toBeVisible()
-    await expect(panel).toBeHidden() // closes after the grace delay
-    // re-entering within the grace delay cancels the pending close
-    await btn.hover()
-    await expect(panel).toBeVisible()
-    await page.mouse.move(vp.width - 10, 10)
-    await page.waitForTimeout(150)
-    await btn.hover()
-    await page.waitForTimeout(800)
-    await expect(panel).toBeVisible()
+
     // clicking the X closes immediately, even while the pointer is still on it
     await btn.click()
     await expect(panel).toBeHidden()
     await expect(btn.locator('.article-toc-icon-list')).toBeVisible()
     await expect(btn.locator('.article-toc-icon-close')).toBeHidden()
+
+    // a click outside the component closes it
+    await btn.click()
+    await expect(panel).toBeVisible()
+    await page.mouse.click(vp.width - 10, Math.floor(vp.height / 2))
+    await expect(panel).toBeHidden()
   })
 })
 
-test.describe('auto-preview', () => {
-  test('auto-preview: load -> 3s -> open -> 3s -> close, once per load', async ({
+test.describe('never auto-opens (approved mockup 2027-01-01)', () => {
+  test('no load/scroll auto-preview: stays collapsed across the old 3s+3s window', async ({
     page,
   }, testInfo) => {
     test.skip(testInfo.project.name !== 'desktop', 'timeline check covers the mechanism once')
     await page.goto('/learning/catholic-history/')
     const panel = page.locator('#article-toc-panel')
-    const start = Date.now()
-    await expect(panel).toBeHidden()
-    await expect(panel).toBeVisible({ timeout: 6000 })
-    const elapsed = Date.now() - start
-    expect(elapsed).toBeGreaterThanOrEqual(2800)
-    await expect(panel).toBeHidden({ timeout: 6000 })
-    // only once per page load
-    await page.waitForTimeout(3400)
-    await expect(panel).toBeHidden()
-  })
-
-  test('hover before 3s cancels the pending auto-preview; normal hover works', async ({
-    page,
-  }, testInfo) => {
-    test.skip(testInfo.project.name !== 'desktop', 'desktop hover only')
-    await page.goto('/learning/catholic-history/')
     const btn = page.locator('.article-toc-btn')
-    const panel = page.locator('#article-toc-panel')
-    await btn.hover()
-    await expect(panel).toBeVisible()
-    await page.mouse.move(page.viewportSize()!.width - 10, 10)
+    // old behaviour: auto-opened 3s after load and auto-closed 3s later.
+    // New behaviour: it must still be collapsed after that whole window.
     await expect(panel).toBeHidden()
-    await page.waitForTimeout(3300)
-    // the pending auto-preview was cancelled by the interaction
+    await page.waitForTimeout(7000)
     await expect(panel).toBeHidden()
-  })
-
-  test('hover during the auto-preview cancels the auto-close timer', async ({
-    page,
-  }, testInfo) => {
-    test.skip(testInfo.project.name !== 'desktop', 'desktop hover only')
-    await page.goto('/learning/catholic-history/')
-    const btn = page.locator('.article-toc-btn')
-    const panel = page.locator('#article-toc-panel')
-    await expect(panel).toBeVisible({ timeout: 6000 })
-    await btn.hover()
-    await page.waitForTimeout(3400)
-    // still open because the user is hovering (auto-close cancelled)
-    await expect(panel).toBeVisible()
-    await page.mouse.move(page.viewportSize()!.width - 10, 10)
-    await expect(panel).toBeHidden()
-  })
-
-  test('scrolling down significantly before 3s prevents the auto-preview', async ({
-    page,
-  }, testInfo) => {
-    test.skip(testInfo.project.name !== 'desktop', 'timeline check covers the mechanism once')
-    await page.goto('/learning/catholic-history/')
+    await expect(btn).toHaveAttribute('aria-expanded', 'false')
+    // and scrolling never opens it either
     await page.evaluate(() => window.scrollTo(0, 600))
     await page.waitForTimeout(3500)
-    await expect(page.locator('#article-toc-panel')).toBeHidden()
+    await expect(panel).toBeHidden()
+    await page.evaluate(() => window.scrollTo(0, 0))
+    await page.waitForTimeout(500)
+    await expect(panel).toBeHidden()
   })
 
+  test('keyboard focus never auto-opens the panel', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'focus check covers the mechanism once')
+    await page.goto('/learning/catholic-history/')
+    const btn = page.locator('.article-toc-btn')
+    const panel = page.locator('#article-toc-panel')
+    await btn.focus()
+    await page.waitForTimeout(400)
+    await expect(panel).toBeHidden()
+    await expect(btn).toHaveAttribute('aria-expanded', 'false')
+  })
 })
 
 test.describe('prefers-reduced-motion', () => {
   test.use({ reducedMotion: 'reduce' })
-  test('disables auto-preview and transitions', async ({ page }, testInfo) => {
+  test('disables transitions and still never auto-opens', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'desktop', 'timeline check covers the mechanism once')
     await page.goto('/learning/catholic-history/')
     await page.waitForTimeout(3500)
