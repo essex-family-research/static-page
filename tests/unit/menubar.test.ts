@@ -85,6 +85,37 @@ describe('menubar v11: one shared component', () => {
     expect(menubarHtml).not.toMatch(/href=["']#["']/)
   })
 
+  it('Maps/Wills links are same-domain relative /maps/ and /wills/ everywhere in src', () => {
+    // Walk every file under src/ (comments included): no absolute
+    // essexfr.org/maps|wills link and no workers.dev Maps/Wills link may
+    // remain — the collections repo serves those paths same-domain.
+    const files = (function walk(dir: string): string[] {
+      return readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+        e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)],
+      )
+    })(SRC)
+    for (const f of files) {
+      const text = readFileSync(f, 'utf8')
+      const rel = f.replace(SRC, '')
+      expect(text, rel).not.toMatch(/https?:\/\/(www\.)?essexfr\.org\/(maps|wills)\b/)
+      expect(text, rel).not.toMatch(/workers\.dev\/(maps|wills)\b/)
+    }
+    // …and the rendered Collections dropdown uses the canonical trailing-slash
+    // paths: Maps/Parishes → /maps/, Wills/How to read a will → /wills/. The
+    // menubar markup now comes from the pinned shared design system, so assert
+    // on the rendered HTML rather than the old inline configuration.
+    const mega = menubarHtml.slice(
+      menubarHtml.indexOf('id="mega-collections"'),
+      menubarHtml.indexOf('id="mega-mysteries"'),
+    )
+    expect(mega).toContain('>Maps</a>')
+    expect(mega).toContain('>Wills</a>')
+    expect(mega).toContain('>Parishes</a>')
+    expect(mega).toContain('>How to read a will</a>')
+    expect(mega.match(/href="\/maps\/"/g)).toHaveLength(2)
+    expect(mega.match(/href="\/wills\/"/g)).toHaveLength(2)
+  })
+
   it('v11 structure: bar, nav triggers, four mega panels, guest default, session hook', () => {
     for (const cls of ['barInner', 'megaInner', 'avatarBtn', 'burger', 'signin', 'cta']) {
       expect(menubarSource, cls).toContain(cls)

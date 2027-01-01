@@ -44,10 +44,12 @@ test('renders all sections, headings and anchors', async ({ page }) => {
   await expect(page.locator('header.site-header .brand')).toHaveAttribute('href', '/')
   for (const href of ['/', '/learning/', 'https://essexfr-platform-preview.wudessex.workers.dev/community'])
     await expect(nav.locator(`a[href="${href}"]`)).toBeAttached()
-  // Maps/Wills live in the Collections dropdown (still in the DOM). Blog is
-  // not part of the approved v11 menubar (mockup has no Blog entry) — it
-  // stays reachable from the footer nav. .first(): "Parishes" intentionally
-  // reuses the Maps target as the closest real parish-browsing route.
+  // Maps/Wills live in the Collections dropdown (still in the DOM) as
+  // same-domain relative links with a canonical trailing slash (the collections
+  // repo serves /maps/ and /wills/ same-domain). Blog is not part of the
+  // approved v11 menubar (mockup has no Blog entry) — it stays reachable from
+  // the footer nav. .first(): "Parishes" intentionally reuses the Maps target
+  // as the closest real parish-browsing route.
   for (const href of ['/maps/', '/wills/'])
     await expect(page.locator(`header.site-header #mega-collections a[href="${href}"]`).first()).toBeAttached()
   await expect(page.locator('footer a[href="https://essexfr.org/blog"]').first()).toBeAttached()
@@ -56,6 +58,26 @@ test('renders all sections, headings and anchors', async ({ page }) => {
 test('noindex meta and canonical', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/)
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://essexfr.org/')
+})
+
+test('Maps/Wills links are same-domain /maps/ and /wills/ (nav, chips, CTA)', async ({ page }) => {
+  await page.goto('/')
+  // hero chips
+  await expect(page.locator('.chips .chip[href="/maps/"]')).toBeAttached()
+  await expect(page.locator('.chips .chip[href="/wills/"]')).toBeAttached()
+  // bento pillar CTAs (href on the whole card)
+  await expect(page.locator('a.pillar[href="/maps/"]')).toBeAttached()
+  await expect(page.locator('a.pillar[href="/wills/"]')).toBeAttached()
+  // menubar Collections dropdown (Maps, Parishes → /maps/; Wills,
+  // How to read a will → /wills/)
+  const mega = page.locator('header.site-header #mega-collections')
+  await expect(mega.locator('a[href="/maps/"]')).toHaveCount(2)
+  await expect(mega.locator('a[href="/wills/"]')).toHaveCount(2)
+  // no absolute essexfr.org Maps/Wills link survives anywhere on the page
+  const absBad = await page.locator('a[href*="essexfr.org/maps"], a[href*="essexfr.org/wills"]').count()
+  expect(absBad).toBe(0)
+  // canonical stays the production absolute URL
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://essexfr.org/')
 })
 
@@ -180,8 +202,8 @@ test('bento pillars: Maps full-width, pairs below, slideshows + dash indicators'
   expect(titles).toEqual(['Maps', 'Wills', 'Learning', 'Mysteries', 'Blog'])
   // copy / eyebrows / CTAs / links exactly as the mockup
   const spec: [string, string, string, string][] = [
-    ['Maps', 'Parish boundaries', 'Explore maps', 'https://essexfr.org/maps'],
-    ['Wills', 'Probate', 'Read the wills', 'https://essexfr.org/wills'],
+    ['Maps', 'Parish boundaries', 'Explore maps', '/maps/'],
+    ['Wills', 'Probate', 'Read the wills', '/wills/'],
     ['Learning', 'Start here', 'Start learning', '/learning/'],
     ['Mysteries', 'Open cases', 'Open a case', '/mysteries/'],
     ['Blog', 'From the journal', 'Read the blog', 'https://essexfr.org/blog'],
@@ -417,10 +439,20 @@ test('footer: silver band, single nav system, Explore/About/Sources, copyright l
   await expect(foot.locator('.foot-cols')).toHaveCount(1)
   await expect(foot.locator('.foot-note')).toHaveText(
     '© Essex Family Research · Wood Surname of Essex. Parish maps, wills and stories from centuries of Essex life.')
-  await expect(foot.locator('.foot-cols a[href="/maps/"]')).toBeAttached()
-  await expect(foot.locator('.foot-cols a[href="/wills/"]')).toBeAttached()
   await expect(foot.locator('.foot-cols a[href="/learning/"]')).toBeAttached()
   await expect(foot.locator('.foot-cols a[href="/mysteries/"]')).toBeAttached()
+  // Maps/Wills in the footer Explore column are same-domain relative links
+  await expect(foot.locator('.foot-cols a[href="/maps/"]')).toHaveText('Parish maps')
+  await expect(foot.locator('.foot-cols a[href="/wills/"]')).toHaveText('Historic wills')
+  // no workers.dev link anywhere on the page serves Maps/Wills (Community/auth
+  // links stay on workers.dev; they are not Maps/Wills)
+  const workersLinks = await page.locator('a[href*="workers.dev"]').evaluateAll(
+    (els) => els.map((e) => ({ href: e.getAttribute('href')!, text: (e.textContent || '').trim() })),
+  )
+  for (const l of workersLinks) {
+    expect(/\/(maps|wills)\/?$/.test(l.href)).toBe(false)
+    expect(/maps|wills/i.test(l.text)).toBe(false)
+  }
 })
 
 test('R2 images load (family photo, pillar slideshows, featured sets)', async ({ page }) => {

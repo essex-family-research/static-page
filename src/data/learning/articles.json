@@ -1584,7 +1584,7 @@
    "essex"
   ],
   "heroImage": {
-   "src": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-eld-lane-colchester-720.webp",
+   "src": "/media/astro-public/learning/worship-eld-lane-colchester-720.webp",
    "width": 720,
    "height": 435,
    "alt": "Colchester Baptist Church on Eld Lane, a stucco-fronted chapel seen straight on",
@@ -1596,7 +1596,7 @@
    "license": "CC BY 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
    "layout": "full",
-   "srcset": "https://public-media.essexfr.org/media/staging/astro-public/learning/worship-eld-lane-colchester-480.webp 480w, https://public-media.essexfr.org/media/staging/astro-public/learning/worship-eld-lane-colchester-720.webp 720w"
+   "srcset": "/media/astro-public/learning/worship-eld-lane-colchester-480.webp 480w, /media/astro-public/learning/worship-eld-lane-colchester-720.webp 720w"
   },
   "blocks": [
    {
