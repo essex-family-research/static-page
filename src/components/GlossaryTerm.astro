@@ -1,0 +1,23 @@
+---
+// GLOSSARY term popover (approved mockup v5): the reusable markup pattern for
+// the FIRST occurrence of a defined term in an article body (later repeats
+// stay plain text — the caller dedupes with glossaryKey/createTermTracker).
+// Per-article term data (term, definition, source URL) lives in
+// src/data/learning/glossary.json; the styling lives in learning.css and the
+// tap/click .open toggle lives in the article template
+// (src/pages/learning/[slug].astro). Desktop hover is pure CSS.
+// The card is a positioned child of the term, so it is never clipped by
+// section overflow. All popover elements are spans: a <div>/<a> inside the
+// paragraph's inline flow would break the parsed document.
+import type { GlossaryTerm } from '../data/learning'
+const { term, definition, url } = Astro.props as GlossaryTerm
+---
+<span class="gloss-term" data-gloss-term>
+  <span class="gloss-term-text"><slot>{term}</slot></span>
+  <span class="gloss-pop">
+    <span class="gloss-pop-label">GLOSSARY</span>
+    <span class="gloss-pop-title">{term}</span>
+    <span class="gloss-pop-def">{definition}</span>
+    <a class="gloss-pop-more" href={url} target="_blank" rel="noopener">Read more →</a>
+  </span>
+</span>

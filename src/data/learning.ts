@@ -6,6 +6,7 @@
 import articlesJson from './learning/articles.json'
 import contextLinksJson from './learning/context-links.json'
 import termEntriesJson from './learning/term-entries.json'
+import glossaryJson from './learning/glossary.json'
 
 export interface CatalogImage {
   src?: string
@@ -322,6 +323,65 @@ export function createTermTracker(): TermTracker {
       return true
     },
   }
+}
+
+// --- GLOSSARY terms (approved mockup v5) ---
+/** One defined term for one article: the first occurrence in the article
+ *  body gets the dotted-underline GLOSSARY popover; later repeats stay plain
+ *  text. Definitions and source URLs are editorially approved per article in
+ *  src/data/learning/glossary.json (keyed by article slug, listed in article
+ *  order) — no other article has content yet. */
+export interface GlossaryTerm {
+  term: string
+  definition: string
+  url: string
+}
+export const glossaryTerms = glossaryJson as unknown as Record<string, GlossaryTerm[]>
+/** Defined terms for an article (empty for articles still pending editorial
+ *  glossary sourcing — the mechanism renders nothing without data). */
+export function glossaryTermsFor(slug: string): GlossaryTerm[] {
+  return glossaryTerms[slug] ?? []
+}
+/** Tracker key for a glossary term: independent of any link href so the same
+ *  term dedupes whether its first occurrence is linked or plain text. */
+export function glossaryKey(term: GlossaryTerm | string): string {
+  return `gloss:${normalizeTermLabel(typeof term === 'string' ? term : term.term)}`
+}
+/** Exact (case-insensitive, word-boundary) match of a defined term against a
+ *  link/segment label, e.g. "Quarter Sessions" matches but "Quarterly
+ *  Sessions" does not. */
+export function matchGlossaryTerm(
+  terms: GlossaryTerm[],
+  label: string,
+): GlossaryTerm | undefined {
+  const normalized = normalizeTermLabel(label)
+  return terms.find((t) => normalizeTermLabel(t.term) === normalized)
+}
+const isWordChar = (ch: string | undefined): boolean => !!ch && /[\p{L}\p{N}]/u.test(ch)
+/** Earliest word-bounded occurrence of any defined term inside a plain-text
+ *  segment, so a term is wrapped at its FIRST occurrence in the article even
+ *  when it is not a link. */
+export function findGlossaryInText(
+  terms: GlossaryTerm[],
+  text: string,
+): { term: GlossaryTerm; index: number; match: string } | undefined {
+  const hay = text.toLowerCase()
+  let best: { term: GlossaryTerm; index: number; match: string } | undefined
+  for (const term of terms) {
+    const needle = term.term.toLowerCase()
+    let from = 0
+    for (;;) {
+      const index = hay.indexOf(needle, from)
+      if (index === -1) break
+      from = index + needle.length
+      if (isWordChar(text[index - 1]) || isWordChar(text[index + needle.length])) continue
+      if (!best || index < best.index) {
+        best = { term, index, match: text.slice(index, index + needle.length) }
+      }
+      break
+    }
+  }
+  return best
 }
 
 /**

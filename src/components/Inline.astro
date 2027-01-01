@@ -1,8 +1,11 @@
 ---
 import {
   parseInline, contextPreview, popoverThumb, termKey,
+  glossaryKey, matchGlossaryTerm, findGlossaryInText,
   type InlineSegment, type CatalogCitation, type TermTracker,
+  type GlossaryTerm as GlossaryTermData,
 } from '../data/learning'
+import GlossaryTerm from './GlossaryTerm.astro'
 // Inline rendering matched to the old CatalogArticleView: burgundy article
 // links, dotted-underline context terms with a hover/focus popover preview
 // (FIRST occurrence of each entity in an article only — later repeats render
@@ -10,23 +13,47 @@ import {
 // that jump to the numbered Sources & references list.
 // terms="off" (editorial review / sources lists): preview links render as
 // plain article links — no underline, no popover — and never consume a term.
+// glossary (approved mockup v5): the article's DEFINED terms (per-article data
+// in src/data/learning/glossary.json) render as the GlossaryTerm pattern at
+// their FIRST occurrence — link label or plain text — and later repeats stay
+// plain text; see GlossaryTerm.astro.
 const props = Astro.props as {
   text?: string
   segments?: InlineSegment[]
   citations?: CatalogCitation[]
   tracker?: TermTracker
   terms?: 'on' | 'off'
+  glossary?: GlossaryTermData[]
 }
 const segments = props.segments ?? parseInline(props.text ?? '')
 const citations = props.citations ?? []
 const tracker = props.tracker
 const terms = props.terms ?? 'on'
+const glossary = props.glossary
 const citationFor = (id: string) => citations.find((c) => c.id === id)
 ---
 {segments.map((s) => {
-  if (s.type === 'text') return s.text
-  if (s.type === 'strong') return <strong><Astro.self segments={s.segments} citations={citations} tracker={tracker} terms={terms} /></strong>
-  if (s.type === 'italic') return <em><Astro.self segments={s.segments} citations={citations} tracker={tracker} terms={terms} /></em>
+  if (s.type === 'text') {
+    // Glossary (mockup v5): wrap the first word-bounded occurrence of a
+    // defined term inside a plain-text segment; repeats (claim refused) and
+    // terms already claimed by an earlier link stay plain text.
+    if (terms === 'on' && glossary?.length && tracker) {
+      const hit = findGlossaryInText(glossary, s.text)
+      if (hit && tracker.claim(glossaryKey(hit.term))) {
+        const rest = s.text.slice(hit.index + hit.match.length)
+        return (
+          <>
+            {s.text.slice(0, hit.index)}
+            <GlossaryTerm term={hit.term.term} definition={hit.term.definition} url={hit.term.url}>{hit.match}</GlossaryTerm>
+            {rest && <Astro.self segments={[{ type: 'text', text: rest }]} citations={citations} tracker={tracker} terms={terms} glossary={glossary} />}
+          </>
+        )
+      }
+    }
+    return s.text
+  }
+  if (s.type === 'strong') return <strong><Astro.self segments={s.segments} citations={citations} tracker={tracker} terms={terms} glossary={glossary} /></strong>
+  if (s.type === 'italic') return <em><Astro.self segments={s.segments} citations={citations} tracker={tracker} terms={terms} glossary={glossary} /></em>
   if (s.type === 'citation') {
     const c = citationFor(s.id)
     return (
@@ -49,6 +76,19 @@ const citationFor = (id: string) => citations.find((c) => c.id === id)
   const external = s.external ? { target: '_blank', rel: 'noopener noreferrer' as const } : {}
   // terms="off": plain article link, no popover, no first-occurrence claim.
   if (terms === 'off') return <a href={s.href} class="article-link" {...external}>{s.text}</a>
+  // Glossary term (mockup v5): a defined term renders as the GlossaryTerm
+  // pattern at its FIRST occurrence only — later repeats (and editorial
+  // labels that merely match) fall through to plain text. The entity dedupe
+  // key is still consumed so non-glossary variants of the same entity keep
+  // their previous first-occurrence behaviour.
+  const glossaryTerm = glossary?.length ? matchGlossaryTerm(glossary, s.text) : undefined
+  if (glossaryTerm && tracker) {
+    if (preview) tracker.claim(termKey(s.href, preview.title))
+    if (!tracker.claim(glossaryKey(glossaryTerm))) return s.text
+    return (
+      <GlossaryTerm term={glossaryTerm.term} definition={glossaryTerm.definition} url={glossaryTerm.url}>{s.text}</GlossaryTerm>
+    )
+  }
   // First occurrence only: repeats of the same entity are plain text.
   if (preview && tracker && !tracker.claim(termKey(s.href, preview.title))) return s.text
   return (

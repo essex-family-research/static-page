@@ -112,7 +112,7 @@ test('accessibility: no serious/critical axe violations on learning + mysteries'
   }
 })
 
-test('historical image: title-only overlay, details popover, lightbox (old component)', async ({ page }) => {
+test('historical image: overlay title on the image, hover-open details popover, lightbox (mockup v4)', async ({ page }) => {
   await page.goto('/learning/catholic-history/')
   const fig = page.locator('[data-hist-fig]').first()
   const overlay = fig.locator('.fig-overlay')
@@ -130,35 +130,81 @@ test('historical image: title-only overlay, details popover, lightbox (old compo
   expect(Math.abs(ovBox!.y + ovBox!.height - (figBox!.y + figBox!.height))).toBeLessThanOrEqual(2)
   const ovStyle = await overlay.evaluate((el) => {
     const cs = getComputedStyle(el)
-    return { bg: cs.backgroundImage, color: cs.color, align: cs.textAlign, font: cs.fontFamily }
+    return {
+      bg: cs.backgroundImage,
+      color: cs.color,
+      align: cs.textAlign,
+      font: cs.fontFamily,
+      pos: cs.position,
+      pad: cs.padding,
+      radius: cs.borderRadius,
+      pe: cs.pointerEvents,
+      titleSize: getComputedStyle(el.querySelector('.fig-overlay-title')!).fontSize,
+      titleWeight: getComputedStyle(el.querySelector('.fig-overlay-title')!).fontWeight,
+    }
   })
+  // mockup v4 overlay values: absolute, bottom 0, 34/16/12 padding, 14px
+  // bottom corners, 17px/500 white centred title on a bottom gradient
+  expect(ovStyle.pos).toBe('absolute')
   expect(ovStyle.bg).toContain('linear-gradient')
   expect(ovStyle.color).toBe('rgb(255, 255, 255)')
   expect(ovStyle.align).toBe('center')
   expect(ovStyle.font.toLowerCase()).toMatch(/georgia|serif/)
-  // popover hidden before hover; hover shows eyebrow, title, description, source
-  await expect(details).toBeHidden()
+  expect(ovStyle.pad).toBe('34px 16px 12px')
+  expect(ovStyle.radius).toBe('0px 0px 14px 14px')
+  expect(ovStyle.pe).toBe('none')
+  expect(ovStyle.titleSize).toBe('17px')
+  expect(ovStyle.titleWeight).toBe('500')
+  // the title STAYS overlaid on the image — no plain visual caption under it
+  await expect(fig.locator('figcaption:not(.sr-only)')).toHaveCount(0)
+
+  // mockup v4: hidden at rest, OPEN on hover, closes when the mouse leaves
+  await expect(details).toHaveCSS('opacity', '0')
+  await expect(fig.locator('.fig-trigger')).toHaveAttribute('aria-expanded', 'false')
   await fig.hover()
-  await expect(details).toBeVisible()
+  await expect(details).toHaveCSS('opacity', '1')
   await expect(details.locator('.fig-details-eyebrow')).toHaveText('Image details')
+  await expect(details.locator('.fig-details-eyebrow')).toHaveCSS('font-size', '12px')
+  await expect(details.locator('.fig-details-eyebrow')).toHaveCSS('font-weight', '700')
+  await expect(details.locator('.fig-details-eyebrow')).toHaveCSS('letter-spacing', '1.44px')
+  await expect(details.locator('.fig-details-eyebrow')).toHaveCSS('text-transform', 'uppercase')
   await expect(details.locator('.fig-details-title')).toContainText('Ingatestone Hall')
+  await expect(details.locator('.fig-details-title')).toHaveCSS('font-size', '21px')
   await expect(details.locator('.fig-details-context')).toContainText('centre of Catholic life')
+  await expect(details.locator('.fig-details-context')).toHaveCSS('font-size', '15.5px')
   await expect(details.locator('.fig-details-source')).toContainText('Source')
+  await expect(details.locator('.fig-details-source')).toHaveCSS('font-size', '15.5px')
   await expect(fig.locator('.fig-trigger')).toHaveAttribute('aria-expanded', 'true')
-  // click opens lightbox, Escape closes and restores focus
+  // the card renders directly BELOW the image at the figure's full width
+  const dbox = (await details.boundingBox())!
+  const fbox = (await fig.boundingBox())!
+  expect(Math.abs(dbox.x - fbox.x)).toBeLessThanOrEqual(2)
+  expect(Math.round(dbox.width)).toBe(Math.round(fbox.width))
+  expect(dbox.y).toBeGreaterThanOrEqual(fbox.y + fbox.height + 8)
+  // mouse-leave closes it (original grace, then the .22s fade)
+  await page.mouse.move(5, 5)
+  await expect(details).toHaveCSS('opacity', '0', { timeout: 2500 })
+  await expect(fig.locator('.fig-trigger')).toHaveAttribute('aria-expanded', 'false')
+
+  // keyboard focus opens it again (original behaviour restored)
+  await fig.locator('.fig-trigger').focus()
+  await expect(details).toHaveCSS('opacity', '1')
+  // an explicit click opens the details popover together with the lightbox
   await fig.locator('.fig-trigger').click()
   const lightbox = page.locator('[data-testid="image-lightbox"]')
   await expect(lightbox).toBeVisible()
   await expect(page.locator('.lightbox-close')).toBeFocused()
+  await expect(details).toHaveCSS('opacity', '1')
+  // Escape closes the lightbox first and restores focus; the details
+  // popover the hover/click opened remains until its own explicit close
   await page.keyboard.press('Escape')
   await expect(lightbox).toBeHidden()
   await expect(fig.locator('.fig-trigger')).toBeFocused()
-  // keyboard: focus opens details, Escape closes
-  await page.locator('body').click({ position: { x: 5, y: 5 } })
-  await fig.locator('.fig-trigger').focus()
-  await expect(details).toBeVisible()
+  await expect(details).toHaveCSS('opacity', '1')
+  // second Escape closes the details popover (even with the pointer on it)
   await page.keyboard.press('Escape')
-  await expect(details).toBeHidden()
+  await expect(details).toHaveCSS('opacity', '0')
+  await expect(fig.locator('.fig-trigger')).toHaveAttribute('aria-expanded', 'false')
 })
 
 test('image details popover: burgundy source link; Escape returns focus without reopen', async ({ page }) => {
@@ -168,57 +214,68 @@ test('image details popover: burgundy source link; Escape returns focus without 
   await expect(fig).toHaveCount(1)
   const trigger = fig.locator('.fig-trigger')
   const details = fig.locator('.fig-details')
+  // hover opens the popover directly below the image
+  await expect(details).toHaveCSS('opacity', '0')
   await fig.hover()
-  await expect(details).toBeVisible()
+  await expect(details).toHaveCSS('opacity', '1')
   await expect(details.locator('.fig-details-eyebrow')).toHaveText('Image details')
   await expect(details.locator('.fig-details-title')).toContainText('Ingatestone Hall')
   await expect(details.locator('.fig-details-context')).not.toBeEmpty()
   const link = details.locator('.fig-details-source a')
   await expect(link).toBeVisible()
   await expect(link).toHaveAttribute('href', /^https:\/\/commons\.wikimedia\.org\//)
-  // Michael's reference: burgundy italic underlined source link
+  // Michael's reference: burgundy italic underlined source link at 15.5px
   const linkStyle = await link.evaluate((el) => {
     const cs = getComputedStyle(el)
-    return { color: cs.color, style: cs.fontStyle, deco: cs.textDecorationLine }
+    return { color: cs.color, style: cs.fontStyle, deco: cs.textDecorationLine, weight: cs.fontWeight, size: cs.fontSize }
   })
   expect(linkStyle.color).toBe('rgb(153, 26, 47)')
   expect(linkStyle.style).toBe('italic')
   expect(linkStyle.deco).toContain('underline')
+  expect(linkStyle.weight).toBe('600')
+  expect(linkStyle.size).toBe('15.5px')
   // keyboard: focus inside the popover, Escape closes and returns focus to
   // the trigger without reopening the popover
-  await trigger.focus()
-  await expect(details).toBeVisible()
   await link.focus()
   await page.keyboard.press('Escape')
-  await expect(details).toBeHidden()
+  await expect(details).toHaveCSS('opacity', '0')
   await expect(trigger).toBeFocused()
-  await expect(details).toBeHidden()
+  // stays closed — Escape closed it and nothing re-opens it without hover
+  await page.waitForTimeout(400)
+  await expect(details).toHaveCSS('opacity', '0')
 })
 
 test.describe('coarse pointer (touch) figure behaviour', () => {
   test.use({ hasTouch: true })
-  test('first tap opens popover without lightbox; outside tap closes; second tap opens lightbox', async ({ page, hasTouch }) => {
+  test('tap toggles the popover (.open class) without lightbox; outside tap closes; further tap opens lightbox', async ({ page, hasTouch }) => {
     test.skip(!hasTouch || (page.viewportSize()?.width ?? 1280) > 760, 'phone touch viewport only')
     await page.goto('/learning/catholic-history/')
     const fig = page.locator('[data-hist-fig]').first()
     const trigger = fig.locator('.fig-trigger')
     const details = fig.locator('.fig-details')
     const lightbox = page.locator('[data-testid="image-lightbox"]')
-    await expect(details).toBeHidden()
+    // hidden at rest (opacity-driven, mockup v4)
+    await expect(details).toHaveCSS('opacity', '0')
     await trigger.scrollIntoViewIfNeeded()
     const box = (await trigger.boundingBox())!
     const cx = box.x + box.width / 2
     const cy = box.y + box.height / 2
-    // first tap: popover opens, lightbox does not
+    // first tap: popover opens AND the mockup's .open class is toggled on,
+    // lightbox does not open
     await page.touchscreen.tap(cx, cy)
-    await expect(details).toBeVisible()
+    await expect(details).toHaveCSS('opacity', '1')
+    await expect(fig).toHaveClass(/open/)
+    await expect(details.locator('.fig-details-eyebrow')).toHaveText('Image details')
     await expect(lightbox).toBeHidden()
     // tapping outside closes the popover (left gutter, clear of every figure)
+    // and clears .open so the class never disagrees with the open state
     await page.touchscreen.tap(5, Math.floor(page.viewportSize()!.height * 0.6))
-    await expect(details).toBeHidden()
+    await expect(details).toHaveCSS('opacity', '0')
+    await expect(fig).not.toHaveClass(/open/)
     // tapping the trigger again reopens just the popover...
     await page.touchscreen.tap(cx, cy)
-    await expect(details).toBeVisible()
+    await expect(details).toHaveCSS('opacity', '1')
+    await expect(fig).toHaveClass(/open/)
     await expect(lightbox).toBeHidden()
     // ...and a further tap while it is open opens the lightbox
     await page.touchscreen.tap(cx, cy)
@@ -237,16 +294,19 @@ test('image details popover stays within the viewport at every figure', async ({
     const details = fig.locator('.fig-details')
     if ((await details.count()) === 0) continue
     await fig.scrollIntoViewIfNeeded()
+    await expect(details).toHaveCSS('opacity', '0')
+    // hover opens the card directly below the image
     await fig.hover()
-    await expect(details).toBeVisible()
+    await expect(details).toHaveCSS('opacity', '1')
     const box = (await details.boundingBox())!
     expect(box.x).toBeGreaterThanOrEqual(0)
     expect(box.x + box.width).toBeLessThanOrEqual(vw + 1)
-    // the clamp keeps an 8px viewport margin (1px tolerance for subpixels)
+    // the full-width card inherits the figure's own gutters (>=16px)
     expect(box.x).toBeGreaterThanOrEqual(7)
     expect(box.x + box.width).toBeLessThanOrEqual(vw - 7)
-    await page.keyboard.press('Escape')
-    await expect(details).toBeHidden()
+    // leaving the figure closes it again
+    await page.mouse.move(5, 5)
+    await expect(details).toHaveCSS('opacity', '0', { timeout: 2500 })
   }
 })
 
@@ -405,13 +465,20 @@ test('references end-matter matches the reference: kickers, notes, [n] entries, 
   expect(overflow).toBeLessThanOrEqual(1)
 })
 
-test('term popover on dotted underlined terms', async ({ page }) => {
+test('term popover on dotted underlined terms (click/tap only)', async ({ page }) => {
   await page.goto('/learning/explore-nonconformity-in-essex/')
   const term = page.locator('[data-term-popover]').first()
   await expect(term).toBeAttached()
-  await term.hover()
   const pop = page.locator('.term-popover')
+  // hover never opens the preview card (approved mockup 2027-01-01)
+  await expect(pop).toBeHidden()
+  await term.hover()
+  await page.waitForTimeout(400)
+  await expect(pop).toBeHidden()
+  // the first explicit click opens it in place, without navigating
+  await term.click()
   await expect(pop).toBeVisible()
+  expect(page.url()).toContain('/learning/explore-nonconformity-in-essex/')
   await expect(pop.locator('.pop-title')).not.toBeEmpty()
   await page.keyboard.press('Escape')
   await expect(pop).toBeHidden()
@@ -459,11 +526,15 @@ test('term link matches the reference: body-colour text, dotted underline, popov
   expect(style.decoStyle).toBe('dotted')
   expect(style.decoColor).toBe('rgb(153, 26, 47)')
   expect(style.weight).toBeLessThanOrEqual(500)
-  // hover opens the reference card
+  // an explicit click opens the reference card (hover never does)
   const pop = page.locator('.term-popover')
   await expect(pop).toBeHidden()
   await term.hover()
+  await page.waitForTimeout(300)
+  await expect(pop).toBeHidden()
+  await term.click()
   await expect(pop).toBeVisible()
+  expect(page.url()).toContain('/learning/explore-nonconformity-in-essex/')
   await expect(pop).toHaveAttribute('role', 'dialog')
   await expect(pop).toHaveAttribute('aria-label', 'Maldon')
   await expect(term).toHaveAttribute('aria-describedby', 'term-popover')
@@ -518,7 +589,7 @@ test('term popover has no thumbnail/credit shell when the data has none', async 
   await page.goto('/learning/explore-nonconformity-in-essex/')
   const bare = page.locator('.article-body .term-link:not([data-pop-img])').first()
   await expect(bare).toBeAttached()
-  await bare.hover()
+  await bare.click() // first activation opens the card, never navigates
   const pop = page.locator('.term-popover')
   await expect(pop).toBeVisible()
   await expect(pop.locator('.pop-title')).not.toBeEmpty()
@@ -530,7 +601,7 @@ test('term popover has no thumbnail/credit shell when the data has none', async 
   // image but no credit (internal article preview): thumbnail, no footer
   await page.goto('/learning/catholic-history/')
   const withImg = page.locator('.article-body .term-link[data-pop-title="Acts of Parliament"]').first()
-  await withImg.hover()
+  await withImg.click()
   await expect(pop).toBeVisible()
   await expect(pop.locator('img.pop-thumb')).toBeVisible()
   await expect(pop.locator('.pop-foot')).toHaveCount(0)
@@ -706,6 +777,154 @@ test('magazine layout: 6 Research Strategies articles alternate floated figures 
   }
 })
 
+test('standard side figures: fixed 450px column, natural uncropped aspect, 44px gutter, alternating rhythm', async ({
+  page,
+}) => {
+  // Approved mockup v6 (Michael rule change): every in-article side figure
+  // is a fixed 450px-wide column and the image renders at width 100% of it
+  // with height AUTO — the full original aspect ratio, NEVER cover-cropped
+  // to 3:2 (cover halved the portrait King James Bible cover). 14px radius
+  // and a 44px gutter, alternating left/right down the article. Centred
+  // plates (fig-center) and document scans (fig-doc) also keep their natural
+  // aspect and are excluded from the column checks, as are layout 'full'
+  // heroes/pairs/bios.
+  await page.goto('/learning/places-of-worship-in-essex/')
+  // figure images are loading="lazy": scroll through the article so every
+  // one starts loading, then wait until all are decoded — their natural
+  // (intrinsic) aspect must be comparable against the rendered box
+  await page.evaluate(async () => {
+    const step = window.innerHeight
+    for (let y = 0; y < document.body.scrollHeight; y += step) {
+      window.scrollTo(0, y)
+      await new Promise((r) => setTimeout(r, 60))
+    }
+    window.scrollTo(0, 0)
+  })
+  await page.waitForFunction(
+    () =>
+      [...document.querySelectorAll<HTMLImageElement>('.article-body .fig .fig-frame img')].every(
+        (img) => img.complete && img.naturalWidth > 0,
+      ),
+    undefined,
+    { timeout: 20000 },
+  )
+  // let the magazine layout script re-measure after the image loads
+  await page.evaluate(
+    () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))),
+  )
+  const data = await page.evaluate(() => {
+    const figs = [...document.querySelectorAll<HTMLElement>('.article-body .fig')].filter(
+      (f) => !f.classList.contains('fig-doc'),
+    )
+    return figs.map((f) => {
+      const frame = f.querySelector('.fig-frame')!
+      const img = frame.querySelector('img')!
+      const fr = frame.getBoundingClientRect()
+      const ir = img.getBoundingClientRect()
+      const cs = getComputedStyle(frame)
+      const ics = getComputedStyle(img)
+      return {
+        plate: f.classList.contains('fig-center'),
+        float: getComputedStyle(f).float,
+        width: fr.width,
+        height: fr.height,
+        radius: cs.borderRadius,
+        fit: ics.objectFit,
+        imgW: ir.width,
+        imgH: ir.height,
+        // natural (uncropped) source aspect of the image itself
+        natural: img.naturalWidth && img.naturalHeight ? img.naturalWidth / img.naturalHeight : 0,
+        // 44px gutter on the text side
+        gutter: parseFloat(f.style.marginLeft || f.style.marginRight || '0'),
+      }
+    })
+  })
+  expect(data.length).toBeGreaterThan(0)
+  const vw = (await page.viewportSize())!.width
+  data.forEach((f, i) => {
+    // every figure — side rail or centred plate — is uncropped: the image
+    // fills its column at width 100% and the rendered height matches the
+    // image's natural aspect (width / naturalAspect) within 2px
+    expect(f.natural, `fig ${i} image loaded with intrinsic size`).toBeGreaterThan(0)
+    expect(f.fit, `fig ${i} fit is not cover`).not.toBe('cover')
+    expect(Math.abs(f.imgW - f.width), `fig ${i} image fills column width`).toBeLessThanOrEqual(1)
+    expect(Math.abs(f.height - f.width / f.natural), `fig ${i} natural-aspect height`).toBeLessThanOrEqual(2)
+    expect(Math.abs(f.imgH - f.height), `fig ${i} image height fills frame`).toBeLessThanOrEqual(1)
+    if (vw > 760) {
+      // strict alternating rhythm by document order
+      expect(f.float, `fig ${i}`).toBe(i % 2 === 0 ? 'left' : 'right')
+      if (f.plate) return // centred plates are not the 450px rail column
+      // the standard rail column: exactly 450px wide on the desktop shell,
+      // 52% capped below it, 14px radius, natural aspect, 44px gap
+      if (vw >= 1000) expect(Math.round(f.width), `fig ${i} width`).toBe(450)
+      else expect(f.width, `fig ${i} width`).toBeLessThanOrEqual(450)
+      expect(f.radius, `fig ${i} radius`).toBe('14px')
+      expect(f.gutter, `fig ${i} gutter`).toBe(44)
+    } else {
+      // mobile: stacked full-width column (capped at 450px), natural aspect
+      expect(f.float, `fig ${i}`).toBe('none')
+      if (f.plate) return
+      expect(f.width, `fig ${i} width`).toBeLessThanOrEqual(450)
+      expect(f.width, `fig ${i} width fits shell`).toBeGreaterThan(0)
+    }
+  })
+})
+
+test('section bands: strict white / #f5f5f7 alternation, white first, Related contrasts References', async ({
+  page,
+}) => {
+  // Approved mockup 2027-01-01: backgrounds alternate consistently in
+  // section order — white, band, white, band… — with no grey band landing
+  // next to another grey and no white Related after white References (the
+  // old parity-slot bug that produced three whites in a row).
+  const WHITE = 'rgb(255, 255, 255)'
+  const BAND = 'rgb(245, 245, 247)'
+  await page.goto('/learning/dissenting-voices/')
+  const bands = await page.evaluate(() => {
+    const bg = (el: Element | null) => (el ? getComputedStyle(el).backgroundColor : '')
+    const groups = [...document.querySelectorAll('.article-section:not(.related)')].map(bg)
+    const refs = bg(document.querySelector('.references-section'))
+    const related = bg(document.querySelector('.article-section.related'))
+    return { groups, refs, related }
+  })
+  expect(bands.groups.length).toBeGreaterThan(1)
+  // body groups: strict alternation starting white
+  bands.groups.forEach((c, i) => {
+    expect(c, `group ${i}`).toBe(i % 2 === 0 ? WHITE : BAND)
+  })
+  // References keeps its documented quiet white band…
+  await expect(page.locator('.references-section')).toHaveCount(1)
+  expect(bands.refs).toBe(WHITE)
+  // …and Related contrasts it instead of blindly taking a parity slot
+  expect(bands.related).toBe(BAND)
+  // never two greys next to each other anywhere in the section order
+  const order = [...bands.groups, bands.refs, bands.related]
+  for (let i = 1; i < order.length; i++) {
+    expect(order[i] === BAND && order[i - 1] === BAND, `sections ${i - 1}/${i}`).toBe(false)
+  }
+})
+
+test('article title renders in full immediately: no per-character animation', async ({
+  page,
+}) => {
+  await page.goto('/learning/catholic-history/')
+  const h1 = page.locator('h1')
+  await expect(h1).toHaveCount(1)
+  await expect(h1).toContainText('Catholic History in Essex')
+  // no AnimTitle wrapper, no per-character spans, no data-anim-title hook
+  await expect(h1).not.toHaveClass(/anim/)
+  await expect(h1).not.toHaveAttribute('data-anim-title')
+  await expect(h1.locator('.ch')).toHaveCount(0)
+  await expect(h1.locator('.word')).toHaveCount(0)
+  // fully rendered on the very first frame (no waiting for an entrance)
+  const state = await h1.evaluate((el) => ({
+    opacity: getComputedStyle(el).opacity,
+    text: (el.textContent ?? '').trim().length,
+  }))
+  expect(state.opacity).toBe('1')
+  expect(state.text).toBeGreaterThan(10)
+})
+
 test('every R2 term-popover thumbnail actually loads (no broken "?" box)', async ({ page }) => {
   // Regression 2026-12-20: 47 popovers pointed at "-960.webp" R2 variants
   // that were never uploaded, rendering the blue broken-image placeholder
@@ -740,7 +959,7 @@ test('every R2 term-popover thumbnail actually loads (no broken "?" box)', async
   await page.goto('/learning/why-public-houses-matter-to-family-historians/')
   const term = page.locator('.article-body .term-link[data-pop-title="Coggeshall"]').first()
   await term.scrollIntoViewIfNeeded()
-  await term.hover()
+  await term.click() // first activation opens the card, never navigates
   const pop = page.locator('.term-popover')
   await expect(pop).toBeVisible()
   await expect(pop.locator('.pop-credit')).toHaveText('Photo credit: Stuart Logan, CC BY-SA 2.0')

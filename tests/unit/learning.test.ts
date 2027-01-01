@@ -4,6 +4,7 @@ import {
   articles, sections, articlePath, canonicalUrl, cardImage, heroImageFor, bodyBlocks, relatedArticles, contextPreview, articleTag,
   articleToPlainText, parseInline, inlineToText,
   termKey, createTermTracker,
+  glossaryTermsFor, glossaryKey, matchGlossaryTerm, findGlossaryInText,
   type CatalogArticle, type InlineSegment,
 } from '../../src/data/learning'
 import { buildManifest } from '../../src/lib/manifest'
@@ -249,6 +250,55 @@ describe('first-occurrence term dedupe', () => {
     // closing paragraphs) give 398 preview links,
     // 345 first-occurrence underlines, 53 repeats plain.
     expect(totals).toEqual({ previewLinks: 398, claimed: 345, repeats: 53 })
+  })
+})
+
+describe('glossary terms (approved mockup v5)', () => {
+  it('catholic-history defines the four approved terms with sources', () => {
+    const terms = glossaryTermsFor('catholic-history')
+    expect(terms.map((t) => t.term)).toEqual([
+      'Act of Uniformity',
+      'Quarter Sessions',
+      'recusancy',
+      'Emancipation Act',
+    ])
+    expect(terms[0].url).toBe('https://www.parliament.uk')
+    expect(terms[1].url).toBe('https://www.nationalarchives.gov.uk')
+    expect(terms[2].url).toBe('https://www.nationalarchives.gov.uk')
+    expect(terms[3].url).toBe('https://www.legislation.gov.uk')
+    for (const t of terms) {
+      expect(t.definition.length).toBeGreaterThan(40)
+      expect(t.url).toMatch(/^https:\/\//)
+    }
+  })
+  it('only catholic-history has glossary content; the other 20 articles are pending', () => {
+    const withGlossary = articles.filter((a) => glossaryTermsFor(a.slug).length > 0)
+    expect(withGlossary.map((a) => a.slug)).toEqual(['catholic-history'])
+    expect(articles.length).toBe(21)
+  })
+  it('link labels match only the exact defined term (word-boundary case-insensitive)', () => {
+    const terms = glossaryTermsFor('catholic-history')
+    expect(matchGlossaryTerm(terms, 'Act of Uniformity')?.url).toBe('https://www.parliament.uk')
+    expect(matchGlossaryTerm(terms, 'RECUSANCY')?.term).toBe('recusancy')
+    expect(matchGlossaryTerm(terms, 'Quarterly Sessions')).toBeUndefined()
+    expect(matchGlossaryTerm(terms, 'Emancipation Acts')).toBeUndefined()
+  })
+  it('a glossary key is claimed once per article, so repeats stay plain', () => {
+    const terms = glossaryTermsFor('catholic-history')
+    const tracker = createTermTracker()
+    expect(tracker.claim(glossaryKey(terms[1]))).toBe(true)
+    expect(tracker.claim(glossaryKey('Quarter Sessions'))).toBe(false)
+    expect(glossaryKey('Quarter Sessions')).toBe(glossaryKey('quarter sessions'))
+  })
+  it('plain-text lookup finds the earliest word-bounded occurrence only', () => {
+    const terms = glossaryTermsFor('catholic-history')
+    const text = 'Refusing attendance was recusancy, and recusants suffered fines.'
+    const hit = findGlossaryInText(terms, text)
+    expect(hit?.term.term).toBe('recusancy')
+    expect(text.slice(hit!.index, hit!.index + hit!.match.length)).toBe('recusancy')
+    expect(findGlossaryInText(terms, 'recusancyrules')).toBeUndefined()
+    expect(findGlossaryInText(terms, 'A quarter-session court')).toBeUndefined()
+    expect(findGlossaryInText(terms, 'No defined term here')).toBeUndefined()
   })
 })
 

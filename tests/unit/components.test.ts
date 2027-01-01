@@ -64,8 +64,9 @@ describe('shared components (component consolidation, Michael)', () => {
 
   it('ArticleToc.astro is the shared floating TOC and replaces the old in-article block', () => {
     const toc = readSrc('components/ArticleToc.astro')
-    expect(toc).toContain('Table of contents')
-    expect(toc).toContain('IN THIS ARTICLE')
+    // mockup v4 label + panel header (correction pass)
+    expect(toc).toContain('Table of Contents')
+    expect(toc).toContain('TABLE OF CONTENTS')
     expect(toc).toContain('prefers-reduced-motion')
     const page = readSrc('pages/learning/[slug].astro')
     expect(page).toMatch(/import ArticleToc from '\.\.\/\.\.\/components\/ArticleToc\.astro'/)

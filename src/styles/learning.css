@@ -1204,6 +1204,95 @@ sup.cite a:hover {
   font-size: 11.5px;
   color: var(--gray);
 }
+/* GLOSSARY term (approved mockup v5): the FIRST occurrence of a term defined
+   in src/data/learning/glossary.json renders through GlossaryTerm.astro as a
+   dotted burgundy underline with cursor help, plus a white card below the
+   term (top calc(100% + 8px), left 0) that opens on hover (desktop) or when
+   the article-page controller toggles .open on tap/click (learning/[slug].astro).
+   The card is a positioned child of the term, so section backgrounds and the
+   figure float never clip it; z-index 27 sits above the figure details (25/26)
+   and below the TOC pill (30) and menubar (100). The transparent ::after
+   bridges the 8px gap so the pointer can travel from the term into the card
+   without losing :hover. Later occurrences of the same term stay plain text. */
+.gloss-term {
+  position: relative;
+  display: inline-block;
+  vertical-align: baseline;
+}
+.gloss-term-text {
+  border-bottom: 2px dotted #6d1220;
+  cursor: help;
+}
+.gloss-term::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 8px;
+}
+.gloss-pop {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 430px;
+  max-width: 82vw;
+  z-index: 27;
+  padding: 20px 22px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 18px 50px rgb(0 0 0 / 22%);
+  color: #27251f;
+  text-align: left;
+  cursor: default;
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+  transition:
+    opacity 0.22s,
+    transform 0.22s;
+}
+.gloss-term:hover .gloss-pop,
+.gloss-term.open .gloss-pop,
+.gloss-term:focus-within .gloss-pop {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.gloss-pop-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #6d1220;
+}
+.gloss-pop-title {
+  display: block;
+  margin-top: 8px;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.gloss-pop-def {
+  display: block;
+  margin-top: 8px;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: #514b40;
+}
+/* (0,2,1) so the card's own burgundy link beats the generic `.article-body a`
+   blue rules (0,1,1) above on equal-style declarations. */
+.article-body a.gloss-pop-more {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  font-style: italic;
+  color: #6d1220;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
 /* References end-matter (Michael's reference, church-attendance): quiet
    academic close — hairlines top/bottom, serif bold "References" (no
    AnimTitle), burgundy letterspaced kickers, plain numbered editorial notes,
@@ -1400,4 +1489,276 @@ sup.cite a:hover {
   .article-head .fig.fig-portrait .fig-frame img {
     max-height: 440px;
   }
+}
+
+/* --- Approved article layout pass (mockup 2027-01-01, Learning articles) --- */
+
+/* Floating table of contents — mockup v4 (Michael, correction pass). The
+   button is a 44x44 black CIRCLE at rest (icon only, fixed 18/18), expands
+   to a 160px pill with the "Table of Contents" label during the one-time
+   auto intro and whenever opened by click; symmetric 12px padding means no
+   empty space after the label. All values are verbatim from the approved
+   mockup v4 file and override the shared trigger/panel rules from
+   global.css WITHOUT editing that stylesheet: the container carries
+   data-article-toc (and .is-open is on the same element), which lifts these
+   overrides above the equal-specificity .article-toc rules whatever the
+   bundle order is. z-index 30 sits above page content and below the
+   menubar (100), term popover (90) and dialogs (120). */
+.article-toc[data-article-toc] {
+  bottom: 18px;
+  left: 18px;
+  z-index: 30;
+}
+.article-toc .article-toc-btn {
+  display: flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 7px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: #111;
+  color: #fff;
+  font-size: 13px;
+  box-shadow: 0 8px 28px rgb(0 0 0 / 25%);
+  cursor: pointer;
+  overflow: hidden;
+  white-space: nowrap;
+  z-index: 30;
+  transition: width 0.45s ease;
+}
+.article-toc .article-toc-btn:hover {
+  background: #111;
+  transform: none;
+}
+.article-toc[data-article-toc].is-open .article-toc-btn {
+  width: 160px;
+}
+/* The 18px icon keeps its size inside the clipped 44px circle; the label
+   (opacity 0 at rest) overflows and is cut by the button's overflow:hidden
+   until the pill expands. */
+.article-toc .article-toc-icon {
+  flex: none;
+}
+.article-toc-label {
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.3s ease 0.1s;
+}
+.article-toc[data-article-toc].is-open .article-toc-label {
+  opacity: 1;
+}
+/* Panel: fixed above the circle (bottom 74px = 18 + 44 + 12), 290px card. */
+.article-toc .article-toc-panel {
+  position: fixed;
+  left: 18px;
+  bottom: 74px;
+  width: 290px;
+  max-width: calc(100vw - 36px);
+  padding: 10px;
+  border-radius: 16px;
+  background: #111;
+  color: #fff;
+  box-shadow: 0 18px 50px rgb(0 0 0 / 35%);
+  z-index: 30;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition:
+    opacity 0.25s,
+    transform 0.25s,
+    visibility 0.25s;
+}
+.article-toc[data-article-toc].is-open .article-toc-panel {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.article-toc .article-toc-title {
+  margin: 0;
+  padding: 8px 12px 4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: rgb(255 255 255 / 55%);
+}
+.article-toc[data-article-toc] .article-toc-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #fff;
+  font-size: 15px;
+  padding: 11px 12px;
+  border-radius: 10px;
+}
+.article-toc[data-article-toc] .article-toc-link:hover {
+  background: rgb(255 255 255 / 12%);
+  color: #fff;
+}
+.article-toc[data-article-toc] .article-toc-link span {
+  color: rgb(255 255 255 / 55%);
+  font-size: 13px;
+}
+.article-toc[data-article-toc] .article-toc-item-sub .article-toc-link {
+  padding-left: 30px;
+}
+
+/* Standard side figure (work item 2, mockup v6 rule change): every
+   in-article side figure is a fixed 450px-wide column — the image displays
+   at width 100% of that column with height AUTO, i.e. its full original
+   aspect ratio. NEVER crop content: no object-fit: cover, no fixed 3:2
+   height (cover cut the portrait King James Bible cover in half). 14px
+   radius, 44px gutter, with the strict left/right rhythm enforced in
+   [slug].astro. Scoped to Learning article bodies so the shared
+   ArticleFigure rules in global.css keep their meaning on every other page.
+   Document plates (fig-doc) and JS-centred plates (fig-center) likewise
+   keep their natural aspect; heroes, pairs and bios are layout 'full' and
+   never match. From 761px the rail is min(450px, 52%) so the spread never
+   gets squeezed on tablet; the magazine script in [slug].astro applies the
+   same values inline. On mobile the column is width 100% (capped at 450px)
+   with the image still at natural height. */
+.article-body > .fig-left:not(.fig-doc, .fig-center),
+.article-body > .fig-right:not(.fig-doc, .fig-center) {
+  float: none;
+  width: min(450px, 100%);
+  margin: 24px auto;
+}
+.article-body > .fig-left:not(.fig-doc, .fig-center) .fig-frame,
+.article-body > .fig-right:not(.fig-doc, .fig-center) .fig-frame {
+  border-radius: 14px;
+}
+.article-body > .fig-left:not(.fig-doc, .fig-center) .fig-frame img,
+.article-body > .fig-right:not(.fig-doc, .fig-center) .fig-frame img {
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  max-height: none;
+  border-radius: 14px;
+}
+@media (width >= 761px) {
+  .article-body > .fig-left:not(.fig-doc, .fig-center) {
+    float: left;
+    width: min(450px, 52%);
+    margin: 6px 44px 18px 0;
+  }
+  .article-body > .fig-right:not(.fig-doc, .fig-center) {
+    float: right;
+    width: min(450px, 52%);
+    margin: 6px 0 18px 44px;
+  }
+}
+
+/* Scroll offset for article anchors (work item 5): headings and reference
+   entries already carry scroll-margin-top above; sections, tables, charts
+   and figures get the same 76px so nothing they are the target of lands
+   under the fixed 52px menubar. The offset lives entirely in the article's
+   CSS — the header component is untouched. */
+.article-section,
+.article-body table,
+.article-body .table-fig,
+.article-body .pie-fig,
+.article-body .fig {
+  scroll-margin-top: 76px;
+}
+
+/* Figure IMAGE DETAILS popover — mockup v4 (Michael's correction pass):
+   the ORIGINAL article behaviour is back. The shared data-hist-fig script
+   (Base.astro) drives the open state exactly as before — hover opens it,
+   mouse-leave closes it after the original grace, a touch tap / click /
+   focus also opens — and this article CSS gives it the mockup presentation:
+   a full-width card directly BELOW the image that fades/slides in. The
+   [hidden] state keeps the element rendered (display overridden) so the
+   .22s transition can run; opacity/pointer-events own the visibility, with
+   the shared script's hidden attribute as the single source of truth (so
+   Escape and outside clicks still close it, and nothing re-opens without an
+   explicit hover/tap/click/focus — never on scroll). Term popovers and
+   link-preview cards are NOT affected: they stay click/tap-only from the
+   main pass. Sections never clip the card: .article-section/.article carry
+   no overflow, and the hovered figure itself rises to z-index 26. */
+.article .fig .fig-details {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  width: 100%;
+  max-width: none;
+  margin-top: 0;
+  padding: 20px 22px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 18px 50px rgb(0 0 0 / 22%);
+  z-index: 25;
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+  transition:
+    opacity 0.22s,
+    transform 0.22s;
+}
+.article .fig .fig-details[hidden] {
+  display: block;
+}
+.article .fig .fig-details:not([hidden]) {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.article .fig:hover {
+  z-index: 26;
+}
+/* Mockup card anatomy: burgundy IMAGE DETAILS eyebrow, 21px title, 15.5px
+   body text and a burgundy 600 source link — content stays exactly what the
+   article data provides. */
+.article .fig-details-eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #991a2f;
+}
+.article .fig-details-title {
+  font-size: 21px;
+}
+.article .fig-details-context,
+.article .fig-details-meta,
+.article .fig-details-license,
+.article .fig-details-source {
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+.article .fig .fig-details-source a {
+  font-weight: 600;
+  color: #991a2f;
+}
+/* The bio strip keeps its own wider card geometry next to the narrow
+   148px thumbnail (everything else — position, fade, contents — follows
+   the mockup rules above). Selector specificity matches the shown/hidden
+   state rules above so the override wins on order, not on luck. */
+.article .bio-fig .fig .fig-details {
+  left: 0;
+  width: min(26rem, calc(100vw - 2rem));
+}
+
+/* Overlay title on the image (mockup v4): white 17px/500 caption centred on
+   a bottom gradient, 34/16/12 padding, 14px bottom corners to match the
+   frame. The title STAYS overlaid on the image — there is deliberately no
+   plain caption under it (the sr-only figcaption remains for screen
+   readers only). */
+.article-body > .fig .fig-overlay,
+.article-head .fig .fig-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 34px 16px 12px;
+  color: #fff;
+  text-align: center;
+  background: linear-gradient(transparent, rgb(0 0 0 / 55%));
+  border-radius: 0 0 14px 14px;
+  pointer-events: none;
+}
+.article-body > .fig .fig-overlay-title,
+.article-head .fig .fig-overlay-title {
+  font-size: 17px;
+  font-weight: 500;
 }
