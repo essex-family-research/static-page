@@ -14,8 +14,9 @@ This file is the shared contract for every human and AI agent working on
   against the official release manifest. Never edit generated artifacts or the
   lock by hand; update through the canonical `essexfr-design-system` export
   process in a separate PR.
-- Phase 1 pins/checks only: no live page UI is switched to shared
-  Menubar/Footer or editorial CSS until owner-approved Phase 2+.
+- Phase 1 added the design-system pin/check. Phase 2 (static-page PR #14)
+  adopts the shared Menubar/Footer and canonical navigation; editorial CSS
+  remains Phase 3+ until owner-approved.
 
 ## Source code must be human-readable
 
