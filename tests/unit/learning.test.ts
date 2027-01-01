@@ -329,7 +329,7 @@ describe('protestant-parishes dedicated hero (Workflow v3 stage 1, 2026-12-21)',
     const a = articles.find((x) => x.slug === 'protestant-parishes')!
     const hero = a.heroImage!
     expect(hero.src).toBe(
-      'https://public-media.essexfr.org/media/staging/astro-public/learning/worship-eld-lane-colchester-720.webp')
+      '/media/astro-public/learning/worship-eld-lane-colchester-720.webp')
     expect(hero.srcset).toContain('worship-eld-lane-colchester-480.webp 480w')
     expect(hero.layout).toBe('full')
     expect(hero.alt.length).toBeGreaterThan(3)
